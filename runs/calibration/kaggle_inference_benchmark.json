@@ -1,0 +1,265 @@
+{
+  "environment": {
+    "platform": "Kaggle GPU T4 x2",
+    "gpu_info": {
+      "gpus": [
+        "Tesla T4, 15360 MiB, 580.178.04",
+        "Tesla T4, 15360 MiB, 580.178.04"
+      ]
+    },
+    "bench_runs_per_model": 3,
+    "timestamp": "2026-11-21 18:38:39 UTC"
+  },
+  "results": [
+    {
+      "model_name": "llama3.2:3b",
+      "family": "llama",
+      "size_class": "3B",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "quantization": "Q4_K_M",
+      "available": true,
+      "measured": true,
+      "runs": 3,
+      "avg_prompt_tokens": 70.0,
+      "avg_completion_tokens": 128.0,
+      "prefill_tok_s": 4201.33,
+      "generation_tok_s": 54.55,
+      "latency_s": 2.373,
+      "raw_runs": [
+        {
+          "run": 1,
+          "prompt_eval_count": 70,
+          "prompt_eval_duration_ns": 18314000,
+          "eval_count": 128,
+          "eval_duration_ns": 2265882000,
+          "total_duration_ns": 2288566221,
+          "prefill_tok_s": 3822.21,
+          "generation_tok_s": 56.49,
+          "elapsed_s": 2.2918
+        },
+        {
+          "run": 2,
+          "prompt_eval_count": 70,
+          "prompt_eval_duration_ns": 16241000,
+          "eval_count": 128,
+          "eval_duration_ns": 2338042000,
+          "total_duration_ns": 2358186266,
+          "prefill_tok_s": 4310.08,
+          "generation_tok_s": 54.75,
+          "elapsed_s": 2.3615
+        },
+        {
+          "run": 3,
+          "prompt_eval_count": 70,
+          "prompt_eval_duration_ns": 15654000,
+          "eval_count": 128,
+          "eval_duration_ns": 2442065000,
+          "total_duration_ns": 2461643620,
+          "prefill_tok_s": 4471.7,
+          "generation_tok_s": 52.41,
+          "elapsed_s": 2.465
+        }
+      ]
+    },
+    {
+      "model_name": "qwen2.5:3b",
+      "family": "qwen",
+      "size_class": "3B",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "quantization": "Q4_K_M",
+      "available": true,
+      "measured": true,
+      "runs": 3,
+      "avg_prompt_tokens": 74.0,
+      "avg_completion_tokens": 128.0,
+      "prefill_tok_s": 4226.61,
+      "generation_tok_s": 56.19,
+      "latency_s": 2.304,
+      "raw_runs": [
+        {
+          "run": 1,
+          "prompt_eval_count": 74,
+          "prompt_eval_duration_ns": 18922000,
+          "eval_count": 128,
+          "eval_duration_ns": 2237127000,
+          "total_duration_ns": 2260527714,
+          "prefill_tok_s": 3910.79,
+          "generation_tok_s": 57.22,
+          "elapsed_s": 2.2642
+        },
+        {
+          "run": 2,
+          "prompt_eval_count": 74,
+          "prompt_eval_duration_ns": 15964000,
+          "eval_count": 128,
+          "eval_duration_ns": 2287382000,
+          "total_duration_ns": 2307561578,
+          "prefill_tok_s": 4635.43,
+          "generation_tok_s": 55.96,
+          "elapsed_s": 2.3114
+        },
+        {
+          "run": 3,
+          "prompt_eval_count": 74,
+          "prompt_eval_duration_ns": 17902000,
+          "eval_count": 128,
+          "eval_duration_ns": 2310499000,
+          "total_duration_ns": 2332617370,
+          "prefill_tok_s": 4133.62,
+          "generation_tok_s": 55.4,
+          "elapsed_s": 2.3365
+        }
+      ]
+    },
+    {
+      "model_name": "llama3.1:8b",
+      "family": "llama",
+      "size_class": "8B",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "quantization": "Q4_K_M",
+      "available": true,
+      "measured": true,
+      "runs": 3,
+      "avg_prompt_tokens": 55.0,
+      "avg_completion_tokens": 128.0,
+      "prefill_tok_s": 1671.46,
+      "generation_tok_s": 22.3,
+      "latency_s": 5.786,
+      "raw_runs": [
+        {
+          "run": 1,
+          "prompt_eval_count": 55,
+          "prompt_eval_duration_ns": 27628000,
+          "eval_count": 128,
+          "eval_duration_ns": 5960708000,
+          "total_duration_ns": 5992092779,
+          "prefill_tok_s": 1990.73,
+          "generation_tok_s": 21.47,
+          "elapsed_s": 5.9957
+        },
+        {
+          "run": 2,
+          "prompt_eval_count": 55,
+          "prompt_eval_duration_ns": 35809000,
+          "eval_count": 128,
+          "eval_duration_ns": 5741703000,
+          "total_duration_ns": 5781387885,
+          "prefill_tok_s": 1535.93,
+          "generation_tok_s": 22.29,
+          "elapsed_s": 5.7845
+        },
+        {
+          "run": 3,
+          "prompt_eval_count": 55,
+          "prompt_eval_duration_ns": 36969000,
+          "eval_count": 128,
+          "eval_duration_ns": 5533048000,
+          "total_duration_ns": 5573792444,
+          "prefill_tok_s": 1487.73,
+          "generation_tok_s": 23.13,
+          "elapsed_s": 5.5769
+        }
+      ]
+    },
+    {
+      "model_name": "qwen2.5:7b",
+      "family": "qwen",
+      "size_class": "7B",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantization": "Q4_K_M",
+      "available": true,
+      "measured": true,
+      "runs": 3,
+      "avg_prompt_tokens": 74.0,
+      "avg_completion_tokens": 74.0,
+      "prefill_tok_s": 295.39,
+      "generation_tok_s": 3.98,
+      "latency_s": 18.862,
+      "raw_runs": [
+        {
+          "run": 1,
+          "prompt_eval_count": 74,
+          "prompt_eval_duration_ns": 253470000,
+          "eval_count": 74,
+          "eval_duration_ns": 18759538000,
+          "total_duration_ns": 19017315110,
+          "prefill_tok_s": 291.95,
+          "generation_tok_s": 3.94,
+          "elapsed_s": 19.021
+        },
+        {
+          "run": 2,
+          "prompt_eval_count": 74,
+          "prompt_eval_duration_ns": 253008000,
+          "eval_count": 74,
+          "eval_duration_ns": 18667062000,
+          "total_duration_ns": 18924277423,
+          "prefill_tok_s": 292.48,
+          "generation_tok_s": 3.96,
+          "elapsed_s": 18.9279
+        },
+        {
+          "run": 3,
+          "prompt_eval_count": 74,
+          "prompt_eval_duration_ns": 245241000,
+          "eval_count": 74,
+          "eval_duration_ns": 18385444000,
+          "total_duration_ns": 18634922063,
+          "prefill_tok_s": 301.74,
+          "generation_tok_s": 4.02,
+          "elapsed_s": 18.6385
+        }
+      ]
+    },
+    {
+      "model_name": "mistral:7b",
+      "family": "mistral",
+      "size_class": "7B",
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "quantization": "Q4_K_M",
+      "available": true,
+      "measured": true,
+      "runs": 3,
+      "avg_prompt_tokens": 55.0,
+      "avg_completion_tokens": 128.0,
+      "prefill_tok_s": 185.01,
+      "generation_tok_s": 3.47,
+      "latency_s": 37.247,
+      "raw_runs": [
+        {
+          "run": 1,
+          "prompt_eval_count": 55,
+          "prompt_eval_duration_ns": 310153000,
+          "eval_count": 128,
+          "eval_duration_ns": 37451410000,
+          "total_duration_ns": 37765760885,
+          "prefill_tok_s": 177.33,
+          "generation_tok_s": 3.42,
+          "elapsed_s": 37.7703
+        },
+        {
+          "run": 2,
+          "prompt_eval_count": 55,
+          "prompt_eval_duration_ns": 303126000,
+          "eval_count": 128,
+          "eval_duration_ns": 36818821000,
+          "total_duration_ns": 37127374140,
+          "prefill_tok_s": 181.44,
+          "generation_tok_s": 3.48,
+          "elapsed_s": 37.1318
+        },
+        {
+          "run": 3,
+          "prompt_eval_count": 55,
+          "prompt_eval_duration_ns": 280238000,
+          "eval_count": 128,
+          "eval_duration_ns": 36551335000,
+          "total_duration_ns": 36835712879,
+          "prefill_tok_s": 196.26,
+          "generation_tok_s": 3.5,
+          "elapsed_s": 36.8398
+        }
+      ]
+    }
+  ]
+}

@@ -50,4 +50,5 @@ runs/cache/*.bin
 
 # Raw corpus HTML downloads (16MB; content anchored by cryptographic hashes in MANIFEST_fetched.json)
 data/corpus_snapshot/raw/
+data/corpus_snapshot/*.tar.gz
 

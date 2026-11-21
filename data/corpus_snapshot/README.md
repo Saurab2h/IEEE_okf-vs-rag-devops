@@ -36,7 +36,10 @@ data/corpus_snapshot/
 
 ## Archiving and Restoring the Exact Snapshot
 
-Because raw HTML files (~16.15 MB) are excluded from the Git tree via `.gitignore`, the exact snapshot can be bundled, archived, or restored as follows:
+Because raw HTML files (~16.15 MB) are excluded from the Git tree via `.gitignore`, the exact snapshot is bundled in an archive with its checksum committed:
+- **Persistent Archive Path**: `data/corpus_snapshot/corpus_raw_snapshot.tar.gz`
+- **SHA-256 Checksum**: `6b72df097521a0ac71e3dab08c43b2da392ec138991f521b7b99c42565fc4320`
+- **Checksum File**: `data/corpus_snapshot/corpus_raw_snapshot.tar.gz.sha256`
 
 ### 1. To Archive the Snapshot
 ```bash

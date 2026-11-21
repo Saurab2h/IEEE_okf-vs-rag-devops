@@ -1,0 +1,76 @@
+{
+  "models": [
+    {
+      "model_name": "llama3.2:3b",
+      "family": "llama",
+      "size_class": "3B",
+      "available": true,
+      "digest": "UNAVAILABLE",
+      "prompt_tokens": 70,
+      "completion_tokens": 128,
+      "total_tokens": 198,
+      "latency_s": 3.413,
+      "tokens_per_second": 37.5,
+      "runs": 3,
+      "error": null
+    },
+    {
+      "model_name": "qwen2.5:3b",
+      "family": "qwen",
+      "size_class": "3B",
+      "available": true,
+      "digest": "UNAVAILABLE",
+      "prompt_tokens": 74,
+      "completion_tokens": 128,
+      "total_tokens": 202,
+      "latency_s": 3.199,
+      "tokens_per_second": 40.0,
+      "runs": 3,
+      "error": null
+    },
+    {
+      "model_name": "llama3.1:8b",
+      "family": "llama",
+      "size_class": "8B",
+      "available": true,
+      "digest": "UNAVAILABLE",
+      "prompt_tokens": 55,
+      "completion_tokens": 128,
+      "total_tokens": 183,
+      "latency_s": 7.233,
+      "tokens_per_second": 17.7,
+      "runs": 3,
+      "error": null
+    },
+    {
+      "model_name": "qwen2.5:7b",
+      "family": "qwen",
+      "size_class": "7B",
+      "available": true,
+      "digest": "UNAVAILABLE",
+      "prompt_tokens": 74,
+      "completion_tokens": 64,
+      "total_tokens": 138,
+      "latency_s": 4.025,
+      "tokens_per_second": 15.9,
+      "runs": 3,
+      "error": null
+    },
+    {
+      "model_name": "mistral:7b",
+      "family": "mistral",
+      "size_class": "7B",
+      "available": true,
+      "digest": "UNAVAILABLE",
+      "prompt_tokens": 55,
+      "completion_tokens": 128,
+      "total_tokens": 183,
+      "latency_s": 6.609,
+      "tokens_per_second": 19.4,
+      "runs": 3,
+      "error": null
+    }
+  ],
+  "bench_prompt_chars": 209,
+  "runs_per_model": 3
+}

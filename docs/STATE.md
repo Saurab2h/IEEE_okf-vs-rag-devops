@@ -2,22 +2,21 @@
 
 ## Current Phase
 **Phase A — Foundations**
-**Current Gate: G1.5 (STOP) — Compute calibration — awaiting human action**
+**Current Gate: G3 (STOP) — Benchmark Scaffolding & Pilot Set Annotation — Preparation**
 
-## Free-Resource Inventory (confirmed 2026-11-21)
+## Free-Resource Inventory (confirmed 2026-11-22)
 - **Hardware:** Apple Silicon Mac (M-series), 16 GB RAM, 512 GB SSD, no discrete GPU
-- **GPU notebooks:** Kaggle (~30 GPU-h/week free) and Google Colab (free tier)
+- **GPU notebooks:** Kaggle (~30 GPU-h/week free; T4 x2 bills 2.0 GPU-h/wall-h, max 15.0 elapsed h/wk) and Google Colab (free tier)
 - **Annotators:** 1 primary annotator (human, ≤10 hours) + 1 volunteer (≤3 hours for 35-item kappa subset)
 - **Domain:** Domain 1 only — Kubernetes/Docker/deployment/rollback/incident response
-- **Ollama:** NOT installed (confirmed: `which ollama` → not found)
+- **Ollama:** Installed and operational on local Mac; models pulled: `llama3.2:3b`, `qwen2.5:3b`, `mistral:7b`, `llama3.1:8b`, `qwen2.5:7b`
 
 ## Status
 - [x] G0: Pre-registration v2.6 finalized (`docs/preregistration.md`) — commit `d8633a0`, tag `prereg-v2.6`
 - [x] G1: Repo layout, locked dependencies, arm scaffolding, caching backend, run logger, smoke test (19 tests pass, 60 smoke queries) — commit `9c85d81`
-- [x] G1.5 (partial): Token/GPU-hour budget computed, benchmark script written (`src/analysis/benchmark_inference.py`), corpus manifest built (39 docs), G3 benchmark scaffolding built, 19/19 tests pass
-- [ ] **G1.5 STOP — BLOCKED on human action**: Install Ollama, pull models, run `python src/analysis/benchmark_inference.py`, paste output into gate report, confirm model tier and execution route
-- [ ] G2: Corpus fetch (run `src/corpus/fetch_corpus.py` — requires network)
-- [ ] G3: Benchmark annotation (human annotates 10-item pilot set from dev set)
+- [x] G1.5: Compute calibration complete — Approved 3B tier (`llama3.2:3b`, `qwen2.5:3b` on Kaggle T4 x2, `mistral:7b` secondary judge on Mac). Kaggle GPU telemetry verified (SHA-256: `28abc95142a8e82dfbd967aca1d73ef3df3fe4d5fc5a39416aca21ee2dd8c813`).
+- [x] G2: Corpus snapshot & manifest sign-off — 39 docs (16.15 MB HTML) verified, licenses confirmed, persistent archive created (`6b72df097521a0ac71e3dab08c43b2da392ec138991f521b7b99c42565fc4320`).
+- [ ] **G3 STOP — Benchmark Scaffolding & Pilot Set Annotation**: Benchmark item scaffolding, 110 static items specification, pilot set annotation, and test-set freeze.
 
 ## Human Actions Required to Unblock G1.5
 
