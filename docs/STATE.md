@@ -24,24 +24,32 @@
 - [x] G0: Search protocol written (`docs/search_protocol.md`)
 - [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
-- [x] G0: Random Nd simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) for $n=90$, clustered RQ2, and RQ5 slices
-- [x] G0: Registration tracking created (`docs/registration_record.md`) — deposit strictly held pending approval
-- [x] G0: Pre-registration v2.5 finalized (`docs/preregistration.md`) with 5.14h adaptation constant, 40-item floor Tier 2, 6 min/item worked example, paired sign test for deletions, exact change matrix, volunteer fallback, pooled primary analysis with arm-by-stratum interaction, and printed simulation output
-- [ ] G0: Human review and approval of Pre-Registration v2.5 — STOP ← **HERE**
+- [x] G0: Exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) with script SHA256 recorded
+- [x] G0: Registration tracking created (`docs/registration_record.md`) — human will register committed protocol themselves
+- [x] G0: Pre-registration v2.6 finalized (`docs/preregistration.md`) with deletion event unit of analysis, strict Holm headline power, floor cap override, zero-tolerance programmatic spot-check, exploratory interaction test, 5 min/item volunteer time, and dev-set pilot origin
+- [ ] G0: Human review and approval of Pre-Registration v2.6 — STOP ← **HERE**
 - [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 
 ## Last Session
 **Date:** 2026-11-21
-**Done (Revision 2.5):**
-- Corrected adaptation fixed-overhead constant to 5.14 hours ($308.5\text{ min}$); explicitly reconciled 70-item floor as 30 natural + 40 programmatic items; recomputed worked example at $\mu_{\text{unit}} = 6.0\text{ min/item}$ yielding $41\text{ natural} + 65\text{ programmatic} = 106\text{ items}$
-- Replaced "Fisher" with exact paired methods (paired exact sign test or Clopper-Pearson on discordant pairs) throughout
-- Pre-registered exact change event matrix across 5 types $\times$ 8 events = 40 events (16 real-diff, 24 synthetic)
-- Added volunteer fallback: blinded self-reannotation after $\ge 7$-day washout period, reported as intra-rater agreement and labeled in Threats to Validity as weaker reliability control
-- Pre-registered pooled analysis as primary confirmatory test, with Tier 1 and Tier 2 strata reported separately and a likelihood-ratio test of arm-by-stratum interaction
-- Replaced "any-contrast power" with explicit Holm-adjusted per-contrast power and unadjusted power ($\alpha=0.05$); pasted actual terminal output of `src/analysis/power_analysis.py` into document
-- Corrected Arm A to Arm A+ in H2c latency hypothesis
-- Added caveat that RQ3 two-phase cluster-bootstrap CI will be reported as computed and may be wide due to finite sample size
-- Created `docs/gates/G0_addendum_rev2.5.md`
+**Done (Revision 2.6):**
+- Reconciled deletion events ($n=15$ events: 4 real, 11 synthetic) as unit of analysis for RQ5b across all sections; removed "$\ge 7$ extra deletion probes" line
+- Fixed simulation line formatting in `power_analysis.py`; computed script hash (`102aefd094491722e1cfd106c494e1fe9c8c3c522d602733d94ba6ffa55bf6d0`) and saved in `runs/power/power_results.json`; pasted terminal output into §4.2; strictest Holm threshold ($\alpha=0.0125$) is headline; RQ2 power labeled as approximate
+- Reworded hours cap so the 70-item floor (30 natural + 40 programmatic) can override the 10.0h ceiling if pilot unit speed is delayed, with logging in `docs/deviations.md`
+- Pre-registered zero-tolerance programmatic spot-check failure rule (1 error = batch rejection/regeneration) and required automated unit tests for generators
+- Labeled arm-by-stratum interaction test as exploratory and low-power; volunteer unit time updated to 5.0 min/item (2.92 h $\le 3$ h); stated 10 pilot items come from dev set
+- Created `docs/gates/G0_addendum_rev2.6.md`
+
+**Next (STOP — awaiting human approval):**
+1. Human confirms edits in `docs/preregistration.md` v2.6
+2. Human registers committed version on OSF / Zenodo themselves
+3. Proceed to Gate G1 (Repo and environment setup)
+
+**Resume command:**
+```
+cat docs/STATE.md
+cat docs/preregistration.md
+```
 
 **Next (STOP — awaiting human approval):**
 1. Human reviews `docs/preregistration.md` v2.5 and gives approval

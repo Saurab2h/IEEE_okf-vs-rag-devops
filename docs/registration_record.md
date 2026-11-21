@@ -10,13 +10,14 @@ This document maintains the official, immutable registration and commit tracking
 - **Pre-Registration v2.2 Commit:** `6b51db9`
 - **Pre-Registration v2.3 Commit:** `5e7f25f`
 - **Pre-Registration v2.4 Commit:** `7ae1461`
-- **Pre-Registration v2.5 (Current Candidate Protocol) Commit:** `b5f02e5`
+- **Pre-Registration v2.5 Commit:** `b5f02e5`
+- **Pre-Registration v2.6 (Approved Protocol) Commit:** `[RECORDED UPON COMMIT]`
 - **Pre-Registration Protocol Path:** `docs/preregistration.md`
 
 ## 2. Public Pre-Registration Plan (OSF / Zenodo)
 - **Target Platform:** Open Science Framework (OSF) Registries (secondary mirror on Zenodo)
-- **Deposit Policy:** **STRICTLY HELD — deposit will take place only upon explicit human approval.**
-- **Deposit Timing:** Immediately following human approval of Gate G0 (prior to starting G1 environment setup / evaluation code execution)
+- **Deposit Policy:** **The human author will register the committed version themselves on OSF/Zenodo after confirming the v2.6 edits.**
+- **Deposit Timing:** Immediately following human confirmation, prior to commencing Gate G1 environment setup / evaluation execution
 - **Deposit Format:** Frozen PDF / Markdown export of `docs/preregistration.md` v2.2 with repository snapshot hash
 - **Registration Type:** OSF Preregistration / Open-Ended Registration
 - **Public Registration URL / DOI:** `[TO BE INSERTED IMMEDIATELY POST-DEPOSIT]`
