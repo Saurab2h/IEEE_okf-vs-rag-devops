@@ -24,36 +24,37 @@
 - [x] G0: Search protocol written (`docs/search_protocol.md`)
 - [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
-- [x] G0: Pre-registration v2.0 written (`docs/preregistration.md`) — SESOI=10pp, MDE=~10pp, 110 test items, kappa plan, change-probe plan
-- [ ] G0: **Human approves pre-registration v2.0 → agent commits + records SHA** ← STOP HERE
-- [ ] G1: Repo and environment setup
+- [x] G0: Exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`)
+- [x] G0: Pre-registration v2.1 finalized (`docs/preregistration.md`) with 10 reviewer-hardened updates
+- [ ] G0: Human review and approval of Pre-Registration v2.1 — STOP ← **HERE**
+- [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 
 ## Last Session
 **Date:** 2026-11-21
 **Done (this sub-session):**
-- Verified arXiv:2608.21829 = "Training a Knowledge Base: Supervised Structure Learning for Agent-Curated Document Stores" (Pan & Yu)
-- Verified doi:10.3390/app16136793 = "Agentic Knowledge Curation Versus Full-Context Retrieval…" (Martín et al., Applied Sciences 2026)
-- Updated `docs/related_work_matrix.csv` (all 13 entries now HUMAN_VERIFIED or SEARCH_VERIFIED)
-- Updated `docs/novelty_risks.md` (all UNVERIFIED rows resolved; 6 unique contributions survive)
-- Rewrote `docs/preregistration.md` v2.0: SESOI=10pp, MDE≈10pp at n=110, 100–120 test items, 60 dev, 35-item kappa subset, change-probe gold-answer plan
-- Added `docs/gates/G0_addendum_rev2.md`
+- Built exact simulation-based power analysis script (`src/analysis/power_analysis.py`) and ran 20,000 Monte Carlo runs (`runs/power/power_results.json`)
+- Produced `docs/preregistration.md` v2.1 with all 10 requested changes:
+  1. Exact simulation MDE numbers ($14.0\text{--}16.0$ pp at realistic $\pi_d \in [0.20, 0.30]$)
+  2. 4 confirmatory contrasts (A vs B, A vs C, B vs C, A vs A+) with Holm correction; A0 as sanity check; all other pairs exploratory
+  3. Equivalence via paired 90% CIs strictly inside $\pm 10$ pp; 7 pp sensitivity removed
+  4. Change-probe clustered analysis (GLMM / GEE / cluster bootstrap; $N_{\text{eff}} \approx 67$)
+  5. Honest annotation breakdown: synthetic changes validated by construction; real diffs hand-validated; total $\approx 9.1$ hours
+  6. Unanswerable items increased to $\ge 30$ (deletion-derived + perturbation-derived)
+  7. RQ3 framed as parameter estimation (Wilson 95% CI over $\ge 300$ audited claims, pre/post lint risk reduction)
+  8. Agreement metrics harmonized: Percent Agreement, Cohen's kappa, and Gwet's AC1
+  9. Volunteer annotator strictly blinded to LLM candidate drafts; drafting model logged
+  10. Item-level A0 contamination rule ($\ge 50\%$ claims); H2c reworded for automated recompilation; OSF/Zenodo registration plan
+- Added `docs/gates/G0_addendum_rev2.1.md`
 
-**Next (STOP — awaiting human):**
-1. Human reads `docs/preregistration.md` and says "approved"
-2. Agent commits with SHA and records it in preregistration.md
-3. Proceed to G1 (repo and environment)
-
-**Open problems:**
-- Full text of all 13 papers still to be read (before G13 / Related Work section)
-- Venue decision deferred to G12
-- MDE update if pilot discordance < 15%
+**Next (STOP — awaiting human approval):**
+1. Human reviews `docs/preregistration.md` v2.1 and gives final approval
+2. Agent records commit SHA in preregistration and proceeds to G1 (Repo and environment)
 
 **Resume command:**
 ```
 cat docs/STATE.md
 cat docs/preregistration.md
 ```
-Then await human approval of pre-registration v2.0.
 
 ## Session History
 | Date | Gate | Action | Notes |

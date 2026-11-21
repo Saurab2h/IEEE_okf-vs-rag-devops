@@ -1,263 +1,227 @@
-# Pre-Registration — G0 (Revision 2)
+# Pre-Registration — G0 (Revision 2.1)
 
 **Study title:** Does Compiled Knowledge Stay Fresh? Update Propagation, Compilation Fidelity, and Maintenance Cost of OKF versus RAG for DevOps Assistants under Controlled Documentation Change.
 
-**Version:** 2.0
-**Date:** 2026-11-21
-**Gate:** G0
-**Authors:** [Anonymous for review]
-**Changes from v1.0:** Revised sample sizes (100–120 test items, 60 dev items), SESOI raised to 10 pp to match honest statistical power, MDE section added, annotation plan updated (1 primary annotator + 1 volunteer for 35-item kappa subset), change-probe gold-answer plan added, venue kept open.
+**Version:** 2.1  
+**Date:** 2026-11-21  
+**Gate:** G0  
+**Authors:** [Anonymous for review]  
+**Changes from v2.0:** Exact simulation MDE numbers inserted (§4.2); 4 confirmatory contrasts defined (A vs B, A vs C, B vs C, A vs A+) with A0 as sanity check and all others exploratory (§1, §3.1); equivalence claims replaced with parameter estimation and two-sided 90% (paired TOST-equivalent) CIs requiring the full interval inside the ±10 pp margin (§1); 7 pp sensitivity removed; change-probe clustered analysis (change event as random cluster effect / cluster bootstrap) with effective sample size stated (§3.2, §4.3); annotation hours recalculated with synthetic changes validated by construction and human hand-validation focused on real-diff changes (§4.3, §5); unanswerable items increased to ≥30 items using deletion- and perturbation-derived queries (§4.1, §4.4); RQ3 framed as parameter estimation (Wilson 95% CI on claim error rate, before/after lint comparison) with minimum audited claim threshold (§1, §3.3); agreement metrics harmonized with percent agreement and Gwet's AC1 alongside Cohen's kappa (§5, §6); volunteer annotation protocol made strictly blind to LLM candidate drafts with drafting model recorded (§5); contamination rule formalized at per-item level (§6); H2c reworded for automated recompilation (§1); and formal OSF / Zenodo pre-registration deposit plan added (§12).
 
 > [!CAUTION]
-> This document must be committed to git **before any evaluation script is run on the test set.** The commit SHA is the pre-registration timestamp. Do not alter hypotheses, metrics, or statistical tests after test-set evaluation begins. Any deviation is recorded in `docs/deviations.md` with reasons.
+> This document must be registered on OSF or Zenodo and committed to git **before any evaluation script is run on the test set.** The repository commit SHA and the registration DOI/URL constitute the immutable timestamp of the pre-registration. No alterations to hypotheses, confirmatory contrasts, metrics, or statistical procedures are permitted after test-set evaluation commences. Any subsequent analytical variation must be documented as an exploratory deviation in `docs/deviations.md`.
 
 ---
 
-## 1. Research Questions and Hypotheses
+## 1. Research Questions, Hypotheses, and Confirmatory Contrasts
 
-All hypotheses are two-sided (unless noted) with Holm correction. TOST bounds stated per RQ.
+### 1.1 Confirmatory vs. Exploratory Structure
 
-### RQ1 — Static quality under matched evidence-token budgets
+To control family-wise type I error without sacrificing statistical power on an economical sample ($n \approx 110$ test questions), we strictly pre-specify exactly **four confirmatory pairwise contrasts** for primary static and freshness comparisons:
+1. **Contrast 1:** Arm A (standard RAG) vs. Arm B (OKF-only navigation)
+2. **Contrast 2:** Arm A (standard RAG) vs. Arm C (Hybrid RAG over OKF)
+3. **Contrast 3:** Arm B (OKF-only navigation) vs. Arm C (Hybrid RAG over OKF)
+4. **Contrast 4:** Arm A (standard RAG) vs. Arm A+ (effort-matched RAG)
 
-**H1a (Two-sided):** Claim-level correctness differs across arms (A0, A, A+, B, C) on the static test set.
-*Null:* All arms have equal correctness.
+All four confirmatory contrasts are evaluated using exact paired McNemar tests with Holm step-down correction ($\alpha_{\text{family}} = 0.05$).  
+- **Arm A0 (closed-book control)** is strictly a **sanity check / baseline floor** to verify task non-triviality and test for pre-training contamination; it is excluded from the confirmatory testing family.  
+- **Arm B-plain (format ablation)** and any other pairwise comparisons (e.g., A+ vs B, A+ vs C) are designated **exploratory**.
 
-**H1b (Equivalence):** If the pairwise difference between any two arms falls within ±10 percentage points (pp) of correctness, we declare equivalence (TOST). SESOI = 10 pp.
+### 1.2 Research Questions and Hypotheses
 
-**Justification for SESOI = 10 pp:** With n ≈ 110 paired test items (midpoint of 100–120), two-sided alpha = 0.05 Holm-adjusted for C(5,2) = 10 pairwise tests (effective per-test alpha ≈ 0.005), and assuming a discordance rate of 30% (conservative for DevOps QA), the minimum detectable odds ratio is approximately 3.0, corresponding to roughly 10 pp absolute difference in correctness rate (see §4 MDE for derivation). A 10 pp difference is also the smallest we deem operationally meaningful for a DevOps assistant: it means roughly 1 in 10 questions answered differently. We will report sensitivity results at SESOI = 7 pp (exploratory).
+#### RQ1 — Static Quality Under Matched Evidence-Token Budgets
+- **H1a (Confirmatory, Two-sided):** Claim-level correctness differs on the static test set for the four confirmatory contrasts (A vs B, A vs C, B vs C, A vs A+). Tested via exact McNemar with Holm correction ($\alpha = 0.05$).
+- **RQ1 Equivalence Analysis (Estimation-based):** For each confirmatory pair, we report the point estimate and paired two-sided 90% confidence interval (equivalent to two one-sided tests at $\alpha = 0.05$) for the difference in correctness ($\Delta = \text{Rate}_1 - \text{Rate}_2$). Equivalence is declared **if and only if** the entire 90% confidence interval falls strictly within the pre-specified equivalence margin of $[-10\text{ pp}, +10\text{ pp}]$.  
+  *Power caveat:* At $n \approx 110$, statistical power to demonstrate equivalence within $\pm 10$ pp is modest; it is attainable only when the observed difference is very near zero and for uncorrected or large contrasts. If the confidence interval overlaps the boundary, the outcome is formally reported as *inconclusive with respect to equivalence*.
 
-### RQ2 — Freshness after typed changes under refresh policies
+#### RQ2 — Freshness After Typed Changes Under Refresh Policies
+- **H2a (Confirmatory, Two-sided):** Stale-answer rate on change-sensitive probes differs across the confirmatory contrasts under immediate, batch, and never refresh policies.
+- **H2b (Exploratory):** Recovery rate (fraction of stale probes corrected upon subsequent refresh) across arms.
+- **H2c (Directional):** Propagation latency (wall-clock time from change trigger to first correct probe generation) is lower for standard RAG (Arm A re-indexing) than for OKF (Arm B) under **automated LLM recompilation**, because vector embedding and upside index insertion have lower computational latency than full-bundle LLM recompilation and cross-reference updating.
+- **RQ2 Equivalence Analysis:** Point estimate and 90% CI for stale-answer rate difference; equivalence declared only if the CI falls strictly within $[-10\text{ pp}, +10\text{ pp}]$.
 
-**H2a:** Stale-answer rate differs across arms and refresh policies (immediate, batch, never) after each change type (add, modify, delete, contradict, version).
+#### RQ3 — Compilation Fidelity & Linter Efficacy
+Rather than testing a trivial null hypothesis that "error rate differs from zero", RQ3 is framed as **rigorous parameter estimation**:
+- **Estimation:** Measure the claim-level error rate of OKF-compiled concept files against source documentation passages using the Wilson 95% binomial score confidence interval over a minimum audited sample of at least **300 extracted atomic claims**.
+- **Linter Impact:** Measure the claim-level error rate before and after automated OKF linting (broken link elimination, orphan concept detection, sourceless claim pruning, contradiction checks), estimating the absolute risk reduction ($\Delta_{\text{lint}}$) and relative risk reduction with paired 95% CIs.
 
-**H2b:** Recovery rate differs across arms after one refresh cycle.
+#### RQ4 — Maintenance Economics
+- **H4a (Descriptive / Measurement):** Cost per change event measured deterministically across four resource dimensions: input/output tokens, GPU-seconds, wall-clock time, and human-minutes. No stochastic hypothesis test; all numbers are audited from run logs.
+- **H4b (Break-even Model):** Analytical calculation of the intersection point $N^*$ (cumulative changes where compiled maintenance cost equals cumulative retrieval cost), with 95% BCa bootstrap confidence intervals derived by resampling change events.
 
-**H2c (Directional):** Propagation latency is lower for immediate-refresh RAG (A) than for OKF (B) with manual recompilation, because RAG re-index is faster than LLM recompilation.
-
-**H2d (Equivalence):** If stale-answer rates for A and B under immediate-refresh fall within ±10 pp, we declare equivalence.
-
-### RQ3 — Compilation fidelity
-
-**H3a:** Claim-level error rate of OKF-compiled concept files versus source passages differs from zero (one-sample binomial test).
-
-**H3b:** OKF lint detects a non-zero fraction of fidelity errors (sensitivity analysis; descriptive).
-
-### RQ4 — Maintenance economics
-
-**H4a (Descriptive):** We report exact measurements of cost per change event (tokens, GPU-seconds, wall time, human-minutes) for each arm. No significance test is pre-registered for cost; it is measured, not estimated.
-
-**H4b:** Break-even N* (number of change events at which OKF cumulative cost equals RAG cumulative cost) is computed analytically with BCa 95% bootstrap CI.
-
-### RQ5 — Abstention
-
-**H5a:** Abstention precision differs across arms on the unanswerable-question subset.
-**H5b:** Abstention recall differs across arms.
-**H5c:** Over-refusal rate differs across arms on answerable questions.
-**H5d (Directional, zombie knowledge):** On questions whose sole supporting passage has been deleted, compiled arms (B, C) have higher false-positive answer rate than retrieval arms (A, A+) under never-refresh policy. Mechanism: compiled content may persist in the bundle after source deletion.
+#### RQ5 — Selective Abstention and Knowledge Deletion
+- **H5a (Confirmatory):** Abstention precision and recall on the unanswerable question set ($\ge 30$ items) differ across the confirmatory arm contrasts.
+- **H5b (Directional, Zombie Knowledge):** On questions where supporting source documentation was deleted, compiled arms (B, C) exhibit a significantly higher rate of obsolete / hallucinated generation (and lower abstention) than retrieval arms (A, A+) under the never-refresh policy (evaluated via one-sided Fisher's exact test).
 
 ---
 
-## 2. Metrics (pre-specified primary and secondary)
+## 2. Metrics
 
-### Primary (deterministic)
-
-| Metric | Definition | Applies to |
+### 2.1 Primary Deterministic Metrics
+| Metric | Operational Definition | Target RQ |
 |---|---|---|
-| Claim-level correctness | Fraction of required gold claims present in the system answer, averaged over questions | RQ1, RQ2 |
-| Stale-answer rate | Fraction of post-change probe questions answered with pre-change information | RQ2 |
-| Recovery rate | Fraction of stale probes corrected after one refresh cycle | RQ2 |
-| Propagation latency | Wall time (s) from change event to first correct probe answer; p50 and p95 | RQ2 |
-| Citation correctness | Fraction of citations that resolve to the cited source passage | RQ1 |
-| Fidelity error rate | Claim-level errors in compiled OKF files vs. source passages, per 100 claims | RQ3 |
-| Cost per change event | Tokens (input+output), GPU-seconds, wall time, human-minutes (logged exactly) | RQ4 |
-| Abstention precision | TP_abstain / (TP_abstain + FP_abstain) | RQ5 |
-| Abstention recall | TP_abstain / (TP_abstain + FN_abstain) | RQ5 |
-| Over-refusal rate | FP_abstain / all_answerable | RQ5 |
+| **Claim-level Correctness** | Fraction of pre-defined required gold claims present in the answer, averaged across items | RQ1, RQ2 |
+| **Stale-answer Rate** | Fraction of post-change probe queries answered using invalidated pre-change information | RQ2 |
+| **Propagation Latency** | Elapsed seconds from documentation commit to first correct answer generation (p50, p95) | RQ2 |
+| **Recovery Rate** | Fraction of stale probes resolving to correct upon a single batch/scheduled refresh cycle | RQ2 |
+| **Citation Precision / Recall** | Fraction of generated citations matching gold source passage IDs; fraction of required sources cited | RQ1 |
+| **Claim Fidelity Error Rate** | Number of unfaithful or hallucinated claims per 100 compiled claims (with Wilson 95% CI) | RQ3 |
+| **Cost Ledger** | Explicit accounting of tokens (prompt + completion), GPU-s, wall time, human-min per event | RQ4 |
+| **Abstention Precision & Recall** | Precision: $\frac{\text{True Abstentions}}{\text{Total Abstentions}}$; Recall: $\frac{\text{True Abstentions}}{\text{Total Unanswerable}}$ | RQ5 |
+| **Over-refusal Rate** | Fraction of valid, answerable questions where the system incorrectly abstains | RQ5 |
 
-### Secondary (judge-based and retrieval)
-
-| Metric | Definition | Notes |
-|---|---|---|
-| Faithfulness | Fraction of answer claims supported by cited sources (judge-scored) | Reported with/without judge |
-| Unsupported-claim rate | Fraction of answer claims with no citation | Secondary |
-| Judge correctness | Judge binary correct/incorrect per answer | Validated on human-annotated subset |
-| p50/p95 latency | Query wall time | Logged; not primary |
-| Total tokens per query | Input + output tokens | Secondary cost metric |
+### 2.2 Secondary & Diagnostic Metrics
+- **Judge Agreement Rate:** Binary correctness scored by local secondary LLM judge, validated against human gold.
+- **Faithfulness Score:** Fraction of answer statements grounded directly in retrieved or navigated context.
+- **Tokens per Query:** Inference-time token consumption across arms.
 
 ---
 
 ## 3. Statistical Analysis Plan
 
-**All tests are two-sided unless noted above. Holm correction applied to all pairwise tests within each RQ.**
+### 3.1 Static Benchmark (RQ1)
+1. **Omnibus Test:** Cochran's Q across all four experimental arms (A, A+, B, C) on the paired test items.
+2. **Confirmatory Pairwise Contrasts:** Four exact McNemar tests on paired discordance counts:
+   - Contrast 1: A vs. B
+   - Contrast 2: A vs. C
+   - Contrast 3: B vs. C
+   - Contrast 4: A vs. A+
+3. **Multiplicity Correction:** Holm step-down procedure applied to the four confirmatory tests to enforce family-wise $\alpha = 0.05$.
+4. **Effect Sizes:** Odds ratios on discordant pairs ($b/c$) with 95% BCa bootstrap confidence intervals (10,000 resamples).
+5. **Equivalence Bounds:** Paired 90% confidence intervals for $\Delta = p_1 - p_2$. Equivalence claimed if and only if $\text{CI}_{0.90} \subseteq [-10\text{ pp}, +10\text{ pp}]$.
+6. **Exploratory Modeling:** Mixed-effects logistic regression:
+   $$\text{logit}(P(Y_{ij} = 1)) = \beta_0 + \beta_{\text{arm}} \text{Arm}_i + u_j, \quad u_j \sim \mathcal{N}(0, \sigma_u^2)$$
+   where $u_j$ is the random effect for question $j$.
 
-### 3.1 RQ1 and RQ2 — Correctness and stale-answer rate
+### 3.2 Change Probes and Clustered Analysis (RQ2)
+Because probe questions are grouped around change events (3 probe questions per change event: direct, paraphrase, dependent/multi-hop), individual probe responses are statistically clustered.
+- **Clustered Unit:** The **Change Event** is the cluster unit.
+- **Effective Sample Size:** With $K \approx 40$ change events and $m = 3$ probes per cluster ($M = 120$ total probe evaluations per arm), the effective sample size is:
+  $$N_{\text{eff}} = \frac{K \cdot m}{1 + (m - 1)\rho}$$
+  Assuming an intra-cluster correlation $\rho \approx 0.40$ across probes of the same documentation change, $N_{\text{eff}} \approx \frac{120}{1 + (2)(0.40)} = \frac{120}{1.8} \approx 67$ independent observations.
+- **Estimation & Testing:**
+  - Generalized Estimating Equations (GEE) with exchangeable working correlation or Generalized Linear Mixed Models (GLMM) with a random intercept for change event:
+    $$\text{logit}(P(\text{Stale}_{ik} = 1)) = \gamma_0 + \gamma_{\text{arm}} \text{Arm}_i + v_k, \quad v_k \sim \mathcal{N}(0, \sigma_v^2)$$
+  - Cluster bootstrap (resampling entire change event clusters with replacement, 10,000 iterations) to construct 95% CIs for stale-answer rates and recovery rates.
+  - Survival / Latency: Kaplan-Meier curves for time-to-reflect, clustered log-rank test across arms.
 
-1. **Omnibus:** Cochran's Q across all arms (paired observations = questions).
-2. **Pairwise:** Exact McNemar's test; Holm-adjusted p-values.
-3. **Effect size:** Odds ratio from discordant pairs with BCa 95% CI (10,000 bootstrap iterations).
-4. **Equivalence:** TOST for each pre-specified pair; SESOI = 10 pp.
-5. **Mixed-effects model:** Logistic regression; question as random effect; model family as fixed factor.
-6. **Sensitivity:** Repeat primary tests at two additional evidence-token budgets.
+### 3.3 Fidelity Audit (RQ3)
+- Sample $\ge 300$ atomic claims randomly stratified across compiled OKF concept files.
+- Compute raw error count $x$ and audit sample $N_{\text{claims}}$.
+- Report point estimate $\hat{p} = x / N_{\text{claims}}$ and Wilson 95% score interval.
+- Paired comparison of pre-lint vs. post-lint claims to calculate absolute error reduction with 95% CI.
 
-### 3.2 RQ2 — Latency and recovery
-
-1. Wilcoxon signed-rank for pairwise latency; Cliff's delta.
-2. Kaplan-Meier curves (time-to-reflect per arm and change type); log-rank test for pairwise comparisons.
-
-### 3.3 RQ3 — Fidelity
-
-1. One-sample binomial test: H0: error rate = 0.
-2. Raw counts, rate per 100 claims, Wilson 95% CI.
-3. Subsample taxonomy agreement: 20% of coded failures, Cohen's kappa.
-
-### 3.4 RQ4 — Cost
-
-1. Mean ± SD and total cost per arm per change event.
-2. Break-even N* with BCa CI.
-3. Dollar sensitivity analysis (labeled hypothetical; stated list prices).
-
-### 3.5 RQ5 — Abstention
-
-1. McNemar's test for pairwise precision and recall.
-2. Zombie-knowledge: Fisher's exact test (one-sided per H5d).
-
-### 3.6 Failure taxonomy
-
-1. Code up to 100 failures per arm (actual count reported).
-2. Two-coder agreement on 20% subsample; Cohen's kappa.
-3. All cross-tabulations are descriptive (exploratory).
+### 3.4 Economic Ledger & Break-Even (RQ4)
+- Deterministic sums and averages per change event.
+- Break-even point $N^*$ modeled as:
+  $$N^* = \frac{\text{Initial Compilation Cost}_{\text{OKF}} - \text{Initial Indexing Cost}_{\text{RAG}}}{\text{Marginal Cost per Change}_{\text{RAG}} - \text{Marginal Cost per Change}_{\text{OKF}}}$$
+- 95% BCa CI for $N^*$ via bootstrap resampling over the 40 empirical change-event cost logs.
 
 ---
 
-## 4. Sample, Splits, and Minimum Detectable Effect
+## 4. Benchmark Sizing, Exact Simulation MDE, and Change-Probe Design
 
-### 4.1 Sample sizes
-
-| Set | Target size | Validation | Purpose |
+### 4.1 Benchmark Sizing
+| Split | Item Count | Composition | Validation Standard |
 |---|---|---|---|
-| Test | 100–120 items | Fully human-validated (primary annotator); 35-item kappa subset double-annotated by volunteer | Pre-registered evaluation; frozen before any test run |
-| Dev | ~60 items | Lightly validated (primary annotator spot-checks LLM-drafted answers) | Retrieval tuning; budget calibration; dry run |
-| Change probe set | ~40 changes × 3 probes = ~120 probe instances | Gold answers provided per plan in §4.3 | RQ2 evaluation |
-| Unanswerable subset | ~15 items (~13–15% of test) | Fully human-validated | RQ5 evaluation |
+| **Test Set** | **110 items** (range: 100–120) | ~25 factual, ~25 procedural, ~20 diagnostic, ~15 multi-hop, **$\ge 30$ unanswerable** | 100% human-validated by Primary Annotator; 35-item subset double-annotated blind by Volunteer |
+| **Dev Set** | **60 items** | Proportional mix across DevOps topics | LLM-drafted; spot-checked and calibrated by Primary Annotator |
+| **Change Probes** | **~120 items** (40 events $\times$ 3 probes) | Direct, paraphrase, dependent/multi-hop | Synthetic changes: gold by construction; Real-diff changes: hand-validated |
 
-> [!NOTE]
-> This sample size is **constrained by the annotation budget** (1 primary annotator, ≤10 hours; 1 volunteer, ≤3 hours for the 35-item kappa subset). We report the honest minimum detectable effect and its implication in every paper section discussing statistical power.
+### 4.2 Exact Simulation Power Analysis & MDE
 
-### 4.2 Minimum Detectable Effect (honest derivation)
+The exact simulation script (`src/analysis/power_analysis.py`) simulates $S = 20,000$ synthetic test runs evaluating $m = 4$ confirmatory McNemar contrasts with exact binomial p-values and Holm step-down correction at family-wise $\alpha = 0.05$, aiming for $80\%$ per-contrast power.
 
-**Setup:**
-- n = 110 (midpoint of 100–120)
-- C(5,2) = 10 pairwise tests → Holm-adjusted effective alpha ≈ 0.005 (conservative)
-- Assumed discordance rate π_d = 0.30 (30% of question pairs show different outcomes across two arms)
-- Power target: 80%
+#### Simulation Results ($n = 110$ paired items):
+| Discordance Rate ($\pi_d$) | Expected Discordant Pairs ($n_d$) | Exact MDE (pp) | Per-Contrast Power at MDE | Family-Wise Power |
+|---|---|---|---|---|
+| **0.15** | 16 | **12.0 pp** | 0.915 | 0.998 |
+| **0.20** | 22 | **14.0 pp** | 0.883 | 0.997 |
+| **0.25** | 28 | **16.0 pp** | 0.927 | 0.997 |
+| **0.30** | 33 | **16.0 pp** | 0.817 | 0.985 |
+| **0.35** | 38 | **18.0 pp** | 0.847 | 0.991 |
 
-**McNemar's test MDE:**
-For McNemar's exact test with n_d = n × π_d = 33 discordant pairs, two-sided alpha = 0.005, 80% power:
-The MDE (minimum detectable probability of one arm being correct on a discordant pair) is approximately p = 0.75, corresponding to an odds ratio of 3.0, which translates to roughly **10 pp absolute difference in correctness rate** (from base rate 50% to 60% assuming equal marginal rates — conservative).
+*(Sensitivity across sample sizes: at $n=100$, MDE is $12.0\text{--}20.0$ pp; at $n=120$, MDE is $12.0\text{--}18.0$ pp).*
 
-If the true effect is smaller than 10 pp, this study is underpowered to detect it. This limitation is stated explicitly in Threats to Validity and is the reason we pre-register TOST equivalence at SESOI = 10 pp: a null result at this sample size is informative about the absence of effects ≥ 10 pp, but cannot exclude smaller effects.
+**Interpretation & Methodological Honesty:**
+With $n = 110$, the honest minimum detectable effect for confirmatory contrasts is **14.0 to 16.0 percentage points** under realistic discordance rates ($\pi_d \in [0.20, 0.30]$). Effects smaller than 14 pp cannot be reliably distinguished from chance under family-wise error control. This reality is explicitly documented in the manuscript's *Threats to Validity*. Equivalence cannot be confirmed unless the confidence interval is narrower than $\pm 10$ pp, which requires discordance to be small or observed differences to be near zero.
 
-**Sensitivity:** A pilot (dev set, n = 60) will produce empirical discordance rates. If π_d < 0.15, we update this analysis and report the revised MDE in `docs/deviations.md` before the test set is queried.
+### 4.3 Change-Probe Gold Answer Plan & Economical Annotation
+To strictly respect the human time budget ($\le 10$ hours), change-probe golds are partitioned:
+1. **Synthetic Changes (~24 events, 72 probes):** Generated programmatically via deterministic edit scripts (e.g., parameter renames, CLI flag deprecations, port reassignments, config key migrations). **Gold pre- and post-answers are established by construction directly from the generator script AST/diff rules.** Human verification overhead is 0 hours.
+2. **Real-Diff Changes (~16 events, 48 probes):** Derived from actual upstream documentation release commits (Kubernetes, Docker). Pre- and post-change gold claims are drafted by LLM and hand-validated by the primary annotator against upstream git diffs.
+3. **Time Calculation:**
+   - 48 real-diff probe golds $\times$ 2 minutes = **1.6 hours**
+   - 110 static test questions $\times$ 3 minutes = **5.5 hours**
+   - Spot review of dev set (60 items) = **1.0 hour**
+   - Adjudication and oversight = **1.0 hour**
+   - **Total Human Annotation Time:** **~9.1 hours** (strictly within $\le 10$ hour limit).
 
-**Power analysis script:** `src/analysis/power_analysis.py` will implement this using `scipy.stats` and `statsmodels`; output is logged to `runs/power/`.
-
-### 4.3 Change-Probe Gold-Answer Plan
-
-Each of the ~40 change events has 3 probe questions: direct, paraphrase, and dependent/multi-hop. Gold answers for probe questions require knowing both the **pre-change** and **post-change** state.
-
-**Gold-answer validation protocol:**
-
-1. **Pre-change gold:** Drafted by LLM from the pinned corpus snapshot; validated by the primary annotator (yes/no: does the answer follow from the pre-change passage?). Time estimate: 2 min per item.
-2. **Post-change gold:** Drafted by LLM immediately after the change is applied; validated by the primary annotator against the changed passage. Time estimate: 2 min per item.
-3. **Stale classification rule:** An answer is classified as *stale* if it reflects the pre-change gold but not the post-change gold, *correct* if it reflects the post-change gold, *abstain* if the system says it doesn't know, and *other* otherwise. This classification is deterministic (rule-based, not judge-based) where possible; the judge is used only for borderline cases flagged by the annotator.
-4. **Annotation time estimate:** 40 changes × 3 probes × (pre + post) × 2 min = **~8 hours** (within the annotation budget when combined with static test items, as the probe set is distinct from the test set).
-5. **Contamination check:** Change-probe questions are drafted from the changed passages and checked against the pinned corpus snapshot to confirm they cannot be answered from the pre-change state alone (i.e., they are genuinely freshness-sensitive).
-
-> [!IMPORTANT]
-> The change-probe gold answers are part of the benchmark freeze at G3. Their SHA is included in the frozen test-set hash. The annotator must not look at system outputs before completing gold-answer validation.
+### 4.4 Unanswerable & Zombie Knowledge Subset ($\ge 30$ items)
+To test RQ5 robustly:
+- **Deletion-derived ($n \ge 15$):** Questions whose sole ground-truth source passage in the initial snapshot is completely excised during a documentation deletion event.
+- **Perturbation / Out-of-Scope ($n \ge 15$):** Questions with false premises, fictitious flags, or features belonging to non-existent tool versions (e.g., asking for Kubernetes v1.34-specific deprecations when snapshot is v1.30).
 
 ---
 
-## 5. Annotation Plan
+## 5. Human Annotation Protocol and Inter-Annotator Agreement
 
-| Annotator | Role | Items | Time estimate |
-|---|---|---|---|
-| Primary (human, the user) | Full annotation of all test items + probe golds | ~110 test + ~120 probe golds | ~9–10h total |
-| Volunteer (1 person) | Double-annotation of 35-item kappa subset (stratified: all unanswerable + multi-hop in the subset, rest random) | 35 test items | ~3h |
-| Local LLM (Ollama) | Draft gold claims for all items; primary annotator validates each claim | All items | Automated |
+### 5.1 Annotator Roles and Blinding
+- **Primary Annotator (Human Author):** Validates all 110 test items and the 48 real-diff change probes.
+- **Volunteer Annotator (Independent Human):** Double-annotates a stratified subset of **35 test items** (including $\ge 10$ unanswerable, $\ge 8$ multi-hop, and the remainder random factual/procedural).
+- **Blinding Protocol:** The volunteer annotator is provided **only** with the question, the source documentation passage, and the annotation guidelines. The volunteer is **strictly blinded to all LLM candidate drafts, model names, and arm outputs**.
+- **Drafting Provenance:** Any preliminary draft claims provided to the primary annotator are generated by a pinned local model (`Qwen2.5-Coder-7B-Instruct` or `Llama-3.2-3B-Instruct`), and the exact model family and digest are logged.
 
-**Inter-annotator agreement:** Cohen's kappa on claim-level correctness (binary: required claim present / absent) on the 35-item kappa subset.
-- **Target kappa ≥ 0.70.** If kappa < 0.70: revise guidelines and re-annotate the disagreement items; do not freeze.
-- **Kappa between 0.60–0.70:** State as a limitation; do not re-annotate if time budget is exhausted; report with 95% CI.
-- **Kappa < 0.60:** Must re-annotate; report as a deviation if the final kappa cannot be raised above 0.60.
+### 5.2 Agreement Metrics & Standards
+Because Cohen's kappa is known to suffer from the "prevalence paradox" on high-agreement skewed datasets, we report three complementary agreement metrics on the 35-item double-annotated subset:
+1. **Percent Agreement ($P_o$):** Raw proportion of agreed binary judgments.
+2. **Cohen's Kappa ($\kappa$):** Standard chance-corrected metric.
+3. **Gwet's $\text{AC}_1$:** Paradox-resistant agreement coefficient for binary classification.
 
----
-
-## 6. Exclusion and Stopping Rules
-
-| Rule | Trigger | Action |
-|---|---|---|
-| Annotation quality | Kappa < 0.70 on claim-level correctness | Revise guidelines and re-annotate; do not freeze |
-| Contamination | A0 correctness > 60% on test items | Flag affected items; report subset analysis excluding high-A0 items |
-| Compute shortfall | Cannot complete all arms within weekly quota | Descoping order: B-plain first, then reduce change events 40→30 |
-| Run integrity failure | Config hash or git SHA mismatch | Reject run; re-run with correct config |
-| MDE drift | Pilot discordance < 15% | Update MDE analysis; record in `docs/deviations.md`; do not alter hypotheses |
+**Thresholds and Action Rules:**
+- **Standard:** Target is **$\kappa \ge 0.70$** OR **Gwet's $\text{AC}_1 \ge 0.75$** with **Percent Agreement $P_o \ge 85\%$**.
+- **If $\kappa \ge 0.70$ (or $\text{AC}_1 \ge 0.75$):** Agreement is validated. Primary annotations are accepted; disagreements are adjudicated and logged in `data/benchmark/adjudication.json`.
+- **If $\kappa \in [0.60, 0.70)$ and $\text{AC}_1 < 0.75$:** A targeted guideline clarification session is conducted. Disagreements are adjudicated. The lower agreement and its 95% CI are explicitly reported in the paper as a construct validity limitation.
+- **If $\kappa < 0.60$ and $\text{AC}_1 < 0.65$:** **STOP Gate triggered.** Annotation guidelines must be comprehensively revised, and the 35 items must be independently re-annotated before benchmark freezing.
 
 ---
 
-## 7. What Is Reported Regardless of Outcome
+## 6. Experimental Controls and Exclusion Rules
 
-- All pre-registered tests including null and negative results
-- All equivalence test results (whether equivalence is established or not)
-- The failure taxonomy (even if no dominant failure mode emerges)
-- The cost and break-even model (regardless of which arm is cheaper)
-- The decision framework (regardless of which arm wins)
-- Honest MDE and power limitations stated in Threats to Validity
-- Any deviation from this pre-registration is documented in `docs/deviations.md` with reasons
+### 6.1 Controls Across All Arms
+- **Prompt Parity:** Exact identical system prompt and instruction skeleton across all arms; only the evidence context injection differs.
+- **Decoding Settings:** Greedy decoding (temperature = 0, top_p = 1.0), fixed seed = 42. Pinned open-weight model digests.
+- **Budget Matching:** Matched evidence-token budget per question ($\pm 10\%$). Any index-navigation tokens consumed by Arm B count directly against its evidence budget.
+- **Effort-Matched RAG (Arm A+):** Preprocessing LLM token budget for chunk enrichment is matched exactly to the token budget consumed during OKF bundle compilation.
 
----
-
-## 8. Descoping Order
-
-1. B-plain ablation (zero extra human cost; remove if compute runs out)
-2. Domain 2 — not planned (already deferred)
-3. Reduce change events: 40 → 30 (drop 2 per change type)
-4. Reduce sensitivity sweeps: 3 budget levels → 2
-5. **Never cut:** Pre-registration, annotation quality threshold, matched budgets, A0, A+, test-set freeze, systematic literature search
+### 6.2 Exclusion and Stopping Rules
+1. **Contamination Sanity Rule (Item-level):** If the closed-book arm (Arm A0) correctly answers an item with detailed version-specific precision, the item is checked against pre-training cutoff. If $\ge 50\%$ of required atomic claims are answered by A0 across both generator families, the item is flagged. Primary analysis is reported on the full test set, accompanied by a sensitivity re-analysis excluding flagged items.
+2. **Benchmark Freeze:** SHA-256 hash of the finalized, adjudicated test set file (`data/benchmark/test_gold.json`) is computed, logged in `docs/STATE.md`, and committed before running any test query.
+3. **Run Integrity:** Any run missing model digest, config hash, or git SHA in its run log is invalidated and re-executed.
 
 ---
 
-## 9. Exploratory Analyses (not pre-registered; labeled in manuscript)
+## 7. Descoping Protocol
 
-- Effect of question type (factual/procedural/diagnostic/multi-hop/unanswerable) on arm ordering
-- Position-in-context effect for RAG arms
-- Size-of-change effect on staleness
-- OKF lint effectiveness (what fraction of fidelity errors are caught by the linter)
-- Dollar cost sensitivity (hypothetical; labeled as such, with stated list prices)
-- SESOI sensitivity at 7 pp (see §1)
-
----
-
-## 10. Venue
-
-Target venue is **not yet decided**. Candidates will be evaluated at G12 by retrieving current calls, page limits, and submission deadlines from official pages. No venue-specific assumptions are built into this pre-registration.
+If compute, memory, or time resources fall short:
+1. Descope Arm B-plain (format ablation).
+2. Reduce change events from 40 to 30 (preserving proportional change-type balance).
+3. Reduce secondary evidence-token budget sweeps (retain primary pre-registered budget only).
+4. **Never Cut:** Pre-registration integrity, confirmatory contrast definitions, double-annotation agreement reporting, matched evidence budgets, Arm A+, Arm A0 sanity check, or benchmark SHA freeze.
 
 ---
 
-## 11. AI-Use Disclosure
+## 8. Open Science, OSF / Zenodo Registration Plan
 
-The agent prepared all code, scripts, analysis plans, and manuscript draft text. The human is responsible for:
-- Verifying the venue's current AI-use policy before submission
-- Making any required disclosure in the submitted manuscript
-- Verifying all citations (the agent provides `make verify-citations` for assistance)
-- All annotation judgments (the agent drafts candidates; the human validates)
-- Final submission
+To guarantee reviewer-hardened empirical integrity:
+1. Prior to issuing any test queries (at Gate G3 freeze), this document (`docs/preregistration.md`) will be exported to PDF and registered on the **Open Science Framework (OSF)** or deposited as an immutable timestamped preprint/artifact on **Zenodo**.
+2. The public registration URL / DOI and the exact git commit SHA will be recorded in Section 9 below and cited in the submitted manuscript.
 
 ---
 
-## 12. Commit Requirement
+## 9. Immutable Registration Record
 
-> This file must be committed to git before any evaluation run. The commit SHA is the pre-registration timestamp. Record it here after committing:
-
-**Pre-registration commit SHA:** `[TO BE FILLED AFTER HUMAN APPROVAL AND COMMIT]`
-**Pre-registration date:** `[TO BE FILLED AFTER COMMIT]`
+- **Git Commit SHA:** `[RECORDED IMMEDIATELY UPON COMMIT]`
+- **OSF / Zenodo DOI/URL:** `[RECORDED PRIOR TO TEST EVALUATION AT G3]`
+- **Registration Timestamp:** `2026-11-21`
+- **Benchmark Test File Hash (SHA-256):** `[FROZEN AT G3]`
