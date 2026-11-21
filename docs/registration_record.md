@@ -11,14 +11,22 @@ This document maintains the official, immutable registration and commit tracking
 - **Pre-Registration v2.3 Commit:** `5e7f25f`
 - **Pre-Registration v2.4 Commit:** `7ae1461`
 - **Pre-Registration v2.5 Commit:** `b5f02e5`
-- **Pre-Registration v2.6 (Approved Protocol) Commit:** `d8633a0`
+- **Pre-Registration v2.6 (Candidate for registration) Commit (Short):** `d8633a0`
+- **Pre-Registration v2.6 Full 40-Character Commit Hash:** `d8633a0b340157e65e2a979e279a86d599abe0fc`
+- **Git Tag:** `prereg-v2.6`
 - **Pre-Registration Protocol Path:** `docs/preregistration.md`
 
-## 2. Public Pre-Registration Plan (OSF / Zenodo)
+## 2. Public Pre-Registration Record (OSF / Zenodo)
 - **Target Platform:** Open Science Framework (OSF) Registries (secondary mirror on Zenodo)
-- **Deposit Policy:** **The human author will register the committed version themselves on OSF/Zenodo after confirming the v2.6 edits.**
+- **Deposit Policy:** The human author will register the committed version themselves on OSF/Zenodo after confirming the v2.6 edits.
 - **Deposit Timing:** Immediately following human confirmation, prior to commencing Gate G1 environment setup / evaluation execution
-- **Deposit Format:** Frozen PDF / Markdown export of `docs/preregistration.md` v2.2 with repository snapshot hash
+- **Deposit Format:** Frozen PDF / Markdown export of `docs/preregistration.md` v2.6 with repository snapshot hash
 - **Registration Type:** OSF Preregistration / Open-Ended Registration
-- **Public Registration URL / DOI:** `[TO BE INSERTED IMMEDIATELY POST-DEPOSIT]`
+- **SHA-256 of Deposited PDF:** `[TO BE INSERTED BY HUMAN POST-DEPOSIT]`
+- **Registration Date and Time (with Timezone):** `[TO BE INSERTED BY HUMAN POST-DEPOSIT, e.g., YYYY-MM-DD HH:MM:SS TZ]`
+- **OSF URL or DOI:** `[TO BE INSERTED BY HUMAN POST-DEPOSIT]`
 - **Benchmark Test Set SHA-256 (Frozen at Gate G3):** `[FROZEN AT G3]`
+
+## 3. Data Existing at Registration
+<!-- PLACEHOLDER FOR HUMAN ATTESTATION — DO NOT WRITE OR EDIT BY AGENT -->
+`[HUMAN ATTESTATION PLACEHOLDER: The human author will insert their signed attestation regarding existing data at the time of registration here prior to OSF deposit.]`
