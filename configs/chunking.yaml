@@ -1,0 +1,24 @@
+# configs/chunking.yaml
+# Deterministic Corpus Chunking Parameters (Gate G3 / G4)
+chunking_parameters:
+  chunk_size_chars: 1000
+  overlap_chars: 150
+  min_chunk_chars: 50
+  respect_code_fences: true
+  respect_yaml_blocks: true
+  strip_html: true
+  encoding: "utf-8"
+  deterministic_sort: true
+  container_skip_tags:
+    - "script"
+    - "style"
+    - "nav"
+    - "header"
+    - "footer"
+    - "aside"
+    - "noscript"
+    - "head"
+paths:
+  manifest: "data/corpus_snapshot/MANIFEST_fetched.json"
+  raw_dir: "data/corpus_snapshot/raw"
+  out_dir: "data/corpus_snapshot/chunks"

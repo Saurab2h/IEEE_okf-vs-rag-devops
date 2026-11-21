@@ -52,3 +52,4 @@ runs/cache/*.bin
 data/corpus_snapshot/raw/
 data/corpus_snapshot/*.tar.gz
 
+data/corpus_snapshot/chunks/

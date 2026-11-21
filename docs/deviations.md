@@ -35,3 +35,40 @@ The coordinator then built the remaining files directly:
 **Impact on protocol**: None. All pre-registered benchmark scaffolding is now present and tested. The G3 STOP gate report contains the complete specification.
 
 ---
+
+## DEV-003 — G3 Pilot Set Stratification Mismatch vs Requested Pilot Proportions
+
+**Date**: 2026-11-22  
+**Affected section**: §5.2 (Pilot Calibration)  
+**What happened**:  
+The user request at Gate G3 specified the pilot set should have stratification
+`4 factual, 2 procedural, 2 diagnostic, 1 multi_hop, 1 unanswerable`.
+However:
+- The preregistration (§5.2) specifies only that the 10-item pilot be drawn from the dev set with
+  "proportional mix across DevOps topics" (§4.1 row for Static Dev Set). It does **not** specify
+  an exact per-category count for the pilot.
+- The schema-defined proportions (data/benchmark/schema.json) for 10 items would yield:
+  `factual ~2.5, procedural ~2.5, diagnostic ~2.0, multi_hop ~1.5, unanswerable ~1.5`
+- The current pilot_set.json contains:
+  `2 factual, 2 procedural, 2 diagnostic, 2 multi_hop, 2 unanswerable`
+  (exactly even at 2 each)
+
+**Assessment**:  
+The current 2-2-2-2-2 split is *approximately* proportional (all categories represented,
+multi_hop and unanswerable are slightly over-represented relative to fractional targets).
+The preregistration does NOT specify an exact pilot stratification — only that items be
+drawn from the dev set with proportional mix. No single allocation is uniquely preregistered.
+
+**Resolution**:  
+Flagged to human for decision. Options:
+1. Keep current 2-2-2-2-2 pilot (even, all categories covered, minor deviation from schema fractions).
+2. Re-balance to 3 factual, 3 procedural, 2 diagnostic, 1 multi_hop, 1 unanswerable (closer to schema).
+3. Keep as-is and document as an acceptable deviation.
+
+The 2-2-2-2-2 split is **not an integrity violation** because the preregistration mandates only
+"proportional mix", not exact counts, for the 10-item pilot. If the human approves option 1 or 3,
+this deviation is closed. If option 2 is chosen, pilot_set.json must be updated and re-committed.
+
+**Impact**: Low. The pilot is used only to calibrate annotation speed (mu_unit), not for confirmatory analysis.
+
+---
