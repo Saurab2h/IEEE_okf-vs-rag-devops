@@ -1,0 +1,452 @@
+{
+  "0653b07c697ef4020e391a29d9e7f7b71e2864f9faaf65a10acafe654881bb58": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 172,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.434902,
+    "total_tokens": 207
+  },
+  "06ce3aa8a796444f7d89543b2df897f999aeb03a81908404c0e30345395021d7": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 189,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.427451,
+    "total_tokens": 238
+  },
+  "085fd7a4d64404e944ef5504a41cf7082b04006d7a4409b0cb80b90be7ad57f5": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 148,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.4355562,
+    "total_tokens": 183
+  },
+  "09df9695d9d70afd2e68d290a5d8ff22f685dedca0f0a3e8c2605125cfd53480": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 113,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.4429922,
+    "total_tokens": 135
+  },
+  "122399ee3ec352c610e64cfce4bdd8c24c61f7a51ab45cd0c8a969772e184f68": {
+    "completion_tokens": 36,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 152,
+    "text": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl rollout undo deployment/<name>' [source: k8s-deployment-rollback.md].",
+    "timestamp": 1795269567.444721,
+    "total_tokens": 188
+  },
+  "128f5115f77bf8f68ea184b09bed6d5c39e4289685431cb491aab8b7e337a8e2": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 145,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.4342651,
+    "total_tokens": 180
+  },
+  "14b5234dcb7e7e5b11b5ee78d12c9a4873ee009ac886d0b1028a1e69368de5a1": {
+    "completion_tokens": 36,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 140,
+    "text": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl rollout undo deployment/<name>' [source: k8s-deployment-rollback.md].",
+    "timestamp": 1795269567.445229,
+    "total_tokens": 176
+  },
+  "172269899288408e228ba37bc62cf929c669367ff7c4d859faeb34f7280b978d": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 120,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.431215,
+    "total_tokens": 142
+  },
+  "1ae57a02274fd58be46e06f3bba61321ec33b139a60210f0b32b959579561bf3": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 118,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.4283469,
+    "total_tokens": 140
+  },
+  "1d4095f1a9af3628b7342f1be72f3c730b5dd615562ad29f0c004507a4d7890b": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 209,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.432234,
+    "total_tokens": 258
+  },
+  "1f01975ad207506cb8b40bc4b8e5f5fdd094c28ed82c51e467bab6da048ea050": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 181,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.429525,
+    "total_tokens": 230
+  },
+  "206f336b4e6e254177479b71508de5fc7e7618b8407769ff17f57759c5f297be": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 170,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.431543,
+    "total_tokens": 219
+  },
+  "255c5bc83d9aa04bbd3a538f6db6a144c43c77a77fe8cdcffea02e2248e0cc81": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 167,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.43457,
+    "total_tokens": 202
+  },
+  "288ed52e177e75ddef791290c0d75b23affd280468fd3d65b8fea7aea53728a8": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 113,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.433944,
+    "total_tokens": 135
+  },
+  "31809a85c0d5f122fdc514adf016037448fcf6dcc3c8129af7c67fd4e0929565": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 180,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.428055,
+    "total_tokens": 229
+  },
+  "31a0ae30ea4c0ae5afdddf096f5524e84831cbcd334356f45b342c173f479ec2": {
+    "completion_tokens": 36,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 127,
+    "text": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl rollout undo deployment/<name>' [source: k8s-deployment-rollback.md].",
+    "timestamp": 1795269567.462525,
+    "total_tokens": 163
+  },
+  "35102e133e8b1e13cc2ea044018a902a429eae8e0082fe58e83176614b8077c3": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 160,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.430681,
+    "total_tokens": 195
+  },
+  "4e3f32cb731d373c836b7225fadabda7268c6a1f4960bf6ddacdd8cee992b3f4": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 189,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.4376,
+    "total_tokens": 238
+  },
+  "4e9aec4a924312ec60366b9b9cc7f1d4b9490b85d63f4f097653165a43756acc": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 203,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.437262,
+    "total_tokens": 252
+  },
+  "5b50117109ac1458682d6c041ec67f8eff0703dc675d2a121d4c1bbb28faf53e": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 187,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.4369211,
+    "total_tokens": 236
+  },
+  "6193a50429bba801e86b1f0cc23987a1c27e28431232b0173e4ba5d9af76f68f": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 145,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.439405,
+    "total_tokens": 194
+  },
+  "66a24e0ff041a1b8d61c2370951088552370681b9ff7e25c5cc1150097042c49": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 115,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.438384,
+    "total_tokens": 137
+  },
+  "682971fceff94df87cc7535a18274484478b40501c0449b62e2bff369b2b4e23": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 166,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.427237,
+    "total_tokens": 215
+  },
+  "69907ce01758a23631d7d6c405a227e914cdfb3258ac8c9fcf3ad5ae148c2d20": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 115,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.436247,
+    "total_tokens": 137
+  },
+  "6a5a4306ce2a46a0d2ce1402160d776f1fbcc21459d9037cc58ace7765a4d670": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 117,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.426928,
+    "total_tokens": 139
+  },
+  "6d2dad1726cab6cc50ead9c2ecf16b98e2c20ed81f81a6bebb53148642b64db1": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 168,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.430184,
+    "total_tokens": 203
+  },
+  "710355e6d4deff39ae8a5336e4e68ee467e17d8c4e61d26636f9305542e64b57": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 115,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.4297469,
+    "total_tokens": 137
+  },
+  "82338274ed637578587cec33c7f8089b4cc422c40c3a6e783ef6bd460f3a80aa": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 154,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.439866,
+    "total_tokens": 203
+  },
+  "831eb96ae5ff67ffc3ae347e6970b4844dfab09b466bfce1a0f9bc9e8008444b": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 183,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.433608,
+    "total_tokens": 232
+  },
+  "90f355c7b726920f1a960fdf0b51848bbb5de56acac4a178b3d07a89e77c7f1d": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 117,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.4423969,
+    "total_tokens": 139
+  },
+  "910aa6308053b7b733d444f918b28bb26b7738087529fe350c97896937fbbab6": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 134,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.438872,
+    "total_tokens": 183
+  },
+  "92b9bb481159365699e2617321f62f33efd2f68effc857365eaabfe8707aa569": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 207,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.429096,
+    "total_tokens": 256
+  },
+  "a18c53c7adab3e4ad849baf65d2058bbddb0c0bccc353fc3c555e321798c39ec": {
+    "completion_tokens": 36,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 132,
+    "text": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl rollout undo deployment/<name>' [source: k8s-deployment-rollback.md].",
+    "timestamp": 1795269567.443569,
+    "total_tokens": 168
+  },
+  "a568cd2422bb4bd690171dfc04680d4fc8aa47b335256ef8a78abd806e6b45d1": {
+    "completion_tokens": 36,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 143,
+    "text": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl rollout undo deployment/<name>' [source: k8s-deployment-rollback.md].",
+    "timestamp": 1795269567.4441679,
+    "total_tokens": 179
+  },
+  "abd8d08dbc8005dd173fd575b371913797ed70a191a45c23693ef2c6749a71c0": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 194,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.433225,
+    "total_tokens": 243
+  },
+  "bc0b68d5048628a68c7e8aa8e5653949f28d5ada594e88426bb88fe4b240ca9c": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 168,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.4286468,
+    "total_tokens": 217
+  },
+  "bdb17696d1d30d42eea1a612f4a25df4808be00caf8b8451e3050f1ee242c3c9": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 173,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.4304278,
+    "total_tokens": 208
+  },
+  "c080a8677a3798a89f67925948a68010af265a47cc06f5af11750b6ec1168697": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 142,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.440562,
+    "total_tokens": 191
+  },
+  "c21120462a52c852d38f452954b9d98c21c77c9d8ea05f680f91a3c27f142c9b": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 191,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.428874,
+    "total_tokens": 240
+  },
+  "c509f3bacc2e8052cee266d2af209c4cb0b391492872c1898613fbc86c292110": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 177,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.4379678,
+    "total_tokens": 226
+  },
+  "d389c92329182d582a469c131bf6a02498d34b2009ad1f78f16eb288d7ddbee6": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 192,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.431894,
+    "total_tokens": 241
+  },
+  "d560cf50b3018bca29f496872d1c630526f4d85b6cccf8ee28cc5474287c2417": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 158,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.435241,
+    "total_tokens": 193
+  },
+  "db297c58fae6769ac7768c610e40585e825911a156a91f4d8f24cdd949aaddf3": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 149,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.430909,
+    "total_tokens": 184
+  },
+  "e15ac7782b81fb59231aadff65ac6fd65b109170cd3d1df502e140e8f82868dd": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 164,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.436592,
+    "total_tokens": 213
+  },
+  "e22e034eb9d1ef402bb123e7c0f2331af320a41710776caf95d756d61dc45c63": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 119,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795269567.435881,
+    "total_tokens": 141
+  },
+  "edaf60a7b580c15d75159b2ba40f7f6cc985c8b522bdeae4d76e861aaa5458b5": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 192,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.4293141,
+    "total_tokens": 241
+  },
+  "edc530f265bb314442d1b8cb7c79234b053260ce26a74844c1a44ee765e10813": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 147,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795269567.42996,
+    "total_tokens": 182
+  },
+  "f1c0b0bd8d56390bbc925bccbb35400fcb9765c05abda30df55f1fc334af14bb": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 191,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.427816,
+    "total_tokens": 240
+  },
+  "f474ba9eabb88b4ce67e7098bba7f1141b1e970e8b6eba666cbe1c337a04fbb9": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 129,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.441256,
+    "total_tokens": 178
+  },
+  "f96563eee72a2efe107c2fb3eb89dc27791576fde93d079d68fadca897b43c9c": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:smoke_mock_v1",
+    "model_name": "mock-llama-3b",
+    "prompt_tokens": 206,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795269567.4276412,
+    "total_tokens": 255
+  }
+}

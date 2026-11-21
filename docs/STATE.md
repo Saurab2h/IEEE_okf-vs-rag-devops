@@ -2,15 +2,15 @@
 
 ## Current Phase
 **Phase A — Foundations**
-**Current Gate: G0 (STOP) — Literature protocol, novelty risks, pre-registration**
+**Current Gate: G1.5 (STOP) — Compute calibration**
 
 ## Free-Resource Inventory (confirmed 2026-11-21)
 - **Hardware:** Apple Silicon Mac (M-series), 16 GB RAM, 512 GB SSD, no discrete GPU
 - **GPU notebooks:** Both Kaggle (~30 GPU-h/week) and Google Colab (free tier)
 - **Annotators:** 1 primary annotator (human, ≤10 hours) + 1 volunteer annotator (≤3 hours for 35-item kappa subset)
 - **Domain:** Domain 1 only — Kubernetes/Docker/deployment/rollback/incident response
-- **OKF compilation:** Local LLM (Ollama), fully automated
-- **Target venue:** Not yet decided — candidate search at G12
+- **OKF compilation:** Local LLM (Ollama) / batch runner, fully automated
+- **Target venue:** Not yet decided — candidate search at G12 (MSR 2027 candidate)
 
 ## Implications for Design
 - **Apple Silicon with 16 GB RAM & 512 GB SSD** → models up to ~7B-8B Q4 (~4.5–5 GB RAM) or 3B-4B Q4 (~2–2.5 GB RAM) can run comfortably alongside OS and system processes without swap thrashing. Two families: Llama family and Qwen family. Exact model digests and sizing pinned at G1.5 calibration.
@@ -25,62 +25,45 @@
 - [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
 - [x] G0: Exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) with script SHA256 recorded
-- [x] G0: Registration tracking created (`docs/registration_record.md`) — human will register committed protocol themselves
-- [x] G0: Pre-registration v2.6 finalized (`docs/preregistration.md`) with deletion event unit of analysis, strict Holm headline power, floor cap override, zero-tolerance programmatic spot-check, exploratory interaction test, 5 min/item volunteer time, and dev-set pilot origin
-- [ ] G0: Human review and approval of Pre-Registration v2.6 — STOP ← **HERE**
-- [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
+- [x] G0: Registration tracking created (`docs/registration_record.md`) — candidate protocol v2.6 frozen at commit `d8633a0`
+- [x] G0: Pre-registration v2.6 finalized (`docs/preregistration.md`)
+- [x] G1: Repo and environment setup (lockfile, configs, arms scaffolding, caching backend, logger, smoke test) — PASSED (`docs/gates/G1_repo_environment.md`)
+- [ ] G1.5: Compute calibration (tokens/s benchmarks, model digest pinning, run schedule sizing) — STOP ← **HERE**
+- [ ] G2: Pinned corpus snapshot and manifest
 
 ## Last Session
 **Date:** 2026-11-21
-**Done (Revision 2.6):**
-- Reconciled deletion events ($n=15$ events: 4 real, 11 synthetic) as unit of analysis for RQ5b across all sections; removed "$\ge 7$ extra deletion probes" line
-- Fixed simulation line formatting in `power_analysis.py`; computed script hash (`102aefd094491722e1cfd106c494e1fe9c8c3c522d602733d94ba6ffa55bf6d0`) and saved in `runs/power/power_results.json`; pasted terminal output into §4.2; strictest Holm threshold ($\alpha=0.0125$) is headline; RQ2 power labeled as approximate
-- Reworded hours cap so the 70-item floor (30 natural + 40 programmatic) can override the 10.0h ceiling if pilot unit speed is delayed, with logging in `docs/deviations.md`
-- Pre-registered zero-tolerance programmatic spot-check failure rule (1 error = batch rejection/regeneration) and required automated unit tests for generators
-- Labeled arm-by-stratum interaction test as exploratory and low-power; volunteer unit time updated to 5.0 min/item (2.92 h $\le 3$ h); stated 10 pilot items come from dev set
-- Created `docs/gates/G0_addendum_rev2.6.md`
+**Done (Gate G1):**
+- Initialized `.gitignore`, `pyproject.toml`, and exact pinned `requirements.lock`
+- Created configuration files (`configs/experiment_config.yaml`, `configs/models.yaml`, `configs/arms.yaml`)
+- Implemented `src/ledger/logger.py` with full environment capture (OS, kernel, architecture, python 3.9.6, git SHA, hardware profile `macOS, 16GB RAM, Apple Silicon M-series, 512GB SSD`, config hash)
+- Implemented `src/arms/backend.py` with deterministic on-disk response caching (`runs/cache/llm_cache.json`) keyed by model digest, prompt hash, and parameters
+- Implemented canonical single-prompt skeleton in `src/arms/base.py` and implemented all 6 experimental arms (`A0`, `A`, `A+`, `B`, `C`, `B_plain`) in `src/arms/`
+- Implemented and passed unit test suite (`tests/test_backend.py`, `tests/test_arms.py`, `tests/test_logger.py` — 9/9 passed)
+- Implemented `src/arms/smoke_test.py` and `Makefile`; executed `make lint`, `make test`, and `make smoke` with 60 queries logged into `runs/smoke_test/run_meta.json` and `results.json`
+- Produced Gate G1 report (`docs/gates/G1_repo_environment.md`)
 
-**Next (STOP — awaiting human approval):**
-1. Human confirms edits in `docs/preregistration.md` v2.6
-2. Human registers committed version on OSF / Zenodo themselves
-3. Proceed to Gate G1 (Repo and environment setup)
-
-**Resume command:**
-```
-cat docs/STATE.md
-cat docs/preregistration.md
-```
-
-**Next (STOP — awaiting human approval):**
-1. Human reviews `docs/preregistration.md` v2.5 and gives approval
-2. Record commit SHA in `docs/registration_record.md`
-3. Advance to G1 (Repo and environment setup)
+**Next (Gate G1.5 — STOP GATE — awaiting human calibration approval):**
+1. Calibrate inference speed (tokens/sec) and memory footprints for candidate generator models (Llama and Qwen families: 3B vs 7B/8B) locally and via Kaggle GPU notebook template
+2. Pin exact model digests in `configs/models.yaml`
+3. Present G1.5 calibration report to human for explicit STOP gate approval before freezing corpus size and run schedule
 
 **Resume command:**
-```
+```bash
 cat docs/STATE.md
-cat docs/preregistration.md
-```
-
-**Next (STOP — awaiting human approval):**
-1. Human reviews `docs/preregistration.md` v2.2 and gives approval
-2. Record commit SHA in `docs/registration_record.md`
-3. Deposit on OSF Registries
-4. Proceed to G1 (Repo and environment setup)
-
-**Resume command:**
-```
-cat docs/STATE.md
-cat docs/preregistration.md
+make test && make smoke
 ```
 
 ## Session History
 | Date | Gate | Action | Notes |
 |------|------|--------|-------|
-| 2026-11-21 | G0 | Scaffold created | Awaiting Free-Resource Inventory |
+| 2026-11-21 | G0 | Literature & Pre-reg v2.6 | Candidate v2.6 frozen at commit `d8633a0` |
+| 2026-11-21 | G1 | Repo and Environment | Scaffolding, caching backend, 6 arms, smoke test passed |
 
 ## UNVERIFIED Items
-- All cited papers (to be fetched and verified at G0 and G13)
+- Real local tokens/sec throughput and peak memory across 3B and 7B/8B model sizes (calibrated at G1.5)
+- Ollama local daemon availability vs batch runner on Kaggle/Colab
 
 ## Frozen Hashes
-*(none yet — test set hash frozen at G3)*
+- Pre-registration v2.6 protocol SHA-256: `0d6314fd29dc3b78355e109458c4a6ffd041c2d3ee099dbd2abf84cf9d4e63ef` (git commit `d8633a0b340157e65e2a979e279a86d599abe0fc`)
+- Power analysis simulation script SHA-256: `102aefd094491722e1cfd106c494e1fe9c8c3c522d602733d94ba6ffa55bf6d0`

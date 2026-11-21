@@ -1,0 +1,73 @@
+# Experiment Configuration
+seed: 42
+project_title: "Does Compiled Knowledge Stay Fresh? Update Propagation, Compilation Fidelity, and Maintenance Cost of OKF versus RAG for DevOps Assistants"
+target_venue: "MSR 2027 candidate"
+
+# Directory Layout
+paths:
+  runs_dir: "runs"
+  corpus_dir: "data/corpus_snapshot"
+  benchmark_dir: "data/benchmark"
+  changes_dir: "data/changes"
+  okf_dir: "data/okf_bundle"
+  cache_dir: "runs/cache"
+
+# Benchmark Parameters
+benchmark:
+  domain: "DevOps (Kubernetes, Docker, deployment/rollback, incident response)"
+  total_test_nominal: 110
+  answerable_nominal: 90
+  unanswerable_nominal: 20
+  floor_test_total: 70
+  tier1_natural_nominal: 45
+  tier2_programmatic_nominal: 65
+  categories:
+    - factual
+    - procedural
+    - diagnostic
+    - multi_hop
+    - unanswerable
+
+# Evidence Budget Controls (Matched across arms)
+budget:
+  matched_evidence_tokens: 1024
+  tolerance_pct: 10.0
+  llm_preprocessing_token_target_a_plus: "matched_to_okf_compilation"
+
+# Change Propagation Parameters
+changes:
+  total_events: 40
+  probes_per_event: 3
+  total_probes: 120
+  event_types:
+    add:
+      count: 6
+      real: 2
+      synthetic: 4
+    modify:
+      count: 6
+      real: 2
+      synthetic: 4
+    delete:
+      count: 15
+      real: 6
+      synthetic: 9
+    contradict:
+      count: 6
+      real: 3
+      synthetic: 3
+    version:
+      count: 7
+      real: 3
+      synthetic: 4
+  refresh_policies:
+    - immediate
+    - batch
+    - never
+
+# Statistical Thresholds (Pre-registered)
+statistics:
+  alpha_familywise: 0.05
+  primary_rq1_contrasts: 4  # A+ vs B, A+ vs C, B vs C, A vs A+
+  holm_threshold_rank1: 0.0125
+  bootstrap_replicates: 20000

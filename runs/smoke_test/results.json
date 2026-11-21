@@ -1,0 +1,970 @@
+{
+  "meta": {
+    "run_name": "smoke_test",
+    "status": "SUCCESS",
+    "start_time": "2026-11-21T13:59:27.426563+00:00",
+    "end_time": "2026-11-21T13:59:27.463231+00:00",
+    "duration_s": 0.0365,
+    "config_hash": "3b968a3d4a2ca87cbc9ae71e5449120f1489fdc2dfe075fbfac3b12a00b56a69",
+    "environment": {
+      "os_name": "Darwin",
+      "os_version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+      "os_release": "27.0.0",
+      "architecture": "arm64",
+      "python_version": "3.9.6",
+      "hardware_profile": "macOS, 16GB RAM, Apple Silicon M-series, 512GB SSD",
+      "git_info": {
+        "git_sha": "ceeea605a5b7372a552474d7b8a99d8b2e911e0a",
+        "is_dirty": true,
+        "branch": "main"
+      }
+    },
+    "total_events": 60,
+    "summary": {
+      "total_queries": 60,
+      "arms_tested": 6,
+      "questions_tested": 10,
+      "abstentions_recorded": 20,
+      "cache_verified": true
+    }
+  },
+  "config": {
+    "seed": 42,
+    "project_title": "Does Compiled Knowledge Stay Fresh? Update Propagation, Compilation Fidelity, and Maintenance Cost of OKF versus RAG for DevOps Assistants",
+    "target_venue": "MSR 2027 candidate",
+    "paths": {
+      "runs_dir": "runs",
+      "corpus_dir": "data/corpus_snapshot",
+      "benchmark_dir": "data/benchmark",
+      "changes_dir": "data/changes",
+      "okf_dir": "data/okf_bundle",
+      "cache_dir": "runs/cache"
+    },
+    "benchmark": {
+      "domain": "DevOps (Kubernetes, Docker, deployment/rollback, incident response)",
+      "total_test_nominal": 110,
+      "answerable_nominal": 90,
+      "unanswerable_nominal": 20,
+      "floor_test_total": 70,
+      "tier1_natural_nominal": 45,
+      "tier2_programmatic_nominal": 65,
+      "categories": [
+        "factual",
+        "procedural",
+        "diagnostic",
+        "multi_hop",
+        "unanswerable"
+      ]
+    },
+    "budget": {
+      "matched_evidence_tokens": 1024,
+      "tolerance_pct": 10.0,
+      "llm_preprocessing_token_target_a_plus": "matched_to_okf_compilation"
+    },
+    "changes": {
+      "total_events": 40,
+      "probes_per_event": 3,
+      "total_probes": 120,
+      "event_types": {
+        "add": {
+          "count": 6,
+          "real": 2,
+          "synthetic": 4
+        },
+        "modify": {
+          "count": 6,
+          "real": 2,
+          "synthetic": 4
+        },
+        "delete": {
+          "count": 15,
+          "real": 6,
+          "synthetic": 9
+        },
+        "contradict": {
+          "count": 6,
+          "real": 3,
+          "synthetic": 3
+        },
+        "version": {
+          "count": 7,
+          "real": 3,
+          "synthetic": 4
+        }
+      },
+      "refresh_policies": [
+        "immediate",
+        "batch",
+        "never"
+      ]
+    },
+    "statistics": {
+      "alpha_familywise": 0.05,
+      "primary_rq1_contrasts": 4,
+      "holm_threshold_rank1": 0.0125,
+      "bootstrap_replicates": 20000
+    }
+  },
+  "events": [
+    {
+      "timestamp": "2026-11-21T13:59:27.427214+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q01-fact",
+      "category": "factual",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 139,
+      "latency_s": 5.0067901611328125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.427435+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q01-fact",
+      "category": "factual",
+      "evidence_tokens": 50,
+      "nav_tokens": 0,
+      "total_tokens": 215,
+      "latency_s": 4.0531158447265625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.427629+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q01-fact",
+      "category": "factual",
+      "evidence_tokens": 73,
+      "nav_tokens": 0,
+      "total_tokens": 238,
+      "latency_s": 2.86102294921875e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.427804+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q01-fact",
+      "category": "factual",
+      "evidence_tokens": 89,
+      "nav_tokens": 60,
+      "total_tokens": 315,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.428033+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q01-fact",
+      "category": "factual",
+      "evidence_tokens": 75,
+      "nav_tokens": 0,
+      "total_tokens": 240,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.428333+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q01-fact",
+      "category": "factual",
+      "evidence_tokens": 63,
+      "nav_tokens": 60,
+      "total_tokens": 289,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.428628+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q02-proc",
+      "category": "procedural",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 140,
+      "latency_s": 2.86102294921875e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.428861+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q02-proc",
+      "category": "procedural",
+      "evidence_tokens": 50,
+      "nav_tokens": 0,
+      "total_tokens": 217,
+      "latency_s": 2.6226043701171875e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.429085+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q02-proc",
+      "category": "procedural",
+      "evidence_tokens": 73,
+      "nav_tokens": 0,
+      "total_tokens": 240,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.429302+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q02-proc",
+      "category": "procedural",
+      "evidence_tokens": 89,
+      "nav_tokens": 60,
+      "total_tokens": 316,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.429516+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q02-proc",
+      "category": "procedural",
+      "evidence_tokens": 75,
+      "nav_tokens": 0,
+      "total_tokens": 241,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.429736+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q02-proc",
+      "category": "procedural",
+      "evidence_tokens": 63,
+      "nav_tokens": 60,
+      "total_tokens": 290,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.429949+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q03-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 137,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.430173+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q03-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 33,
+      "nav_tokens": 0,
+      "total_tokens": 182,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-cli-reference.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.430419+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q03-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 54,
+      "nav_tokens": 0,
+      "total_tokens": 203,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-cli-reference.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.430671+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q03-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 59,
+      "nav_tokens": 50,
+      "total_tokens": 258,
+      "latency_s": 2.6226043701171875e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-inspection.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.430901+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q03-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 45,
+      "nav_tokens": 0,
+      "total_tokens": 195,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-inspection.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.431206+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q03-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 35,
+      "nav_tokens": 50,
+      "total_tokens": 234,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-cli-reference.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.431534+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q04-multi",
+      "category": "multi_hop",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 142,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.431886+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q04-multi",
+      "category": "multi_hop",
+      "evidence_tokens": 50,
+      "nav_tokens": 0,
+      "total_tokens": 219,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.432225+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q04-multi",
+      "category": "multi_hop",
+      "evidence_tokens": 73,
+      "nav_tokens": 0,
+      "total_tokens": 241,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.433171+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q04-multi",
+      "category": "multi_hop",
+      "evidence_tokens": 89,
+      "nav_tokens": 60,
+      "total_tokens": 318,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.433591+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q04-multi",
+      "category": "multi_hop",
+      "evidence_tokens": 75,
+      "nav_tokens": 0,
+      "total_tokens": 243,
+      "latency_s": 3.814697265625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.433930+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q04-multi",
+      "category": "multi_hop",
+      "evidence_tokens": 63,
+      "nav_tokens": 60,
+      "total_tokens": 292,
+      "latency_s": 2.86102294921875e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.434253+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q05-proc",
+      "category": "procedural",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 135,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.434559+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q05-proc",
+      "category": "procedural",
+      "evidence_tokens": 33,
+      "nav_tokens": 0,
+      "total_tokens": 180,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-cli-reference.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.434892+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q05-proc",
+      "category": "procedural",
+      "evidence_tokens": 54,
+      "nav_tokens": 0,
+      "total_tokens": 202,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-cli-reference.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.435232+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q05-proc",
+      "category": "procedural",
+      "evidence_tokens": 59,
+      "nav_tokens": 50,
+      "total_tokens": 257,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-inspection.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.435543+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q05-proc",
+      "category": "procedural",
+      "evidence_tokens": 45,
+      "nav_tokens": 0,
+      "total_tokens": 193,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-inspection.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.435869+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q05-proc",
+      "category": "procedural",
+      "evidence_tokens": 35,
+      "nav_tokens": 50,
+      "total_tokens": 233,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "For Docker container inspection, execute 'docker inspect <container-id>' to revi",
+      "cited_sources": [
+        "docker-cli-reference.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436202+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q06-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 141,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436212+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q06-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 141,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436219+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q06-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 141,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436226+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q06-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 45,
+      "total_tokens": 186,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436233+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q06-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 141,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436240+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q06-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 45,
+      "total_tokens": 186,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436582+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q07-fact",
+      "category": "factual",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 137,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.436912+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q07-fact",
+      "category": "factual",
+      "evidence_tokens": 50,
+      "nav_tokens": 0,
+      "total_tokens": 213,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.437252+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q07-fact",
+      "category": "factual",
+      "evidence_tokens": 73,
+      "nav_tokens": 0,
+      "total_tokens": 236,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.437589+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q07-fact",
+      "category": "factual",
+      "evidence_tokens": 89,
+      "nav_tokens": 60,
+      "total_tokens": 312,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.437960+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q07-fact",
+      "category": "factual",
+      "evidence_tokens": 75,
+      "nav_tokens": 0,
+      "total_tokens": 238,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.438376+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q07-fact",
+      "category": "factual",
+      "evidence_tokens": 63,
+      "nav_tokens": 60,
+      "total_tokens": 286,
+      "latency_s": 1.6689300537109375e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "k8s-pod-troubleshooting.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.438863+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q08-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 137,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.439395+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q08-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 20,
+      "nav_tokens": 0,
+      "total_tokens": 183,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "general-devops.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.439857+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q08-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 30,
+      "nav_tokens": 0,
+      "total_tokens": 194,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "general-devops.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.440539+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q08-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 40,
+      "nav_tokens": 40,
+      "total_tokens": 243,
+      "latency_s": 1.9073486328125e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "cluster-operations.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.441241+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q08-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 28,
+      "nav_tokens": 0,
+      "total_tokens": 191,
+      "latency_s": 2.6226043701171875e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "cluster-operations.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442371+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q08-diag",
+      "category": "diagnostic",
+      "evidence_tokens": 15,
+      "nav_tokens": 40,
+      "total_tokens": 218,
+      "latency_s": 1.6689300537109375e-06,
+      "cached": false,
+      "answer_snippet": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <po",
+      "cited_sources": [
+        "general-devops.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442937+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q09-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 139,
+      "latency_s": 3.814697265625e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442952+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q09-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 139,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442961+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q09-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 139,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442969+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q09-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 45,
+      "total_tokens": 184,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442977+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q09-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 139,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.442984+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q09-unans",
+      "category": "unanswerable",
+      "evidence_tokens": 0,
+      "nav_tokens": 45,
+      "total_tokens": 184,
+      "latency_s": 0.0,
+      "cached": true,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.443555+00:00",
+      "arm_id": "A0",
+      "question_id": "devops-q10-proc",
+      "category": "procedural",
+      "evidence_tokens": 0,
+      "nav_tokens": 0,
+      "total_tokens": 135,
+      "latency_s": 3.0994415283203125e-06,
+      "cached": false,
+      "answer_snippet": "I do not have sufficient information in the provided documentation to answer thi",
+      "cited_sources": []
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.444146+00:00",
+      "arm_id": "A",
+      "question_id": "devops-q10-proc",
+      "category": "procedural",
+      "evidence_tokens": 20,
+      "nav_tokens": 0,
+      "total_tokens": 168,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl roll",
+      "cited_sources": [
+        "general-devops.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.444704+00:00",
+      "arm_id": "A+",
+      "question_id": "devops-q10-proc",
+      "category": "procedural",
+      "evidence_tokens": 30,
+      "nav_tokens": 0,
+      "total_tokens": 179,
+      "latency_s": 3.814697265625e-06,
+      "cached": false,
+      "answer_snippet": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl roll",
+      "cited_sources": [
+        "general-devops.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.445216+00:00",
+      "arm_id": "B",
+      "question_id": "devops-q10-proc",
+      "category": "procedural",
+      "evidence_tokens": 40,
+      "nav_tokens": 40,
+      "total_tokens": 228,
+      "latency_s": 2.86102294921875e-06,
+      "cached": false,
+      "answer_snippet": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl roll",
+      "cited_sources": [
+        "cluster-operations.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.462484+00:00",
+      "arm_id": "C",
+      "question_id": "devops-q10-proc",
+      "category": "procedural",
+      "evidence_tokens": 28,
+      "nav_tokens": 0,
+      "total_tokens": 176,
+      "latency_s": 2.1457672119140625e-06,
+      "cached": false,
+      "answer_snippet": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl roll",
+      "cited_sources": [
+        "cluster-operations.okf.md"
+      ]
+    },
+    {
+      "timestamp": "2026-11-21T13:59:27.463186+00:00",
+      "arm_id": "B_plain",
+      "question_id": "devops-q10-proc",
+      "category": "procedural",
+      "evidence_tokens": 15,
+      "nav_tokens": 40,
+      "total_tokens": 203,
+      "latency_s": 4.76837158203125e-06,
+      "cached": false,
+      "answer_snippet": "To roll back a Kubernetes deployment to the previous revision, run 'kubectl roll",
+      "cited_sources": [
+        "general-devops.md"
+      ]
+    }
+  ]
+}

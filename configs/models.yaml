@@ -1,0 +1,42 @@
+# Model Configurations
+# Generator Families (Fixed at G1.5 calibration, evaluated across 2 distinct families)
+generator_families:
+  family_1:
+    name: "llama"
+    candidate_models:
+      - name: "llama3.2:3b"
+        context_window: 8192
+        digest: "sha256:llama3_2_3b_placeholder"
+      - name: "llama3.1:8b"
+        context_window: 8192
+        digest: "sha256:llama3_1_8b_placeholder"
+  family_2:
+    name: "qwen"
+    candidate_models:
+      - name: "qwen2.5:3b"
+        context_window: 8192
+        digest: "sha256:qwen2_5_3b_placeholder"
+      - name: "qwen2.5:7b"
+        context_window: 8192
+        digest: "sha256:qwen2_5_7b_placeholder"
+
+# Secondary LLM-as-Judge (Different family from generators)
+judge_model:
+  family: "mistral"
+  candidate_model: "mistral:7b"
+  digest: "sha256:mistral_7b_placeholder"
+  temperature: 0.0
+
+# Embedding Model (Fixed across arms A, A+, C)
+embedding_model:
+  name: "sentence-transformers/all-MiniLM-L6-v2"
+  dimension: 384
+  revision: "e4ce9877abf3ed59ced85d2278e7bc50e979a25b"
+  max_seq_length: 256
+
+# Generation Parameters (All deterministic)
+generation_defaults:
+  temperature: 0.0
+  top_p: 1.0
+  seed: 42
+  max_tokens: 512

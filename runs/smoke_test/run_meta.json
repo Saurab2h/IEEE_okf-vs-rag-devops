@@ -1,0 +1,29 @@
+{
+  "config_hash": "3b968a3d4a2ca87cbc9ae71e5449120f1489fdc2dfe075fbfac3b12a00b56a69",
+  "duration_s": 0.0365,
+  "end_time": "2026-11-21T13:59:27.463231+00:00",
+  "environment": {
+    "architecture": "arm64",
+    "git_info": {
+      "branch": "main",
+      "git_sha": "ceeea605a5b7372a552474d7b8a99d8b2e911e0a",
+      "is_dirty": true
+    },
+    "hardware_profile": "macOS, 16GB RAM, Apple Silicon M-series, 512GB SSD",
+    "os_name": "Darwin",
+    "os_release": "27.0.0",
+    "os_version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+    "python_version": "3.9.6"
+  },
+  "run_name": "smoke_test",
+  "start_time": "2026-11-21T13:59:27.426563+00:00",
+  "status": "SUCCESS",
+  "summary": {
+    "abstentions_recorded": 20,
+    "arms_tested": 6,
+    "cache_verified": true,
+    "questions_tested": 10,
+    "total_queries": 60
+  },
+  "total_events": 60
+}

@@ -1,0 +1,65 @@
+# Arms Configuration
+# Architectural definitions separating representation from access
+
+arms:
+  A0:
+    id: "A0"
+    name: "Closed-Book Control"
+    role: "Sanity baseline / pre-training contamination detector"
+    representation: "parametric_only"
+    access: "direct_generation"
+    evidence_token_budget: 0
+    use_external_knowledge: false
+
+  A:
+    id: "A"
+    name: "Vanilla RAG"
+    role: "Standard baseline"
+    representation: "raw_chunks"
+    chunk_size_chars: 1000
+    chunk_overlap_chars: 150
+    access: "dense_vector_retrieval"
+    top_k: 4
+    evidence_token_budget: 1024
+
+  A_plus:
+    id: "A+"
+    name: "Effort-Matched RAG"
+    role: "Primary confirmatory comparator against B and C"
+    representation: "llm_enriched_chunks"
+    chunk_size_chars: 1000
+    chunk_overlap_chars: 150
+    preprocessing_enrichment: "title_summary_keyphrases"
+    preprocessing_budget: "matched_to_okf_compilation_tokens"
+    access: "dense_vector_retrieval"
+    top_k: 4
+    evidence_token_budget: 1024
+
+  B:
+    id: "B"
+    name: "OKF-Only Navigation"
+    role: "Pure compiled knowledge navigation without vectors"
+    representation: "okf_concept_files"
+    access: "hierarchical_index_navigation"
+    vector_retrieval: false
+    navigation_budget_included_in_evidence: true
+    evidence_token_budget: 1024
+
+  C:
+    id: "C"
+    name: "Hybrid OKF + Vector"
+    role: "Compiled knowledge representation with vector access"
+    representation: "okf_concept_files"
+    access: "dense_vector_retrieval"
+    vector_retrieval: true
+    top_k: 4
+    evidence_token_budget: 1024
+
+  B_plain:
+    id: "B-plain"
+    name: "Plain Markdown Ablation"
+    role: "Ablation isolating OKF v0.1 schema / frontmatter contribution"
+    representation: "plain_markdown_files"
+    access: "hierarchical_index_navigation"
+    vector_retrieval: false
+    evidence_token_budget: 1024

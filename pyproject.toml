@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=58.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ieee-project-okf-vs-rag"
+version = "0.1.0"
+description = "Does Compiled Knowledge Stay Fresh? Update Propagation, Compilation Fidelity, and Maintenance Cost of OKF versus RAG for DevOps Assistants"
+authors = [
+    {name = "Empirical SE Research Team"}
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=2.0.0",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0.0",
+    "pytest>=8.0.0",
+    "requests>=2.30.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0"
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q"
+testpaths = [
+    "tests",
+]
+pythonpath = [
+    "."
+]
