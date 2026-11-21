@@ -22,41 +22,38 @@
 ## Status
 - [x] G0: Free-Resource Inventory received from human
 - [x] G0: Search protocol written (`docs/search_protocol.md`)
-- [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 12 entries, 2 UNVERIFIED
-- [x] G0: Novelty risks assessed (`docs/novelty_risks.md`)
-- [x] G0: Pre-registration drafted (`docs/preregistration.md`) — awaiting human approval + commit SHA
-- [ ] G0: Human verifies 2 UNVERIFIED papers (arXiv:2608.21829, doi:10.3390/app16136793)
-- [ ] G0: Human approves pre-registration — STOP ← **HERE**
+- [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
+- [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
+- [x] G0: Pre-registration v2.0 written (`docs/preregistration.md`) — SESOI=10pp, MDE=~10pp, 110 test items, kappa plan, change-probe plan
+- [ ] G0: **Human approves pre-registration v2.0 → agent commits + records SHA** ← STOP HERE
 - [ ] G1: Repo and environment setup
 
 ## Last Session
 **Date:** 2026-11-21
-**Done:**
-- Scaffold created (SHA 822819a)
-- Free-Resource Inventory received
-- Literature searched (11 mandatory papers; 9 verified, 2 UNVERIFIED)
-- `docs/search_protocol.md`, `docs/related_work_matrix.csv`, `docs/novelty_risks.md` written
-- `docs/preregistration.md` drafted (all RQs, hypotheses, stats, SESOI, stopping rules)
-- `docs/gates/G0_literature_novelty_preregistration.md` written
-- All committed (SHA 9d924f4)
+**Done (this sub-session):**
+- Verified arXiv:2608.21829 = "Training a Knowledge Base: Supervised Structure Learning for Agent-Curated Document Stores" (Pan & Yu)
+- Verified doi:10.3390/app16136793 = "Agentic Knowledge Curation Versus Full-Context Retrieval…" (Martín et al., Applied Sciences 2026)
+- Updated `docs/related_work_matrix.csv` (all 13 entries now HUMAN_VERIFIED or SEARCH_VERIFIED)
+- Updated `docs/novelty_risks.md` (all UNVERIFIED rows resolved; 6 unique contributions survive)
+- Rewrote `docs/preregistration.md` v2.0: SESOI=10pp, MDE≈10pp at n=110, 100–120 test items, 60 dev, 35-item kappa subset, change-probe gold-answer plan
+- Added `docs/gates/G0_addendum_rev2.md`
 
 **Next (STOP — awaiting human):**
-1. Human verifies arXiv:2608.21829 and doi:10.3390/app16136793
-2. Human approves pre-registration (or requests changes)
-3. Human answers annotation scale question (G0 Q4)
-4. Agent commits pre-registration with approved SHA, then proceeds to G1
+1. Human reads `docs/preregistration.md` and says "approved"
+2. Agent commits with SHA and records it in preregistration.md
+3. Proceed to G1 (repo and environment)
 
 **Open problems:**
-- 2 UNVERIFIED papers must be checked before Related Work is finalized
-- Annotation scale decision needed before G3 (see G0 gate report Q4)
-- Venue decision needed before G13 (recommendation: MSR 2027)
+- Full text of all 13 papers still to be read (before G13 / Related Work section)
+- Venue decision deferred to G12
+- MDE update if pilot discordance < 15%
 
 **Resume command:**
 ```
 cat docs/STATE.md
-cat docs/gates/G0_literature_novelty_preregistration.md
+cat docs/preregistration.md
 ```
-Then await human approval of pre-registration and verification of UNVERIFIED papers.
+Then await human approval of pre-registration v2.0.
 
 ## Session History
 | Date | Gate | Action | Notes |

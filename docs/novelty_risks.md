@@ -5,8 +5,8 @@
 **Gate:** G0
 **Status:** Initial assessment. Revisit at G12 after results are known.
 
-> [!IMPORTANT]
-> Two mandatory papers (arXiv:2608.21829 and doi:10.3390/app16136793) are UNVERIFIED. This assessment is incomplete until they are read. Do NOT finalize novelty claims until both are retrieved and read in full.
+> [!NOTE]
+> Both previously unverified papers are now confirmed (2026-11-21). Characterizations below are from web-search summaries; full text must be read before G13 finalizes novelty claims.
 
 ---
 
@@ -46,8 +46,8 @@
 
 | UNVERIFIED paper | Risk if it exists | Fallback |
 |---|---|---|
-| arXiv:2608.21829 (purported "Training a Knowledge Base") | Could cover compiled KB fidelity or maintenance cost | Add difference table; reposition as complementary |
-| doi:10.3390/app16136793 (Applied Sciences, agentic knowledge curation) | Could compare agentic curation vs. retrieval | Add difference table; reposition as DevOps-specific extension |
+| arXiv:2608.21829 (Pan & Yu, "Training a Knowledge Base: Supervised Structure Learning") | **CONFIRMED.** Models the document store as a non-parametric model trained by a curator-agent loop. Covers static QA quality (RQ1 partial). Does not study staleness, update propagation, maintenance cost, or abstention. Uses fiction-universe benchmarks (KBGym, PhantomWiki) not human-validated DevOps QA. | Difference table required: OKF is format-driven not supervision-driven; we measure staleness and cost; our benchmark is human-validated. |
+| doi:10.3390/app16136793 (Martín et al., Applied Sciences) | **CONFIRMED.** Compares agentic curation vs. full-context retrieval on Spanish legal documents (RJusticia). Covers RQ1 analog in a legal domain. Does not study staleness, update cost, or abstention. Uses blind expert review, not gold-claim metrics. | Difference table required: DevOps domain, typed changes (RQ2), fidelity audit (RQ3), economics (RQ4), abstention (RQ5), pre-registered statistics. |
 
 ---
 
