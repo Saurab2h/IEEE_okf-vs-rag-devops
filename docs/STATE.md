@@ -24,31 +24,39 @@
 - [x] G0: Search protocol written (`docs/search_protocol.md`)
 - [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
-- [x] G0: Exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`)
-- [x] G0: Pre-registration v2.1 finalized (`docs/preregistration.md`) with 10 reviewer-hardened updates
-- [ ] G0: Human review and approval of Pre-Registration v2.1 — STOP ← **HERE**
+- [x] G0: Comprehensive exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`)
+- [x] G0: Registration tracking created (`docs/registration_record.md`)
+- [x] G0: Pre-registration v2.2 finalized (`docs/preregistration.md`) with human-time budget table, unconfounded contrasts, gap-free agreement rules, and exact clustered/paired MDEs
+- [ ] G0: Human review and approval of Pre-Registration v2.2 — STOP ← **HERE**
 - [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 
 ## Last Session
 **Date:** 2026-11-21
 **Done (this sub-session):**
-- Built exact simulation-based power analysis script (`src/analysis/power_analysis.py`) and ran 20,000 Monte Carlo runs (`runs/power/power_results.json`)
-- Produced `docs/preregistration.md` v2.1 with all 10 requested changes:
-  1. Exact simulation MDE numbers ($14.0\text{--}16.0$ pp at realistic $\pi_d \in [0.20, 0.30]$)
-  2. 4 confirmatory contrasts (A vs B, A vs C, B vs C, A vs A+) with Holm correction; A0 as sanity check; all other pairs exploratory
-  3. Equivalence via paired 90% CIs strictly inside $\pm 10$ pp; 7 pp sensitivity removed
-  4. Change-probe clustered analysis (GLMM / GEE / cluster bootstrap; $N_{\text{eff}} \approx 67$)
-  5. Honest annotation breakdown: synthetic changes validated by construction; real diffs hand-validated; total $\approx 9.1$ hours
-  6. Unanswerable items increased to $\ge 30$ (deletion-derived + perturbation-derived)
-  7. RQ3 framed as parameter estimation (Wilson 95% CI over $\ge 300$ audited claims, pre/post lint risk reduction)
-  8. Agreement metrics harmonized: Percent Agreement, Cohen's kappa, and Gwet's AC1
-  9. Volunteer annotator strictly blinded to LLM candidate drafts; drafting model logged
-  10. Item-level A0 contamination rule ($\ge 50\%$ claims); H2c reworded for automated recompilation; OSF/Zenodo registration plan
-- Added `docs/gates/G0_addendum_rev2.1.md`
+- Expanded `src/analysis/power_analysis.py` (seed 42, $S=20,000$) to simulate all distinct analytical slices: static RQ1 ($n=110$), clustered RQ2 ($M=120, N_{\text{eff}} \in [55, 86]$), RQ5 answerable over-refusal ($n=90$), RQ5 perturbation abstention ($n=20$), and RQ5 zombie deletion probes ($n=15$)
+- Created `docs/registration_record.md` to track commit SHAs, public OSF/Zenodo pre-registration, and frozen benchmark hashes
+- Finalized `docs/preregistration.md` (v2.2):
+  1. Full human-time budget table (calibrated pilot + validation + descoped audits = 9.6h human, 1.75h volunteer)
+  2. Fixed test composition: 90 answerable + 20 perturbation unanswerable ($n=110$); deletion probes ($\ge 15$) moved to change set
+  3. Confirmatory contrasts updated to unconfounded set (A+ vs B, A+ vs C, B vs C, A vs A+); A0 as sanity floor
+  4. Equivalence explicitly defined via uncorrected paired 90% CIs with observed difference near zero ($|\hat{\Delta}| \le 1\text{--}2$ pp)
+  5. Single primary RQ2 contrast (immediate refresh, pooled across changes) with clustered GEE/GLMM analysis
+  6. Redesigned H5b (zombie knowledge) under immediate/batch refresh with paired exact test on $n \ge 15$ deletion probes
+  7. RQ5 confirmatory tests framed as item-level paired outcomes; precision/recall descriptive with bootstrap CIs
+  8. RQ3 framed as parameter estimation with Wilson 95% CI over $\ge 300$ audited claims and pre/post lint risk reduction
+  9. Gap-free agreement decision table with exact 95% CIs
+  10. Volunteer annotator strictly blinded to LLM drafts
+  11. Hard-coded model weights removed; fixed at G1.5 with drafting model decoupled from generators
+  12. Per-query inference cost and "no break-even rule" ($N^* = \infty$) added to H4b
+  13. Exact conditional confidence intervals specified for odds ratios
+  14. Typo fixed in H2c
+- Created `docs/gates/G0_addendum_rev2.2.md`
 
 **Next (STOP — awaiting human approval):**
-1. Human reviews `docs/preregistration.md` v2.1 and gives final approval
-2. Agent records commit SHA in preregistration and proceeds to G1 (Repo and environment)
+1. Human reviews `docs/preregistration.md` v2.2 and gives approval
+2. Record commit SHA in `docs/registration_record.md`
+3. Deposit on OSF Registries
+4. Proceed to G1 (Repo and environment setup)
 
 **Resume command:**
 ```
