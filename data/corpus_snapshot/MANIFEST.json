@@ -28,7 +28,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-deploy-001.html",
+      "size_bytes": 596947,
+      "sha256": "bcc206709737fc3ba4ea04f6dbdc57856a270e3e4e5e5f15f769f4a8bff9aaa2"
     },
     {
       "id": "k8s-deploy-002",
@@ -49,7 +52,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-deploy-002.html",
+      "size_bytes": 513702,
+      "sha256": "ac0b7cebe6691ff1a0bbbea2c2ec0ccdce685a8b02a4317ec51eeecd224b1016"
     },
     {
       "id": "k8s-deploy-003",
@@ -70,7 +76,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-deploy-003.html",
+      "size_bytes": 543755,
+      "sha256": "ce5a21be57a05fdfc48511b6a43dd03071d31a80383b3468c1de1879295b749b"
     },
     {
       "id": "k8s-deploy-004",
@@ -91,7 +100,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-deploy-004.html",
+      "size_bytes": 555251,
+      "sha256": "b7610e5681851908b2c9d7ea5bd7b0f99968a99e7f34c133bad29485229f7548"
     },
     {
       "id": "k8s-deploy-005",
@@ -112,7 +124,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-deploy-005.html",
+      "size_bytes": 530229,
+      "sha256": "354760a94ee73daf4978735f89f24e2df899c32e34c9b27b9d625d655c4e740b"
     },
     {
       "id": "k8s-rollback-001",
@@ -133,7 +148,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-rollback-001.html",
+      "size_bytes": 596947,
+      "sha256": "bcc206709737fc3ba4ea04f6dbdc57856a270e3e4e5e5f15f769f4a8bff9aaa2"
     },
     {
       "id": "k8s-rollback-002",
@@ -154,7 +172,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-rollback-002.html",
+      "size_bytes": 508445,
+      "sha256": "b8552dd5da932cf0bc9ef6444365c503a5a921624df11e2c330fc342f1902c4b"
     },
     {
       "id": "k8s-rollback-003",
@@ -175,7 +196,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-rollback-003.html",
+      "size_bytes": 510700,
+      "sha256": "a01a3a31341a6786e7412a852db3fb281189583439164a22aeee6d67f21c010f"
     },
     {
       "id": "k8s-rollback-004",
@@ -196,7 +220,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-rollback-004.html",
+      "size_bytes": 510279,
+      "sha256": "c45a27ef5cd439cccfe1d0ec786e6d90732d8372b27266e8917619df28dc8e03"
     },
     {
       "id": "k8s-svc-001",
@@ -217,7 +244,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-svc-001.html",
+      "size_bytes": 595150,
+      "sha256": "dda89bd978bb6261f1391b7e6ec38987bed4a233bf5ff215ca123de6ebca68dd"
     },
     {
       "id": "k8s-svc-002",
@@ -238,7 +268,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-svc-002.html",
+      "size_bytes": 590181,
+      "sha256": "6741ec8ddafd3e20b7dba7d55e55b5720eec95115689df666f87472f14094c62"
     },
     {
       "id": "k8s-pod-001",
@@ -259,7 +292,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-pod-001.html",
+      "size_bytes": 549112,
+      "sha256": "2f39d302650297bf473caf993a32bf5bf930059931da36696db5a87046beb904"
     },
     {
       "id": "k8s-pod-002",
@@ -280,7 +316,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-pod-002.html",
+      "size_bytes": 597173,
+      "sha256": "a39b31db652e8cec2352dd6eb9bdb1ce3026229f7306edfcadc6768d6c17dbda"
     },
     {
       "id": "k8s-pod-003",
@@ -301,7 +340,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-pod-003.html",
+      "size_bytes": 556722,
+      "sha256": "7468508f04154941f40e1ee511e734d974093e8ca514d3d6f3c3bcd2d8adf1e7"
     },
     {
       "id": "k8s-storage-001",
@@ -322,7 +364,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-storage-001.html",
+      "size_bytes": 608300,
+      "sha256": "da8d7d07309d2d63e1f698fa5b10d8199d13ec6a99dab0490a0841d1a29c0819"
     },
     {
       "id": "k8s-config-001",
@@ -343,7 +388,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-config-001.html",
+      "size_bytes": 540909,
+      "sha256": "16bd2df4a051d05bce6124035c7f21e512abf077cf52009dff1ae8c34283ddc8"
     },
     {
       "id": "k8s-config-002",
@@ -364,7 +412,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-config-002.html",
+      "size_bytes": 574478,
+      "sha256": "a657317c99fb5c86b0fdd73fe4ec13cad8ab5fc661c8da779d78550d4e7b1673"
     },
     {
       "id": "k8s-hpa-001",
@@ -385,7 +436,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-hpa-001.html",
+      "size_bytes": 561406,
+      "sha256": "295e0d2514466efc70151088718a97803c4a7af098b8d250ac5d4550869179a3"
     },
     {
       "id": "k8s-incident-001",
@@ -406,7 +460,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-incident-001.html",
+      "size_bytes": 530256,
+      "sha256": "05fc6b6dd393785cf59f04affd8485d38832f469d0f2f6fd0c4a53299102a5f5"
     },
     {
       "id": "k8s-incident-002",
@@ -427,7 +484,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-incident-002.html",
+      "size_bytes": 500540,
+      "sha256": "435ef5530e154d79ee7751aa28e179f02e60ce549cd125a0226c01c1396eada8"
     },
     {
       "id": "k8s-incident-003",
@@ -448,7 +508,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-incident-003.html",
+      "size_bytes": 577966,
+      "sha256": "17451359aafba27bddc97d8b249cb724b8ee75457d1f8d1c946bdd218842e4fa"
     },
     {
       "id": "k8s-incident-004",
@@ -469,7 +532,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-incident-004.html",
+      "size_bytes": 514091,
+      "sha256": "98fe3a3621871ddb2f01ef1ff81a44f7ca6dd0364bbbeffbed637b91c64e2131"
     },
     {
       "id": "k8s-incident-005",
@@ -490,7 +556,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-incident-005.html",
+      "size_bytes": 545960,
+      "sha256": "4675634e5c081a9fa7ae57515e17f38b50b3fed77627d600bf41ee2f6e9f3e30"
     },
     {
       "id": "k8s-kubectl-001",
@@ -511,7 +580,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-kubectl-001.html",
+      "size_bytes": 559421,
+      "sha256": "c8d946c29bf59dc14f816a0dd0115266c5164da1ef0f575828c3da98e17c158b"
     },
     {
       "id": "k8s-kubectl-002",
@@ -532,7 +604,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-kubectl-002.html",
+      "size_bytes": 547856,
+      "sha256": "1dabd57bf9554d7d05b0c40f493a5d16e951a7de8bfd4251cf32d1e51e614bd5"
     },
     {
       "id": "docker-deploy-001",
@@ -553,7 +628,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-deploy-001.html",
+      "size_bytes": 75378,
+      "sha256": "9638bd58da0bebf8db2bbe4a143c17cd017fbaac54d482fcefa9ea2d2ac9f3af"
     },
     {
       "id": "docker-deploy-002",
@@ -574,7 +652,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-deploy-002.html",
+      "size_bytes": 142932,
+      "sha256": "5a324c28bfb8ef9fd40b27d3505448f47218cf9ecb5f6c1a4c93187bf833b6bd"
     },
     {
       "id": "docker-deploy-003",
@@ -595,7 +676,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-deploy-003.html",
+      "size_bytes": 170363,
+      "sha256": "c944b0f7dc3ece4e111568af59908d578d9a1fdc3a3eb7b24dd27545cb6041aa"
     },
     {
       "id": "docker-deploy-004",
@@ -616,7 +700,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-deploy-004.html",
+      "size_bytes": 136813,
+      "sha256": "8df6f90d4247c245ac1b95555b01aada2f84fe015753b4641613f7a2d3c5ac1d"
     },
     {
       "id": "docker-compose-001",
@@ -637,7 +724,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-compose-001.html",
+      "size_bytes": 94485,
+      "sha256": "9a03447dcf523fb92ea29a6caacbf75024da411eae874c3bc2f7834c84415712"
     },
     {
       "id": "docker-compose-002",
@@ -658,7 +748,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-compose-002.html",
+      "size_bytes": 69610,
+      "sha256": "7d0d856636120b4470cdd652f7d5fe85965dfdf04357cc282c06ca1fd7e89550"
     },
     {
       "id": "docker-incident-001",
@@ -679,7 +772,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-incident-001.html",
+      "size_bytes": 134706,
+      "sha256": "c11c58a8a3f198b239ba0f48e60a6e232cccc657d50990d3fe32afe57cd8150a"
     },
     {
       "id": "docker-incident-002",
@@ -700,7 +796,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-incident-002.html",
+      "size_bytes": 183169,
+      "sha256": "c35461937320cc200b7e457793cd938208f96009398f66049d3e545cacb9fdd5"
     },
     {
       "id": "docker-incident-003",
@@ -721,7 +820,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-incident-003.html",
+      "size_bytes": 171619,
+      "sha256": "4c43fd1eeacea2293b46dea229f7ded63e8f64083d26e5d283262b8aa7c19a3e"
     },
     {
       "id": "docker-storage-001",
@@ -742,7 +844,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-storage-001.html",
+      "size_bytes": 92675,
+      "sha256": "bdbc9ceec148ab0a436e0f33dbba846e276df23bd69bec459b1f83d2963cfee8"
     },
     {
       "id": "docker-network-001",
@@ -763,7 +868,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-network-001.html",
+      "size_bytes": 122575,
+      "sha256": "ea70ab97674c9f4a08b4936022fe02f5510a95be1430c2149cbea37877861594"
     },
     {
       "id": "docker-health-001",
@@ -784,7 +892,10 @@
         "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/docker-health-001.html",
+      "size_bytes": 584016,
+      "sha256": "7b6559f8089d27aa9e0ff74bebf4234040c4b0a424922e223754a8864b4c37a0"
     },
     {
       "id": "k8s-ns-001",
@@ -805,7 +916,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-ns-001.html",
+      "size_bytes": 513216,
+      "sha256": "4f028c814be632106c64f016c78dc957c22404299875bfa0a95a8bcb66f9ad7c"
     },
     {
       "id": "k8s-rbac-001",
@@ -826,7 +940,10 @@
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
         "license_verified": true
-      }
+      },
+      "raw_file": "data/corpus_snapshot/raw/k8s-rbac-001.html",
+      "size_bytes": 628921,
+      "sha256": "3a73af7c5a14035b29671e8b324ef9254d641cd3335ea86469af86c85a71f444"
     }
   ],
   "provenance_summary": {

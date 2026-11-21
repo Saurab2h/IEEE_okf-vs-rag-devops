@@ -38,6 +38,14 @@ judge_model:
   execution_target: "local_mac"
   temperature: 0.0
 
+# Preliminary Candidate Drafting Model (Decoupled from generators and judge per §6.1)
+drafting_model:
+  family: "gemma"
+  selected_model: "gemma2:2b"
+  digest: "sha256:gemma2_2b_candidate_decoupled"
+  decoupled: true
+  temperature: 0.0
+
 # Embedding Model (Fixed across arms A, A+, C)
 embedding_model:
   name: "sentence-transformers/all-MiniLM-L6-v2"
