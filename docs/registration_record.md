@@ -1,6 +1,6 @@
 # Registration Record — Study Pre-Registration
 
-This document maintains the official, immutable registration and commit tracking for the pre-registered study protocol.
+This document tracks the git commit history of the study pre-registration protocol. The public OSF registration provides the independent, trusted third-party timestamp.
 
 ## 1. Local Git Commitment
 - **Repository:** `IEEE_PROJECT`
@@ -15,6 +15,7 @@ This document maintains the official, immutable registration and commit tracking
 - **Pre-Registration v2.6 Full 40-Character Commit Hash:** `d8633a0b340157e65e2a979e279a86d599abe0fc`
 - **Git Tag:** `prereg-v2.6`
 - **Pre-Registration Protocol Path:** `docs/preregistration.md`
+- **SHA-256 of Committed Protocol File (`docs/preregistration.md` at `d8633a0`):** `0d6314fd29dc3b78355e109458c4a6ffd041c2d3ee099dbd2abf84cf9d4e63ef`
 
 ## 2. Public Pre-Registration Record (OSF / Zenodo)
 - **Target Platform:** Open Science Framework (OSF) Registries (secondary mirror on Zenodo)
