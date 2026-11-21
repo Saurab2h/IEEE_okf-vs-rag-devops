@@ -26,27 +26,25 @@
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
 - [x] G0: Random Nd simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) for $n=90$, clustered RQ2, and RQ5 slices
 - [x] G0: Registration tracking created (`docs/registration_record.md`) — deposit strictly held pending approval
-- [x] G0: Pre-registration v2.4 finalized (`docs/preregistration.md`) with uncompressed human-time table, two-tier benchmark, Horvitz-Thompson two-phase fidelity audit, paired cluster bootstrap RQ2, descriptive RQ5a/b, and gap-free agreement rules
-- [ ] G0: Human review and approval of Pre-Registration v2.4 — STOP ← **HERE**
+- [x] G0: Pre-registration v2.5 finalized (`docs/preregistration.md`) with 5.14h adaptation constant, 40-item floor Tier 2, 6 min/item worked example, paired sign test for deletions, exact change matrix, volunteer fallback, pooled primary analysis with arm-by-stratum interaction, and printed simulation output
+- [ ] G0: Human review and approval of Pre-Registration v2.5 — STOP ← **HERE**
 - [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 
 ## Last Session
 **Date:** 2026-11-21
-**Done (Revision 2.4):**
-- Recomputed human-time budget table as units $\times$ unit time without squeezing (total 563.5 min = 9.39 h, strictly within $\le 10$ h cap)
-- Established two-tier benchmark: Tier 1 (40–50 hand-validated natural items) + Tier 2 (60–70 programmatic items with gold by construction, 10% human spot-check); strata reported separately and pooled; expected test size 100–120 items; reconciled 70-item floor (30 natural + 40 programmatic)
-- Confirmed `power_analysis.py` draws $N_d \sim \text{Binomial}(n, \pi_d)$ randomly per simulation; re-ran simulation (seed 42, $S=20,000$); computed analytical SE and 90% CI for equivalence
-- Designated RQ5a ($n=20$) and RQ5b ($n\ge 15$) as descriptive analyses with exact intervals; removed confirmatory significance claims
-- Upgraded RQ3 to design-aware Horvitz-Thompson double-sampling estimator with cluster bootstrap resampling concept files and sampling step
-- Fixed paired cluster bootstrap as primary RQ2 estimator; small-sample bias-corrected GEE as sensitivity analysis
-- Fixed agreement decision table gap: assigned ($\kappa \ge 0.70$ or $\text{AC}_1 \ge 0.75$ with $80\% \le P_o < 85\%$) to Tier 2
-- Formulated ties and explicit Case 4 formula in H4b break-even model; designated generative LLM tokens as primary cost metric; embedding tokens secondary
-- Stratified pilot at G3 across question types; added mid-course timing check after 25 Tier 1 natural items
-- Updated platform text to "macOS, 16GB RAM"
-- Created `docs/gates/G0_addendum_rev2.4.md`
+**Done (Revision 2.5):**
+- Corrected adaptation fixed-overhead constant to 5.14 hours ($308.5\text{ min}$); explicitly reconciled 70-item floor as 30 natural + 40 programmatic items; recomputed worked example at $\mu_{\text{unit}} = 6.0\text{ min/item}$ yielding $41\text{ natural} + 65\text{ programmatic} = 106\text{ items}$
+- Replaced "Fisher" with exact paired methods (paired exact sign test or Clopper-Pearson on discordant pairs) throughout
+- Pre-registered exact change event matrix across 5 types $\times$ 8 events = 40 events (16 real-diff, 24 synthetic)
+- Added volunteer fallback: blinded self-reannotation after $\ge 7$-day washout period, reported as intra-rater agreement and labeled in Threats to Validity as weaker reliability control
+- Pre-registered pooled analysis as primary confirmatory test, with Tier 1 and Tier 2 strata reported separately and a likelihood-ratio test of arm-by-stratum interaction
+- Replaced "any-contrast power" with explicit Holm-adjusted per-contrast power and unadjusted power ($\alpha=0.05$); pasted actual terminal output of `src/analysis/power_analysis.py` into document
+- Corrected Arm A to Arm A+ in H2c latency hypothesis
+- Added caveat that RQ3 two-phase cluster-bootstrap CI will be reported as computed and may be wide due to finite sample size
+- Created `docs/gates/G0_addendum_rev2.5.md`
 
 **Next (STOP — awaiting human approval):**
-1. Human reviews `docs/preregistration.md` v2.4 and gives approval
+1. Human reviews `docs/preregistration.md` v2.5 and gives approval
 2. Record commit SHA in `docs/registration_record.md`
 3. Advance to G1 (Repo and environment setup)
 

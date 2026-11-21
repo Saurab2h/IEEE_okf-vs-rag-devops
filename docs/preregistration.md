@@ -1,21 +1,21 @@
-# Pre-Registration — G0 (Revision 2.4)
+# Pre-Registration — G0 (Revision 2.5)
 
 **Study title:** Does Compiled Knowledge Stay Fresh? Update Propagation, Compilation Fidelity, and Maintenance Cost of OKF versus RAG for DevOps Assistants under Controlled Documentation Change.
 
-**Version:** 2.4  
+**Version:** 2.5  
 **Date:** 2026-11-21  
 **Gate:** G0  
 **Authors:** [Anonymous for review]  
-**Changes from v2.3:**
-1. Human-time budget table reconstructed with every row strictly expressed as units $\times$ unit time (no squeezing); two-tier benchmark established (Tier 1: 40–50 hand-validated natural items; Tier 2: 60–70 programmatic items with gold by construction and 10% human spot-check); strata reported separately and pooled; expected total test size presented as a range (100–120 items); 70-item floor reconciled (§5.1, §5.2).
-2. Random sampling of discordant pair counts ($N_d \sim \text{Binomial}(n, \pi_d)$) verified in `src/analysis/power_analysis.py`, rerun, and empirical output reported (§4.2). Equivalence SE and margin of error computed analytically (§1.2, §4.2). Assumption behind any-contrast power explicitly documented (§4.2).
-3. RQ5a (unanswerable abstention, $n = 20$) and RQ5b (zombie knowledge deletions, $n = 15$) designated as **purely descriptive analyses** evaluated via exact intervals, with all confirmatory significance claims removed (§1.2, §3.5).
-4. RQ3 upgraded from Rogan-Gladen to a design-aware two-phase (double sampling) estimator; both uncorrected machine rate and two-phase corrected rate reported; concept-file cluster bootstrap resamples both files and the phase-2 sampling step (§1.2, §3.3).
-5. RQ2 primary estimator fixed as **paired cluster bootstrap**; small-sample bias-corrected GEE designated as sensitivity analysis (§1.2, §3.2).
-6. Gap in agreement decision table eliminated: $\kappa \ge 0.70$ or $\text{AC}_1 \ge 0.75$ with $80\% \le P_o < 85\%$ formally assigned to Tier 2 (§5.3).
-7. Platform specified as "macOS, 16GB RAM" (and 512GB SSD); ties and Case 4 explicit formula added to H4b break-even model; embedding tokens explicitly classified as secondary (§1.2, §3.4, §6.1).
-8. Pilot at Gate G3 stratified across question types; 10-minute mid-course timing check added after 25 natural items (§5.1, §5.2).
-9. Registration on OSF or Zenodo strictly held until explicit human approval (§8, `docs/registration_record.md`).
+**Changes from v2.4:**
+1. Adaptation formula fixed-overhead constant corrected to **$5.14\text{ hours}$**; floor explicitly assumes $N_{\text{tier2}} = 40$ programmatic items; worked example recomputed at $\mu_{\text{unit}} = 6.0\text{ min/item}$ (§5.2).
+2. "Fisher" replaced with exact paired methods (paired exact sign test or Clopper-Pearson on discordant pairs) throughout the entire protocol (§1.2, §2.1, §3.5, §4.1).
+3. Exact change-type matrix pre-registered: 8 Add (3 real, 5 synthetic), 8 Modify (3 real, 5 synthetic), 8 Delete (4 real, 4 synthetic), 8 Contradict (3 real, 5 synthetic), 8 Version (3 real, 5 synthetic) = 40 total change events (16 real-diff, 24 synthetic) (§4.1, §4.3).
+4. Volunteer fallback added: blinded self-reannotation after a mandatory $\ge 7$-day washout period, reported as intra-rater agreement and explicitly labeled as a weaker reliability control in *Threats to Validity* (§5.3).
+5. Pooled analysis pre-registered as primary confirmatory test, with Tier 1 (natural) and Tier 2 (programmatic) strata reported separately and a formal likelihood-ratio test of the arm-by-stratum interaction (§1.2, §3.1).
+6. Removed "any-contrast power" from the power table; replaced with explicit Holm-adjusted per-contrast power (evaluated across step-down thresholds $\alpha \in [0.0125, 0.05]$) and unadjusted nominal power ($\alpha = 0.05$); exact printed output of `src/analysis/power_analysis.py` pasted directly into §4.2.
+7. Corrected Arm A to **Arm A+** in H2c latency comparison (§1.2).
+8. Added explicit caveat for RQ3 that the two-phase cluster-bootstrap confidence interval will be reported as computed and may be wide due to finite sample constraints (§1.2, §3.3).
+9. Platform text maintained as "macOS, 16GB RAM" (and 512GB SSD); public registration on OSF/Zenodo strictly held pending human approval (§6.1, §8).
 
 > [!CAUTION]
 > This protocol will be registered on OSF or Zenodo only upon explicit human approval. The repository commit SHA and the registration record in `docs/registration_record.md` constitute the immutable timestamp of the pre-registration. No alterations to confirmatory contrasts, hypotheses, or sample definitions are permitted post-registration.
@@ -28,7 +28,7 @@
 
 To eliminate experimental confounds while preserving statistical power under an economical sample, each RQ operates under an explicitly specified correction family:
 
-- **RQ1 (Static Quality):** Confirmatory testing family consists of exactly **four planned pairwise contrasts** evaluated on the $n = 90$ answerable items with Holm step-down correction ($\alpha_{\text{family}} = 0.05$):
+- **RQ1 (Static Quality):** Confirmatory testing family consists of exactly **four planned pairwise contrasts** evaluated on the pooled $n = 90$ answerable items with Holm step-down correction ($\alpha_{\text{family}} = 0.05$):
   1. **Contrast 1 (A+ vs. B):** Effort-matched RAG vs. OKF-only Navigation. *Isolates representation (raw chunks vs. compiled concept files) under matched offline LLM preprocessing token budgets.*
   2. **Contrast 2 (A+ vs. C):** Effort-matched RAG vs. Hybrid. *Isolates pure vector retrieval over raw chunks vs. vector retrieval over compiled concepts.*
   3. **Contrast 3 (B vs. C):** OKF-only Navigation vs. Hybrid. *Isolates access mechanism (deterministic index navigation vs. vector similarity search) over an identical compiled bundle.*
@@ -38,27 +38,29 @@ To eliminate experimental confounds while preserving statistical power under an 
 - **RQ3 (Fidelity):** Parameter estimation with 95% confidence intervals; no null hypothesis family.
 - **RQ4 (Economics):** Deterministic accounting and 2D break-even parameter space; no null hypothesis family.
 - **RQ5a (Unanswerable Abstention):** **Descriptive estimation only** on $n = 20$ perturbation items (exact Clopper-Pearson intervals; no confirmatory hypothesis test).
-- **RQ5b (Zombie Knowledge):** **Descriptive estimation only** on $n \ge 15$ deletion probes (exact Fisher/sign intervals; no confirmatory hypothesis test).
+- **RQ5b (Zombie Knowledge):** **Descriptive estimation only** on $n \ge 15$ deletion probes (exact paired sign test intervals; no confirmatory hypothesis test).
 - **RQ5c (Answerable Over-Refusal):** Exactly **one primary confirmatory contrast**: Arm A+ vs. Arm B on $n = 90$ answerable items ($\alpha = 0.05$, two-sided).
 - **Sanity Floor & Exploratory Contrasts:** Arm A0 (closed-book control) is strictly a sanity floor for pre-training memorization. Arm B-plain is an exploratory format ablation. A vs. B and A vs. C are exploratory practitioner contrasts.
 
 ### 1.2 Research Questions and Hypotheses
 
 #### RQ1 — Static Quality Under Matched Evidence-Token Budgets
-- **H1a (Confirmatory, Two-sided):** Claim-level correctness on the **$n = 90$ answerable test items** differs across the four confirmatory contrasts (A+ vs B, A+ vs C, B vs C, A vs A+), evaluated via exact paired McNemar tests with Holm correction ($\alpha_{\text{family}} = 0.05$).
+- **H1a (Confirmatory, Primary Pooled Analysis):** Claim-level correctness on the **pooled $n = 90$ answerable test items** (combining Tier 1 natural and Tier 2 programmatic strata) differs across the four confirmatory contrasts (A+ vs B, A+ vs C, B vs C, A vs A+), evaluated via exact paired McNemar tests with Holm correction ($\alpha_{\text{family}} = 0.05$).
+- **Stratified Subgroup Reporting & Interaction Test:** In addition to the primary pooled analysis, correctness is reported separately for Tier 1 (natural) and Tier 2 (programmatic) strata. We pre-register a formal test of the **Arm-by-Stratum Interaction** via mixed-effects logistic regression (§3.1) to determine if arm relative performance differs across natural vs. programmatic questions.
 - **Equivalence Analysis (Uncorrected Estimation):** For each confirmatory pair on the $n = 90$ answerable items, we report the point estimate and paired two-sided 90% confidence interval for $\Delta = p_1 - p_2$. Equivalence is claimed **if and only if** the entire uncorrected 90% CI falls strictly within $[-10\text{ pp}, +10\text{ pp}]$ (approximate).  
   *Power caveat:* Because the standard error of $\hat{\Delta}$ at $n = 90$ with $\pi_d \approx 0.25$ is $\approx 5.27\text{ pp}$ (producing a 90% CI margin of error of $\approx \pm 8.67\text{ pp}$), **equivalence can be confirmed only if the observed difference is very near zero ($|\hat{\Delta}| \le 1\text{--}2\text{ pp}$)**. If the interval overlaps $\pm 10\text{ pp}$, the test is formally declared *inconclusive*.
 
 #### RQ2 — Freshness Under Documentation Change
 - **H2a (Confirmatory, Single Primary Contrast):** Stale-answer rate differs between Arm A+ and Arm B under the **immediate refresh policy, pooled across all change types**. Evaluated via **paired cluster bootstrap** (resampling change events with all arms' probe answers intact, 10,000 resamples), with **small-sample bias-corrected GEE** reported as sensitivity analysis.
-- **H2c (Directional, Exploratory):** Propagation latency is lower for standard RAG re-indexing (Arm A) than for OKF (Arm B) under **automated LLM recompilation**, because vector index insertion has lower computational latency than full-bundle LLM recompilation and cross-reference updating.
+- **H2c (Directional, Exploratory):** Propagation latency is lower for effort-matched RAG re-indexing (**Arm A+**) than for OKF (**Arm B**) under **automated LLM recompilation**, because vector index insertion has lower computational latency than full-bundle LLM recompilation and cross-reference updating.
 
 #### RQ3 — Compilation Fidelity & Linter Efficacy
 - **Estimation Framing:** Estimate the claim-level error rate of OKF-compiled concept files against source documentation using an automated LLM auditor screening all $\ge 300$ claims, coupled with a stratified human audit of $n = 40\text{--}60$ claims oversampling flagged errors.
 - **Design-Aware Two-Phase Estimator:** True error rate is estimated via the Horvitz-Thompson / double-sampling estimator:
   $$\hat{P}_{\text{two-phase}} = \left(\frac{N_1}{N}\right) \bar{y}_1 + \left(\frac{N_0}{N}\right) \bar{y}_0$$
   where $N_1, N_0$ are machine-flagged and machine-cleared counts, and $\bar{y}_1, \bar{y}_0$ are human gold error rates in each stratum. Both the crude uncorrected machine rate $\hat{P}^* = N_1 / N$ and the corrected rate $\hat{P}_{\text{two-phase}}$ are reported.
-- **Bootstrap Confidence Intervals:** 95% CIs generated by **cluster bootstrap across concept files**, with each bootstrap replication re-drawing concept files and re-executing the phase-2 stratified human sampling step (10,000 resamples).
+- **Bootstrap Confidence Intervals & Precision Caveat:** 95% CIs generated by **cluster bootstrap across concept files**, with each bootstrap replication re-drawing concept files and re-executing the phase-2 stratified human sampling step (10,000 resamples).  
+  *Caveat:* Due to the finite human audit sample ($n = 40\text{--}60$ claims), the resulting confidence interval will be reported exactly as computed and may be wide (nominal margin of error $\pm 5\text{--}10\text{ pp}$).
 - **Linter Impact:** Pre/post comparison measuring absolute risk reduction ($\Delta_{\text{lint}}$) and relative error reduction with paired 95% CIs.
 
 #### RQ4 — Maintenance Economics & 2D Break-Even Space
@@ -76,7 +78,7 @@ To eliminate experimental confounds while preserving statistical power under an 
 
 #### RQ5 — Selective Abstention and Knowledge Deletion
 - **H5a (Descriptive, Item-Level):** On the unanswerable perturbation test subset ($n = 20$ items), binary **Correct Abstention** (1 = abstains, 0 = attempts answer) is reported descriptively with exact Clopper-Pearson 95% confidence intervals across all arms. No confirmatory significance claims are made due to sample size constraints.
-- **H5b (Descriptive, Zombie Knowledge):** On the deletion-derived probe subset ($n \ge 15$ deletion events) evaluated under immediate and batch refresh, binary zombie generation is reported descriptively with exact paired Fisher/sign intervals. No confirmatory significance claims are made.
+- **H5b (Descriptive, Zombie Knowledge):** On the deletion-derived probe subset ($n \ge 15$ deletion events) evaluated under immediate and batch refresh, binary zombie generation is reported descriptively with exact paired sign test confidence intervals. No confirmatory significance claims are made.
 - **H5c (Confirmatory, Item-Level Paired):** On the valid answerable test set ($n = 90$ items), binary **Over-Refusal** (1 = incorrectly abstains on answerable query, 0 = attempts answer) differs between Arm A+ and Arm B (exact McNemar test, $\alpha = 0.05$).
 - **Descriptive Reporting:** Abstention Precision and Recall are reported descriptively with 95% percentile bootstrap confidence intervals.
 
@@ -94,23 +96,26 @@ To eliminate experimental confounds while preserving statistical power under an 
 | **Citation Correctness** | Precision: valid citations / total citations; Recall: cited required sources / all required | RQ1 |
 | **Two-Phase Fidelity Error Rate** | Design-aware corrected error rate per 100 compiled claims (with concept-file cluster bootstrap 95% CI) | RQ3 |
 | **Primary Token Cost** | Total generative LLM tokens (prompt + completion) logged per change event and per query | RQ4 |
-| **Correct Abstention Rate** | Binary score on unanswerable items (1 = abstains, 0 = generates answer; descriptive) | RQ5a, RQ5b |
-| **Over-Refusal Rate** | Binary score on answerable items (1 = abstains, 0 = attempts answer; confirmatory) | RQ5c |
+| **Correct Abstention Rate** | Binary score on unanswerable items (1 = abstains, 0 = generates answer; descriptive exact CI) | RQ5a, RQ5b |
+| **Over-Refusal Rate** | Binary score on answerable items (1 = abstains, 0 = attempts answer; confirmatory McNemar) | RQ5c |
 
 ---
 
 ## 3. Statistical Analysis Plan
 
 ### 3.1 Static Benchmark (RQ1)
-1. **Omnibus Test:** Cochran's Q test across arms A, A+, B, C on the $n = 90$ answerable items (reported descriptively; does not gate planned contrasts).
-2. **Confirmatory Planned Contrasts:** Exact paired McNemar tests on $n = 90$ answerable items:
+1. **Omnibus Test:** Cochran's Q test across arms A, A+, B, C on the pooled $n = 90$ answerable items (reported descriptively; does not gate planned contrasts).
+2. **Confirmatory Planned Contrasts:** Exact paired McNemar tests on the pooled $n = 90$ answerable items:
    - A+ vs. B
    - A+ vs. C
    - B vs. C
    - A vs. A+
-3. **Multiplicity Adjustment:** Holm step-down procedure applied across the four tests ($\alpha_{\text{family}} = 0.05$).
-4. **Effect Sizes:** Odds ratios on discordant pairs with **exact conditional Clopper-Pearson confidence intervals**.
-5. **Equivalence Bounds:** Uncorrected paired 90% CI for $\Delta = p_1 - p_2$. Equivalence claimed if and only if $\text{CI}_{0.90} \subseteq [-10\text{ pp}, +10\text{ pp}]$ (approximate).
+3. **Multiplicity Adjustment:** Holm step-down procedure applied across the four tests ($\alpha_{\text{family}} = 0.05$; per-step thresholds: $\alpha/4 = 0.0125, \alpha/3 = 0.0167, \alpha/2 = 0.025, \alpha/1 = 0.05$).
+4. **Stratum Reporting & Interaction Model:** Correctness is reported separately for Tier 1 and Tier 2 strata. Arm-by-stratum interaction is tested via mixed-effects logistic regression:
+   $$\text{logit}(P(Y_{ij} = 1)) = \beta_0 + \beta_{\text{arm}} \text{Arm}_i + \beta_{\text{stratum}} \text{Stratum}_j + \beta_{\text{inter}} (\text{Arm}_i \times \text{Stratum}_j) + u_j$$
+   with question random effect $u_j \sim \mathcal{N}(0, \sigma_u^2)$, testing $H_0: \beta_{\text{inter}} = 0$ via likelihood ratio test.
+5. **Effect Sizes:** Odds ratios on discordant pairs with **exact conditional Clopper-Pearson confidence intervals**.
+6. **Equivalence Bounds:** Uncorrected paired 90% CI for $\Delta = p_1 - p_2$. Equivalence claimed if and only if $\text{CI}_{0.90} \subseteq [-10\text{ pp}, +10\text{ pp}]$ (approximate).
 
 ### 3.2 Change Probes and Clustered Analysis (RQ2)
 - **Cluster Definition:** Change Event $k$ ($K = 40$), containing **all arms' answers across all $m = 3$ probes for that event**.
@@ -119,10 +124,10 @@ To eliminate experimental confounds while preserving statistical power under an 
 - **Intra-cluster Correlation ($\rho$):** Estimated empirically from dev-set pilot change probes.
 
 ### 3.3 Fidelity Audit with Design-Aware Double Sampling (RQ3)
-1. **Automated Extraction & Audit:** Automated extraction of $\ge 300$ atomic claims from compiled OKF concept files, screened by a local LLM auditor into compliant (0) vs. error (1).
+1. **Automated Screening:** Screening of $\ge 300$ atomic claims from compiled OKF concept files by a local LLM auditor into compliant (0) vs. error (1).
 2. **Stratified Human Audit:** Human audits $n = 40\text{--}60$ claims oversampling auditor-flagged error claims.
 3. **Two-Phase Estimation:** Point estimate computed via Horvitz-Thompson double-sampling estimator $\hat{P}_{\text{two-phase}}$ (§1.2). Both uncorrected machine rate $\hat{P}^*$ and corrected rate $\hat{P}_{\text{two-phase}}$ are reported.
-4. **Cluster Bootstrap Confidence Intervals:** 95% CIs generated by **cluster bootstrap resampling across OKF concept files** (10,000 iterations), including the phase-2 sampling step in each replication.
+4. **Cluster Bootstrap Confidence Intervals:** 95% CIs generated by **cluster bootstrap resampling across OKF concept files** (10,000 iterations), including the phase-2 sampling step in each replication. Explicitly acknowledged that this interval may be wide due to sample constraints.
 
 ### 3.4 Maintenance Economics (RQ4)
 - Deterministic token tracking (input + output generative tokens).
@@ -131,7 +136,7 @@ To eliminate experimental confounds while preserving statistical power under an 
 
 ### 3.5 Selective Abstention & Knowledge Deletion (RQ5)
 1. **Unanswerable Abstention (H5a):** Reported descriptively with exact Clopper-Pearson 95% CIs on $n = 20$ perturbation items.
-2. **Zombie Knowledge (H5b):** Reported descriptively with exact Fisher/sign intervals on $n \ge 15$ deletion probes.
+2. **Zombie Knowledge (H5b):** Reported descriptively with exact paired sign test intervals on $n \ge 15$ deletion probes.
 3. **Answerable Over-Refusal (H5c):** Paired exact McNemar test on $n = 90$ answerable items (Arm A+ vs. Arm B, $\alpha = 0.05$).
 4. **Descriptive Precision/Recall:** Bootstrap 95% percentile CIs (10,000 resamples).
 
@@ -140,43 +145,75 @@ To eliminate experimental confounds while preserving statistical power under an 
 ## 4. Benchmark Sizing, Two-Tier Design, and Simulation Power Analysis
 
 ### 4.1 Two-Tier Benchmark Sizing and Slicing
-To strictly respect the human budget constraint without sacrificing statistical validity, the test benchmark is designed as a **two-tier stratified benchmark**:
-
 | Stratum | Description | Planned Item Range | Validation Standard |
 |---|---|---|---|
 | **Tier 1 (Natural Stratum)** | Realistic DevOps troubleshooting scenarios | **40–50 items** (~35 answerable, ~10 perturbation unanswerable) | **100% human-validated** by primary author; 35-item subset double-annotated blind by volunteer |
 | **Tier 2 (Programmatic Stratum)**| Controlled parameter/config/CLI deprecation scenarios | **60–70 items** (~55 answerable, ~10 perturbation unanswerable) | **Gold by construction** from AST/spec rules; **10% human spot-check** (6–7 items) |
-| **Total Test Benchmark** | Combined static test set | **100–120 items** (nominally **90 answerable + 20 unanswerable**) | Both strata reported **separately** and **pooled** |
+| **Total Test Benchmark** | Combined static test set | **100–120 items** (nominally **90 answerable + 20 unanswerable**) | Primary analysis on **pooled** set; strata reported separately |
 | **Static Dev Set** | Hyperparameter tuning and prompt calibration | **60 items** | Proportional mix across DevOps topics |
-| **Change Probe Set** | Freshness and deletion probes | **~120 items** (40 events $\times$ 3 probes; $\ge 15$ deletions) | 48 real-diff probes hand-validated; 72 synthetic probes by construction |
+| **Change Probe Set** | Freshness and deletion probes | **120 items** (40 events $\times$ 3 probes; $\ge 15$ deletions) | 48 real-diff probes hand-validated; 72 synthetic probes by construction |
 
 ### 4.2 Exact Simulation Power Analysis & MDE (Seed = 42)
 
-Power analysis executed via exact Monte Carlo simulation ($S = 20,000$ iterations) implemented in `src/analysis/power_analysis.py` with fixed RNG seed `42`.  
-**Confirmation:** Discordant pair count $N_d$ is sampled randomly from $N_d \sim \text{Binomial}(n, \pi_d)$ in every simulation iteration.
+Power analysis executed via exact Monte Carlo simulation ($S = 20,000$ iterations) implemented in `src/analysis/power_analysis.py` with fixed RNG seed `42`. Discordant count $N_d \sim \text{Binomial}(n, \pi_d)$ is sampled randomly per run.
 
-#### Simulation Results by Analysis:
-| Analysis | Sample Size ($n$) | Design Parameters | Discordance ($\pi_d$) | Expected $n_d$ | Exact MDE (pp) | Per-Contrast Power | Any-Contrast Power |
-|---|---|---|---|---|---|---|---|
-| **RQ1 Confirmatory** | **$n = 90$** (answerable) | 4 contrasts, Holm $\alpha_{\text{family}}=0.05$ | 0.15 | 14 | **13.0 pp** | 0.866 | 0.963 |
-| | | | 0.20 | 18 | **15.0 pp** | 0.850 | 0.980 |
-| | | | 0.25 | 22 | **17.0 pp** | 0.854 | 0.988 |
-| | | | 0.30 | 27 | **18.0 pp** | 0.815 | 0.986 |
-| | | | 0.35 | 31 | **20.0 pp** | 0.847 | 0.992 |
-| **RQ2 Primary** | $M = 120$ ($K=40, m=3$) | Single contrast, $\alpha=0.05$, clustered | $\rho=0.20 \to N_{\text{eff}}=86$ | 26 | **17.0 pp** | 0.802 | 0.802 |
-| | | | $\rho=0.40 \to N_{\text{eff}}=67$ | 20 | **20.0 pp** | 0.844 | 0.844 |
-| | | | $\rho=0.60 \to N_{\text{eff}}=55$ | 16 | **21.0 pp** | 0.805 | 0.805 |
-| **RQ5c Over-Refusal** | $n = 90$ (answerable) | Single contrast, $\alpha=0.05$ | 0.10 | 9 | **10.0 pp** | 0.896 | 0.896 |
-| | | | 0.15 | 14 | **12.0 pp** | 0.840 | 0.840 |
-| | | | 0.20 | 18 | **14.0 pp** | 0.842 | 0.842 |
+#### Actual Printed Output of `src/analysis/power_analysis.py`:
+```
+=== Power Analysis Simulation v2.5 (RNG Seed = 42, N_SIM = 20000) ===
+Method: Discordant count Nd ~ Binomial(n, pi_d) sampled randomly per run.
+Alpha family = 0.05 for Holm step-down correction across m=4 planned contrasts.
 
-*Note on Any-Contrast Power:* Any-contrast power assumes all $m = 4$ contrasts share the identical true effect size $\delta$ (omnibus sensitivity). If only one contrast has a true effect, any-contrast power equals per-contrast power.
+--- 1. RQ1 Confirmatory Contrasts (n=90 answerable items, m=4 planned contrasts: A+ vs B, A+ vs C, B vs C, A vs A+) ---
+Planned contrasts do NOT depend on the omnibus Cochran's Q test.
+Holm step-down thresholds: alpha/4 = 0.0125, alpha/3 = 0.0167, alpha/2 = 0.025, alpha/1 = 0.05.
+  pi_d=0.15 (E[Nd]=14): MDE = 13.0 pp | Holm Power = 0.866 | Unadjusted Power = 0.921
+  pi_d=0.20 (E[Nd]=18): MDE = 15.0 pp | Holm Power = 0.850 | Unadjusted Power = 0.901
+  pi_d=0.25 (E[Nd]=22): MDE = 17.0 pp | Holm Power = 0.854 | Unadjusted Power = 0.902
+  pi_d=0.30 (E[Nd]=27): MDE = 18.0 pp | Holm Power = 0.815 | Unadjusted Power = 0.868
+  pi_d=0.35 (E[Nd]=31): MDE = 20.0 pp | Holm Power = 0.847 | Unadjusted Power = 0.885
 
-#### Equivalence Margin and Standard Error Analysis ($n = 90$):
-Under paired McNemar risk difference $\Delta = p_1 - p_2$, $\text{SE}(\hat{\Delta}) = \sqrt{(\pi_d - \Delta^2)/n}$, with 90% CI half-width $= 1.6449 \times \text{SE}$:
-- At $\pi_d = 0.20$: $\text{SE} = 4.71\text{ pp}$, 90% CI half-width $= 7.75\text{ pp}$. Equivalence inside $[-10\text{ pp}, +10\text{ pp}]$ is confirmed if $|\hat{\Delta}| \le 2.0\text{ pp}$.
-- At $\pi_d = 0.25$: $\text{SE} = 5.27\text{ pp}$, 90% CI half-width $= 8.67\text{ pp}$. Equivalence is confirmed if $|\hat{\Delta}| \le 1.0\text{ pp}$.
-- At $\pi_d = 0.30$: $\text{SE} = 5.77\text{ pp}$, 90% CI half-width $= 9.50\text{ pp}$. Equivalence is confirmed only if $|\hat{\Delta}| = 0.0\text{ pp}$.
+--- Equivalence Analysis Properties (n = 90, 90% CI for TOST at alpha=0.05) ---
+  pi_d    Observed Delta (pp)    SE (pp)   90% CI Half-Width (pp)     Inside [-10, +10]?
+----------------------------------------------------------------------------------------
+  0.20                    0.0       4.71                     7.75      YES (Equivalence)
+  0.20                    1.0       4.71                     7.75      YES (Equivalence)
+  0.20                    2.0       4.71                     7.75      YES (Equivalence)
+  0.20                    3.0       4.70                     7.74      NO (Inconclusive)
+  0.25                    0.0       5.27                     8.67      YES (Equivalence)
+  0.25                    1.0       5.27                     8.67      YES (Equivalence)
+  0.25                    2.0       5.27                     8.66      NO (Inconclusive)
+  0.25                    3.0       5.26                     8.65      NO (Inconclusive)
+  0.30                    0.0       5.77                     9.50      YES (Equivalence)
+  0.30                    1.0       5.77                     9.49      NO (Inconclusive)
+
+--- 2. RQ2 Primary Freshness Contrast (Immediate policy, pooled across changes) ---
+  K=40 change clusters, 3 probes/cluster -> M=120 evaluations per arm. Single contrast (alpha=0.05).
+  rho=0.20 -> Neff=86 (at pi_d=0.30, E[Nd]=26): MDE = 17.0 pp | Power (alpha=0.05) = 0.802
+  rho=0.40 -> Neff=67 (at pi_d=0.30, E[Nd]=20): MDE = 20.0 pp | Power (alpha=0.05) = 0.844
+  rho=0.60 -> Neff=55 (at pi_d=0.30, E[Nd]=16): MDE = 21.0 pp | Power (alpha=0.05) = 0.805
+
+--- 3. RQ5c Over-Refusal on Answerable Items (n=90, single primary contrast: A+ vs B, alpha=0.05) ---
+  pi_d=0.10 (E[Nd]=9):  MDE = 10.0 pp | Power (alpha=0.05) = 0.896
+  pi_d=0.15 (E[Nd]=14): MDE = 12.0 pp | Power (alpha=0.05) = 0.840
+  pi_d=0.20 (E[Nd]=18): MDE = 14.0 pp | Power (alpha=0.05) = 0.842
+
+--- 4. RQ5a (n=20) and RQ5b (n=15): Demonstrating Underpowered Nature (Reported Descriptively) ---
+  RQ5a Unanswerable Abstention (n=20, pi_d=0.30): MDE = > min(pi_d, 60) pp
+  RQ5b Zombie Deletions (n=15, pi_d=0.35):       MDE = > min(pi_d, 60) pp
+```
+
+### 4.3 Change Event Matrix (Exact Counts by Type and Source)
+The $K = 40$ change events are pre-registered with exact stratified counts:
+| Change Type | Real-Diff Events (Upstream Git) | Synthetic Events (Scripted AST) | Total Events | Probe Count ($3 \times \text{Events}$) |
+|---|---|---|---|---|
+| **Add** | 3 | 5 | 8 | 24 |
+| **Modify** | 3 | 5 | 8 | 24 |
+| **Delete** | 4 | 4 | 8 | 24 |
+| **Contradict** | 3 | 5 | 8 | 24 |
+| **Version** | 3 | 5 | 8 | 24 |
+| **Total** | **16 events (48 probes)** | **24 events (72 probes)** | **40 events** | **120 probes** |
+
+*Note on Deletion Probes:* The 8 Delete events yield 24 probes; an additional $\ge 7$ deletion-derived probes from historical deprecations are incorporated to ensure $n \ge 15$ deletion evaluation probes for RQ5b.
 
 ---
 
@@ -184,12 +221,12 @@ Under paired McNemar risk difference $\Delta = p_1 - p_2$, $\text{SE}(\hat{\Delt
 
 ### 5.1 Recomputed Human-Time Budget Table (No Squeezing)
 
-Every human task is computed explicitly as **units $\times$ unit time** without artificial compression, adhering strictly to the hard cap of **$\le 10.0$ hours (600 minutes)**:
+Every human task is computed explicitly as **units $\times$ unit time** adhering strictly to the hard cap of **$\le 10.0$ hours (600 minutes)**:
 
 | Task Description | Units | Unit Time | Explicit Human Time (Minutes) | Explicit Human Time (Hours) | Protocol Standard / Governance |
 |---|---|---|---|---|---|
-| **Stratified Calibration Pilot** | 10 items | 5.0 min/item | 50.0 min | **0.83 h** | Stratified across types (4 factual, 2 procedural, 2 diagnostic, 1 multi-hop, 1 unanswerable) |
-| **Mid-Course Timing Check** | 1 check | 10.0 min | 10.0 min | **0.17 h** | Timing checkpoint after 25 Tier 1 natural items to re-estimate pace |
+| **Stratified Calibration Pilot** | 10 items | 5.0 min/item | 50.0 min | **0.83 h** | Stratified: 4 factual, 2 procedural, 2 diagnostic, 1 multi-hop, 1 unanswerable |
+| **Mid-Course Timing Check** | 1 check | 10.0 min | 10.0 min | **0.17 h** | Timing checkpoint after 25 Tier 1 natural items |
 | **Tier 1 Natural Test Validation** | 45 items | 5.0 min/item | 225.0 min | **3.75 h** | Fully hand-validated by primary author (nominal range: 40–50 items) |
 | **Tier 2 Programmatic Spot-Check** | 6 items | 5.0 min/item | 30.0 min | **0.50 h** | 10% spot-check of 65 programmatic items (gold by construction) |
 | **Real-Diff Change Probe Golds** | 48 probes | 2.0 min/probe | 96.0 min | **1.60 h** | Pre/post gold answers for 16 real upstream git diff events |
@@ -203,15 +240,21 @@ Every human task is computed explicitly as **units $\times$ unit time** without 
 
 ### 5.2 Pilot-Triggered Adaptation Rule & Reconciled 70-Item Floor (Gate G3)
 1. At Gate G3, the primary author executes the **10-item stratified calibration pilot** and logs exact elapsed wall-clock minutes ($T_{\text{pilot}}$). Unit speed is calculated as $\mu_{\text{unit}} = T_{\text{pilot}} / 10$.
-2. After completing 25 Tier 1 natural items, a mandatory **10-minute mid-course timing check** validates whether $\mu_{\text{unit}}$ is holding.
-3. Projected total human hours are calculated as:
-   $$H_{\text{projected}} = \frac{T_{\text{pilot}}}{10} \times N_{\text{tier1}} + 0.10 \times \frac{T_{\text{pilot}}}{10} \times N_{\text{tier2}} + 4.14\text{ hours (fixed overheads)}$$
-4. **Adaptation Trigger & Floor Reconciliation:** If $H_{\text{projected}} > 10.0\text{ hours}$, Tier 1 natural items are scaled down to:
-   $$N_{\text{tier1}}^{\text{adapted}} = \max\left(30, \left\lfloor \frac{10.0 - 4.14 - (0.10 \times \mu_{\text{unit}} \times 40)}{\mu_{\text{unit}}} \right\rfloor \right)$$
-   The pre-registered floor of **$N_{\text{floor}} = 70\text{ items}$** represents **30 Tier 1 natural items + 40 Tier 2 programmatic items**. Under no circumstances will test size fall below 70 items.
-5. If adaptation is triggered, the MDE is immediately recomputed via `src/analysis/power_analysis.py` for $N_{\text{test}}^{\text{adapted}}$, recorded in `docs/deviations.md`, and committed before freezing the test benchmark.
+2. The fixed non-test human overhead is exactly **$H_{\text{fixed}} = 5.14\text{ hours}$** ($308.5\text{ minutes}$), comprising pilot (0.83h), mid-course check (0.17h), real-diff probes (1.60h), claim audit (1.00h), failure taxonomy (0.63h), judge check (0.50h), and dev review/adjudication (0.42h).
+3. The remaining budget available for static test item validation is:
+   $$H_{\text{avail}} = 10.0 - 5.14 = 4.86\text{ hours} = 291.6\text{ minutes}$$
+4. With Tier 2 programmatic items spot-checked at $10\%$, the adapted number of Tier 1 natural items is:
+   $$N_{\text{tier1}}^{\text{adapted}} = \max\left(30, \left\lfloor \frac{291.6 - (0.10 \times N_{\text{tier2}} \times \mu_{\text{unit}})}{\mu_{\text{unit}}} \right\rfloor \right)$$
+5. **Floor Reconciliation:** The pre-registered floor $N_{\text{floor}} = 70\text{ items}$ assumes **$N_{\text{tier2}} = 40\text{ programmatic items}$** and **$N_{\text{tier1}} = 30\text{ natural items}$**. Under no circumstances will test size fall below 70 items.
+6. **Worked Example at $\mu_{\text{unit}} = 6.0\text{ min/item}$:**
+   - Suppose the pilot measures $\mu_{\text{unit}} = 6.0\text{ min/item}$ ($0.10\text{ hours/item}$).
+   - With planned $N_{\text{tier2}} = 65\text{ items}$, the 10% spot check ($6.5 \approx 7\text{ items}$) consumes $7 \times 6.0 = 42.0\text{ minutes}$ ($0.70\text{ h}$).
+   - Remaining time for Tier 1: $291.6 - 42.0 = 249.6\text{ minutes}$ ($4.16\text{ h}$).
+   - Adapted Tier 1 natural items: $N_{\text{tier1}}^{\text{adapted}} = \lfloor 249.6 / 6.0 \rfloor = \mathbf{41\text{ items}}$.
+   - Resulting test benchmark: $41\text{ natural} + 65\text{ programmatic} = \mathbf{106\text{ total test items}}$ (well above the 70-item floor).
+7. If adaptation is triggered, the MDE is immediately recomputed via `src/analysis/power_analysis.py` for $N_{\text{test}}^{\text{adapted}}$, recorded in `docs/deviations.md`, and committed before freezing the test benchmark.
 
-### 5.3 Inter-Annotator Agreement Protocol & Gap-Free Decision Table
+### 5.3 Inter-Annotator Agreement Protocol, Gap-Free Table, and Volunteer Fallback
 The volunteer annotates the 35-item double-annotation subset **strictly blind to all LLM candidate drafts, model names, and arm identities**.
 
 We evaluate **Cohen's Kappa ($\kappa$)**, **Gwet's $\text{AC}_1$**, and **Percent Agreement ($P_o$)**, reporting analytical 95% confidence intervals for $\kappa$ and $\text{AC}_1$:
@@ -221,6 +264,12 @@ We evaluate **Cohen's Kappa ($\kappa$)**, **Gwet's $\text{AC}_1$**, and **Percen
 | **Tier 1:** ($\kappa \ge 0.70$ OR $\text{AC}_1 \ge 0.75$) **AND** $P_o \ge 85\%$ | High Agreement | Accept benchmark annotations immediately; adjudicate minor disagreements and log in `data/benchmark/adjudication.json`. |
 | **Tier 2:** [($0.60 \le \kappa < 0.70$ OR $0.65 \le \text{AC}_1 < 0.75$) with $P_o \ge 80\%$] **OR** [($\kappa \ge 0.70$ OR $\text{AC}_1 \ge 0.75$) with $80\% \le P_o < 85\%$] | Moderate Agreement | Conduct targeted clarification review. Adjudicate all discordant items. Proceed with benchmark freeze; document the lower agreement and 95% CIs in *Threats to Validity*. |
 | **Tier 3:** ($\kappa < 0.60$ AND $\text{AC}_1 < 0.65$) **OR** ($P_o < 80\%$) | Inadequate Agreement | **STOP Gate triggered.** Do not freeze benchmark. Comprehensively revise annotation guidelines, conduct re-training session, and independently re-annotate the 35-item subset. |
+
+**Volunteer Fallback Protocol:**
+If the independent volunteer annotator becomes unavailable or cannot complete the 35 items:
+- The primary author performs a **blinded self-reannotation of the 35 items after a mandatory washout period of at least 7 calendar days**.
+- Evaluated and reported as **intra-rater agreement (test-retest reliability)**.
+- Formally labeled in the manuscript's *Threats to Validity* as a **weaker reliability control** that measures individual temporal consistency rather than inter-subjective consensus.
 
 ---
 

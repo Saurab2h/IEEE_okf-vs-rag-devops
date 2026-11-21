@@ -10,40 +10,40 @@
       {
         "pi_d": 0.15,
         "mde_pp": 13.0,
-        "per_contrast_power": 0.866,
-        "any_contrast_power": 0.963,
+        "holm_power": 0.866,
+        "unadjusted_power": 0.921,
         "expected_nd": 14,
         "p_alt": 0.9333
       },
       {
         "pi_d": 0.2,
         "mde_pp": 15.0,
-        "per_contrast_power": 0.85,
-        "any_contrast_power": 0.98,
+        "holm_power": 0.85,
+        "unadjusted_power": 0.901,
         "expected_nd": 18,
         "p_alt": 0.875
       },
       {
         "pi_d": 0.25,
         "mde_pp": 17.0,
-        "per_contrast_power": 0.854,
-        "any_contrast_power": 0.988,
+        "holm_power": 0.854,
+        "unadjusted_power": 0.902,
         "expected_nd": 22,
         "p_alt": 0.84
       },
       {
         "pi_d": 0.3,
         "mde_pp": 18.0,
-        "per_contrast_power": 0.815,
-        "any_contrast_power": 0.986,
+        "holm_power": 0.815,
+        "unadjusted_power": 0.868,
         "expected_nd": 27,
         "p_alt": 0.8
       },
       {
         "pi_d": 0.35,
         "mde_pp": 20.0,
-        "per_contrast_power": 0.847,
-        "any_contrast_power": 0.992,
+        "holm_power": 0.847,
+        "unadjusted_power": 0.885,
         "expected_nd": 31,
         "p_alt": 0.7857
       }
@@ -54,8 +54,8 @@
         "n_eff": 86,
         "pi_d": 0.3,
         "mde_pp": 17.0,
-        "per_contrast_power": 0.802,
-        "any_contrast_power": 0.802,
+        "holm_power": 0.802,
+        "unadjusted_power": 0.802,
         "expected_nd": 26,
         "p_alt": 0.7833
       },
@@ -64,8 +64,8 @@
         "n_eff": 67,
         "pi_d": 0.3,
         "mde_pp": 20.0,
-        "per_contrast_power": 0.844,
-        "any_contrast_power": 0.844,
+        "holm_power": 0.844,
+        "unadjusted_power": 0.844,
         "expected_nd": 20,
         "p_alt": 0.8333
       },
@@ -74,8 +74,8 @@
         "n_eff": 55,
         "pi_d": 0.3,
         "mde_pp": 21.0,
-        "per_contrast_power": 0.805,
-        "any_contrast_power": 0.805,
+        "holm_power": 0.805,
+        "unadjusted_power": 0.805,
         "expected_nd": 16,
         "p_alt": 0.85
       }
@@ -84,24 +84,24 @@
       {
         "pi_d": 0.1,
         "mde_pp": 10.0,
-        "per_contrast_power": 0.896,
-        "any_contrast_power": 0.896,
+        "holm_power": 0.896,
+        "unadjusted_power": 0.896,
         "expected_nd": 9,
         "p_alt": 1.0
       },
       {
         "pi_d": 0.15,
         "mde_pp": 12.0,
-        "per_contrast_power": 0.84,
-        "any_contrast_power": 0.84,
+        "holm_power": 0.84,
+        "unadjusted_power": 0.84,
         "expected_nd": 14,
         "p_alt": 0.9
       },
       {
         "pi_d": 0.2,
         "mde_pp": 14.0,
-        "per_contrast_power": 0.842,
-        "any_contrast_power": 0.842,
+        "holm_power": 0.842,
+        "unadjusted_power": 0.842,
         "expected_nd": 18,
         "p_alt": 0.85
       }
