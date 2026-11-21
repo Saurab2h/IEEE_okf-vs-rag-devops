@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "created": "PLACEHOLDER_FETCH_DATE",
+  "domain": "Kubernetes + Docker + Deployment/Rollback + Incident Response",
+  "scope": "Domain 1 only",
+  "description": "Target documentation pages for OKF vs RAG DevOps assistant study corpus. All URLs are real official documentation pages.",
+  "fetch_method_legend": {
+    "requests_html": "HTTP GET with requests library, save raw HTML",
+    "requests_text": "HTTP GET, save plain-text response (e.g. raw GitHub content)"
+  },
+  "documents": [
+    {
+      "id": "k8s-deploy-001",
+      "title": "Kubernetes Deployments",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "category": "kubernetes_deployment",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-deploy-002",
+      "title": "Kubernetes Rolling Update Strategy",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+      "category": "kubernetes_deployment",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-deploy-003",
+      "title": "Kubernetes ReplicaSet",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+      "category": "kubernetes_deployment",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-deploy-004",
+      "title": "Kubernetes StatefulSets",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+      "category": "kubernetes_deployment",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-deploy-005",
+      "title": "Kubernetes DaemonSet",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
+      "category": "kubernetes_deployment",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-rollback-001",
+      "title": "Kubernetes Deployment Rollback",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment",
+      "category": "kubernetes_rollback",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-rollback-002",
+      "title": "kubectl rollout Command Reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/",
+      "category": "kubernetes_rollback",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-rollback-003",
+      "title": "kubectl rollout undo",
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/",
+      "category": "kubernetes_rollback",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-rollback-004",
+      "title": "kubectl rollout history",
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/",
+      "category": "kubernetes_rollback",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-svc-001",
+      "title": "Kubernetes Services",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "category": "kubernetes_networking",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-svc-002",
+      "title": "Kubernetes Ingress",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+      "category": "kubernetes_networking",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-pod-001",
+      "title": "Kubernetes Pods",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "category": "kubernetes_core",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-pod-002",
+      "title": "Kubernetes Pod Lifecycle",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+      "category": "kubernetes_core",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-pod-003",
+      "title": "Kubernetes Liveness, Readiness and Startup Probes",
+      "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+      "category": "kubernetes_core",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-storage-001",
+      "title": "Kubernetes Persistent Volumes",
+      "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+      "category": "kubernetes_storage",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-config-001",
+      "title": "Kubernetes ConfigMaps",
+      "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+      "category": "kubernetes_config",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-config-002",
+      "title": "Kubernetes Secrets",
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "category": "kubernetes_config",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-hpa-001",
+      "title": "Horizontal Pod Autoscaling",
+      "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
+      "category": "kubernetes_scaling",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-incident-001",
+      "title": "Kubernetes Troubleshooting Clusters",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
+      "category": "incident_response",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-incident-002",
+      "title": "Kubernetes Troubleshooting Applications",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/",
+      "category": "incident_response",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-incident-003",
+      "title": "Kubernetes Debug Running Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "category": "incident_response",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-incident-004",
+      "title": "Kubernetes Debug Pods and ReplicationControllers",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+      "category": "incident_response",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-incident-005",
+      "title": "Kubernetes Debug Services",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+      "category": "incident_response",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-kubectl-001",
+      "title": "kubectl Cheat Sheet",
+      "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+      "category": "kubernetes_reference",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-kubectl-002",
+      "title": "kubectl Overview",
+      "url": "https://kubernetes.io/docs/reference/kubectl/",
+      "category": "kubernetes_reference",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-deploy-001",
+      "title": "Docker Compose Deploy Services",
+      "url": "https://docs.docker.com/compose/how-tos/deploy/",
+      "category": "docker_deployment",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-deploy-002",
+      "title": "Docker Stack Deploy",
+      "url": "https://docs.docker.com/reference/cli/docker/stack/deploy/",
+      "category": "docker_deployment",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-deploy-003",
+      "title": "Docker Service Update (Rolling Update)",
+      "url": "https://docs.docker.com/reference/cli/docker/service/update/",
+      "category": "docker_deployment",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-deploy-004",
+      "title": "Docker Service Rollback",
+      "url": "https://docs.docker.com/reference/cli/docker/service/rollback/",
+      "category": "docker_rollback",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-compose-001",
+      "title": "Docker Compose Overview",
+      "url": "https://docs.docker.com/compose/intro/compose-application-model/",
+      "category": "docker_compose",
+      "version_range": "v2.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-compose-002",
+      "title": "Docker Compose File Reference",
+      "url": "https://docs.docker.com/reference/compose-file/",
+      "category": "docker_compose",
+      "version_range": "v2.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-incident-001",
+      "title": "Docker Container Logs",
+      "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+      "category": "incident_response",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-incident-002",
+      "title": "Docker System Events",
+      "url": "https://docs.docker.com/reference/cli/docker/system/events/",
+      "category": "incident_response",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-incident-003",
+      "title": "Docker Troubleshooting Guide",
+      "url": "https://docs.docker.com/engine/daemon/troubleshoot/",
+      "category": "incident_response",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-storage-001",
+      "title": "Docker Storage Overview",
+      "url": "https://docs.docker.com/engine/storage/",
+      "category": "docker_storage",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-network-001",
+      "title": "Docker Networking Overview",
+      "url": "https://docs.docker.com/engine/network/",
+      "category": "docker_networking",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "docker-health-001",
+      "title": "Docker HEALTHCHECK Instruction",
+      "url": "https://docs.docker.com/reference/dockerfile/#healthcheck",
+      "category": "docker_deployment",
+      "version_range": "24.x-27.x",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-ns-001",
+      "title": "Kubernetes Namespaces",
+      "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+      "category": "kubernetes_core",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    },
+    {
+      "id": "k8s-rbac-001",
+      "title": "Kubernetes RBAC Authorization",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
+      "category": "kubernetes_security",
+      "version_range": "1.26-1.31",
+      "fetch_method": "requests_html"
+    }
+  ]
+}

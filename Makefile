@@ -12,7 +12,7 @@ test:
 	$(VENV_PYTEST) tests/
 
 lint:
-	$(VENV_PYTHON) -m py_compile src/arms/*.py src/ledger/*.py src/analysis/*.py tests/*.py
+	$(VENV_PYTHON) -m py_compile src/arms/*.py src/ledger/*.py src/analysis/*.py src/corpus/*.py tests/*.py
 	@echo "All Python source files passed syntax verification."
 
 clean:

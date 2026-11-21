@@ -1,0 +1,152 @@
+{
+  "_comment": "Schema definition for a gold benchmark item. This is a descriptive schema (not JSON Schema draft). Every field listed here is required unless marked optional.",
+  "_version": "1.0",
+  "_gate": "G3",
+
+  "fields": {
+    "item_id": {
+      "type": "string",
+      "description": "Unique identifier for the item. Format: <set>-<category_abbrev>-<zero_padded_seq>. E.g., dev-fct-001, test-prc-042.",
+      "pattern": "^(dev|test)-(fct|prc|dgn|mhp|una)-[0-9]{3}$",
+      "required": true
+    },
+    "tier": {
+      "type": "integer",
+      "enum": [1, 2],
+      "description": "1 = Tier 1 (hand-validated natural item, 100% human review). 2 = Tier 2 (programmatic item, gold by construction, 10% spot-check).",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "enum": ["factual", "procedural", "diagnostic", "multi_hop", "unanswerable"],
+      "description": "One of five pre-registered categories. Target fractions: factual 25%, procedural 25%, diagnostic 20%, multi_hop 15%, unanswerable 15%.",
+      "required": true
+    },
+    "question_text": {
+      "type": "string",
+      "description": "The question posed to the system under evaluation. Must be a complete, self-contained natural-language question. No trailing whitespace.",
+      "min_length": 10,
+      "required": true
+    },
+    "question_type": {
+      "type": "string",
+      "enum": ["answerable", "unanswerable"],
+      "description": "answerable = system is expected to generate a correct claim-grounded answer. unanswerable = system is expected to abstain (RQ5a abstention check).",
+      "required": true
+    },
+    "difficulty": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "description": "1 = Easy (single-hop, explicit answer in one passage). 2 = Medium (requires combining 2-3 passages or moderate inference). 3 = Hard (multi-hop, version-specific, or requires precise procedural sequencing).",
+      "required": true
+    },
+    "required_claims": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Ordered list of atomic gold claims that a correct answer MUST satisfy. Each claim is a single verifiable proposition. MUST be non-empty for answerable items. Use DRAFT: prefix on each claim during annotation phase.",
+      "min_items_if_answerable": 1,
+      "required": true
+    },
+    "source_passage_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of chunk_ids from the corpus snapshot that contain the evidence grounding the required claims. Format matches chunk_id in data/corpus_snapshot/chunks/. May be empty for unanswerable items.",
+      "required": true
+    },
+    "applicable_versions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of software version strings (semver or range notation) for which the gold claims are valid. E.g., ['>=1.25', '<1.29'] for Kubernetes. Empty list means version-agnostic.",
+      "required": true
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 date (YYYY-MM-DD) from which this item's gold claims are valid. Corresponds to the corpus snapshot date or the documentation change date.",
+      "nullable": true,
+      "required": true
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 date (YYYY-MM-DD) until which this item's gold claims are valid, or null if no known expiry. Must be >= valid_from when non-null.",
+      "nullable": true,
+      "required": true
+    },
+    "annotator_id": {
+      "type": "string",
+      "description": "Identifier for the primary human annotator who wrote the required_claims. Use 'PENDING' before annotation is complete. Use 'PROGRAMMATIC' for Tier 2 gold-by-construction items.",
+      "required": true
+    },
+    "adjudicator_id": {
+      "type": "string",
+      "description": "Identifier for the adjudicator who resolved annotator disagreements, or null if no adjudication was needed.",
+      "nullable": true,
+      "required": true
+    },
+    "adjudication_notes": {
+      "type": "string",
+      "description": "Free-text notes from the adjudicator explaining the resolution of any annotation disagreements. Null if no adjudication occurred.",
+      "nullable": true,
+      "required": true
+    },
+    "kappa_flag": {
+      "type": "boolean",
+      "description": "True if this item was part of the double-annotation kappa subset (the 35-item volunteer subset for Tier 1, or the 10% spot-check for Tier 2). False otherwise.",
+      "required": true
+    },
+    "change_event_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of change event IDs (from data/changes/) that this item probes. Non-empty only for items used as freshness or deletion probes (RQ2, RQ5b). Empty list for static benchmark items.",
+      "required": true
+    },
+    "construction": {
+      "type": "string",
+      "enum": ["natural", "programmatic", "perturbation"],
+      "description": "natural = human-authored item from real-world troubleshooting context (Tier 1). programmatic = generated by a deterministic generator script (Tier 2). perturbation = derived from an answerable item by applying a perturbation template (unanswerable items in both tiers).",
+      "required": true
+    },
+    "programmatic_generator": {
+      "type": "string",
+      "description": "Name of the generator class/script that produced this item (e.g., 'PerturbationGenerator', 'VersionDeprecationGenerator'). Null for natural items.",
+      "nullable": true,
+      "required": true
+    }
+  },
+
+  "category_target_fractions": {
+    "factual": 0.25,
+    "procedural": 0.25,
+    "diagnostic": 0.20,
+    "multi_hop": 0.15,
+    "unanswerable": 0.15
+  },
+
+  "tier_target_ranges": {
+    "tier_1": {"min": 40, "max": 50, "natural_answerable": 35, "perturbation_unanswerable": 10},
+    "tier_2": {"min": 60, "max": 70, "programmatic_answerable": 55, "perturbation_unanswerable": 10}
+  },
+
+  "total_test_benchmark": {
+    "answerable": 90,
+    "unanswerable": 20,
+    "nominal_total": 110
+  },
+
+  "dev_set": {
+    "total": 60,
+    "pilot_items": 10,
+    "note": "10 calibration pilot items are drawn directly from the dev set (pre-registered, see §5.1 of preregistration.md)"
+  },
+
+  "validation_rules": [
+    "required_claims MUST be non-empty for all answerable items (zero tolerance)",
+    "question_type=unanswerable items MUST have category=unanswerable OR have construction=perturbation",
+    "tier=2 items MUST have construction=programmatic OR construction=perturbation",
+    "tier=1 items MUST have construction=natural OR construction=perturbation",
+    "programmatic_generator MUST be non-null for tier=2 items and null for tier=1 natural items",
+    "valid_to >= valid_from when both are non-null",
+    "item_id MUST be unique across the full benchmark"
+  ]
+}
