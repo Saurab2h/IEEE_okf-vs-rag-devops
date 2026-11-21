@@ -10,7 +10,7 @@ This document maintains the official, immutable registration and commit tracking
 - **Pre-Registration v2.2 Commit:** `6b51db9`
 - **Pre-Registration v2.3 Commit:** `5e7f25f`
 - **Pre-Registration v2.4 Commit:** `7ae1461`
-- **Pre-Registration v2.5 (Current Candidate Protocol) Commit:** `[RECORDED UPON COMMIT]`
+- **Pre-Registration v2.5 (Current Candidate Protocol) Commit:** `b5f02e5`
 - **Pre-Registration Protocol Path:** `docs/preregistration.md`
 
 ## 2. Public Pre-Registration Plan (OSF / Zenodo)
