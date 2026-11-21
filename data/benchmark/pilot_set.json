@@ -7,11 +7,11 @@
     "question_type": "answerable",
     "difficulty": 1,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: The default terminationGracePeriodSeconds value in Kubernetes is 30 seconds.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: This grace period begins when the kubelet sends SIGTERM to the pod's main container process.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: After the grace period expires, the kubelet sends SIGKILL if the container has not yet exited."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The default terminationGracePeriodSeconds value in Kubernetes is 30 seconds.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: This grace period begins when the kubelet sends SIGTERM to the pod's main container process.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: After the grace period expires, the kubelet sends SIGKILL if the container has not yet exited."
     ],
-    "source_passage_ids": ["k8s-pod-001_c0016"],
+    "source_passage_ids": ["k8s-pod-002_c0047", "k8s-pod-002_c0048", "k8s-pod-001_c0016"],
     "applicable_versions": [">=1.0"],
     "valid_from": "2026-01-01",
     "valid_to": null,
@@ -31,9 +31,9 @@
     "question_type": "answerable",
     "difficulty": 1,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: The WORKDIR instruction sets the working directory in a Dockerfile.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: WORKDIR applies to RUN, CMD, ENTRYPOINT, COPY, and ADD instructions that follow it.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: If the specified directory does not exist, WORKDIR creates it automatically along with missing parent directories."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The WORKDIR instruction sets the working directory in a Dockerfile.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: WORKDIR applies to RUN, CMD, ENTRYPOINT, COPY, and ADD instructions that follow it.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: If the specified directory does not exist, WORKDIR creates it automatically along with missing parent directories."
     ],
     "source_passage_ids": ["docker-health-001_c0101"],
     "applicable_versions": [">=18.09"],
@@ -55,9 +55,9 @@
     "question_type": "answerable",
     "difficulty": 1,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: The default Service type in Kubernetes is ClusterIP.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: ClusterIP exposes the Service on an internal IP address reachable only from within the cluster.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Other supported Service types include NodePort, LoadBalancer, and ExternalName."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The default Service type in Kubernetes is ClusterIP.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: ClusterIP exposes the Service on an internal IP address reachable only from within the cluster.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Other supported Service types include NodePort, LoadBalancer, and ExternalName."
     ],
     "source_passage_ids": ["k8s-svc-001_c0018"],
     "applicable_versions": [">=1.0"],
@@ -79,9 +79,9 @@
     "question_type": "answerable",
     "difficulty": 1,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: The default network driver for standalone Docker containers is the bridge driver (default bridge network).",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Containers on the default bridge can communicate with external networks via IP masquerading (NAT).",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Containers on the default bridge communicate with each other by IP address unless legacy links are configured."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The default network driver for standalone Docker containers is the bridge driver (default bridge network).",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Containers on the default bridge can communicate with external networks via IP masquerading (NAT).",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Containers on the default bridge communicate with each other by IP address unless legacy links are configured."
     ],
     "source_passage_ids": ["docker-network-001_c0001", "docker-network-001_c0002"],
     "applicable_versions": [">=20.10"],
@@ -103,10 +103,10 @@
     "question_type": "answerable",
     "difficulty": 2,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Use `kubectl set image deployment/<name> <container>=<new-image>:<tag>` or update the pod template to trigger a rollout.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Kubernetes replaces pods incrementally according to maxSurge and maxUnavailable parameters.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Monitor the rollout progress with `kubectl rollout status deployment/<name>`.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: If issues occur, roll back using `kubectl rollout undo deployment/<name>`."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Use `kubectl set image deployment/<name> <container>=<new-image>:<tag>` or update the pod template to trigger a rollout.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Kubernetes replaces pods incrementally according to maxSurge and maxUnavailable parameters.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Monitor the rollout progress with `kubectl rollout status deployment/<name>`.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: If issues occur, roll back using `kubectl rollout undo deployment/<name>`."
     ],
     "source_passage_ids": ["k8s-deploy-001_c0001", "k8s-deploy-001_c0015"],
     "applicable_versions": [">=1.16"],
@@ -128,12 +128,12 @@
     "question_type": "answerable",
     "difficulty": 2,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Use multiple FROM instructions in a single Dockerfile, naming the build stage (e.g., `FROM golang:1.22 AS builder`).",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Compile the Go application binary in the builder stage.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Start a subsequent stage using a minimal runtime image (e.g., `FROM alpine` or `FROM scratch`).",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Copy only the compiled binary from the builder stage using `COPY --from=builder /path/to/binary /target/path`."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Use multiple FROM instructions in a single Dockerfile, naming the build stage (e.g., `FROM golang:1.22 AS builder`).",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Compile the Go application binary in the builder stage.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Start a subsequent stage using a minimal runtime image (e.g., `FROM alpine` or `FROM scratch`).",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Copy only the compiled binary from the builder stage using `COPY --from=builder /path/to/binary /target/path`."
     ],
-    "source_passage_ids": ["docker-health-001_c0069"],
+    "source_passage_ids": ["docker-health-001_c0021", "docker-health-001_c0074"],
     "applicable_versions": [">=17.05"],
     "valid_from": "2026-01-01",
     "valid_to": null,
@@ -153,10 +153,10 @@
     "question_type": "answerable",
     "difficulty": 2,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Run `kubectl describe pod <pod-name>` to inspect termination reason, exit code, and restart count.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Run `kubectl logs <pod-name> --previous` to retrieve application output from the crashed container.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Evaluate container exit code (e.g., exit code 1 for application exception, exit code 137 for OOMKilled SIGKILL).",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Inspect liveness probe definitions and container resource limits."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Run `kubectl describe pod <pod-name>` to inspect termination reason, exit code, and restart count.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Run `kubectl logs <pod-name> --previous` to retrieve application output from the crashed container.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Evaluate container exit code (e.g., exit code 1 for application exception, exit code 137 for OOMKilled SIGKILL).",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Inspect liveness probe definitions and container resource limits."
     ],
     "source_passage_ids": ["k8s-incident-003_c0000", "k8s-incident-003_c0011"],
     "applicable_versions": [">=1.0"],
@@ -178,10 +178,10 @@
     "question_type": "answerable",
     "difficulty": 2,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: The scheduler cannot find any node with allocatable CPU greater than or equal to the pod's CPU request.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Root cause is that container `resources.requests.cpu` exceeds available capacity across cluster nodes.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Resolve by decreasing CPU requests in the pod spec, adding nodes, or scaling down other workloads.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Check node allocatable CPU and existing requests via `kubectl describe nodes`."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The scheduler cannot find any node with allocatable CPU greater than or equal to the pod's CPU request.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Root cause is that container `resources.requests.cpu` exceeds available capacity across cluster nodes.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Resolve by decreasing CPU requests in the pod spec, adding nodes, or scaling down other workloads.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Check node allocatable CPU and existing requests via `kubectl describe nodes`."
     ],
     "source_passage_ids": ["k8s-incident-003_c0001"],
     "applicable_versions": [">=1.0"],
@@ -203,10 +203,10 @@
     "question_type": "answerable",
     "difficulty": 3,
     "required_claims": [
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: Kubernetes flags a rollout stall when progress is not observed within the duration specified by `spec.progressDeadlineSeconds`.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: The condition `Progressing` is set to `False` with reason `ProgressDeadlineExceeded`.",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: `spec.progressDeadlineSeconds` defaults to 600 seconds (10 minutes).",
-      "DRAFT [UNVALIDATED - drafter: gemma2:2b]: `spec.strategy.rollingUpdate.maxSurge` and `maxUnavailable` control the concurrent pod replacement rates."
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Kubernetes flags a rollout stall when progress is not observed within the duration specified by `spec.progressDeadlineSeconds`.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The condition `Progressing` is set to `False` with reason `ProgressDeadlineExceeded`.",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: `spec.progressDeadlineSeconds` defaults to 600 seconds (10 minutes).",
+      "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: `spec.strategy.rollingUpdate.maxSurge` and `maxUnavailable` control the concurrent pod replacement rates."
     ],
     "source_passage_ids": ["k8s-deploy-001_c0015", "k8s-deploy-001_c0017"],
     "applicable_versions": [">=1.6"],
