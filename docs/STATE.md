@@ -4,30 +4,31 @@
 **Phase A — Foundations**
 **Current Gate: G0 (STOP) — Literature protocol, novelty risks, pre-registration**
 
-## Free-Resource Inventory (answered 2026-11-21)
-- **Hardware:** Apple Silicon Mac (M1/M2/M3/M4), 8 GB RAM, no discrete GPU
+## Free-Resource Inventory (confirmed 2026-11-21)
+- **Hardware:** Apple Silicon Mac (M-series), 16 GB RAM, 512 GB SSD, no discrete GPU
 - **GPU notebooks:** Both Kaggle (~30 GPU-h/week) and Google Colab (free tier)
-- **Annotators:** 1 annotator (the human), ≤10 hours total
+- **Annotators:** 1 primary annotator (human, ≤10 hours) + 1 volunteer annotator (≤3 hours for 35-item kappa subset)
 - **Domain:** Domain 1 only — Kubernetes/Docker/deployment/rollback/incident response
 - **OKF compilation:** Local LLM (Ollama), fully automated
-- **Target venue:** Not yet decided — will suggest after literature search
+- **Target venue:** Not yet decided — candidate search at G12
 
 ## Implications for Design
-- **Small ARM CPU with 8 GB RAM** → primary generator must fit in RAM (Llama 3.2 3B Q4 ≈ 2 GB, Qwen2.5 3B Q4 ≈ 2 GB). Two families: Llama family (Meta) and Qwen family (Alibaba). Will calibrate at G1.5 with Kaggle for the larger secondary model.
-- **1 annotator, ≤10 h** → stratified double annotation is not possible. Use Annotator 1 for all items; use the local judge as a second pass for discordance flagging; report this as a **stated limitation**; target the honest minimum double-annotation of 30% (all unanswerable + multi-hop). Consult the pre-registration note below.
+- **Apple Silicon with 16 GB RAM & 512 GB SSD** → models up to ~7B-8B Q4 (~4.5–5 GB RAM) or 3B-4B Q4 (~2–2.5 GB RAM) can run comfortably alongside OS and system processes without swap thrashing. Two families: Llama family and Qwen family. Exact model digests and sizing pinned at G1.5 calibration.
+- **1 annotator (≤10 h) + 1 volunteer (≤3 h)** → Pre-registered human-time budget table (§5.1) caps human tasks at 10.0 h with a pilot-triggered test size adaptation rule (§5.2, floor $N_{\text{floor}} = 70$). 35-item kappa subset double-annotated blind by volunteer.
 - **Kaggle + Colab** → Kaggle is primary (reliable ~30 GPU-h/week); Colab is fallback for small jobs.
 - **B-plain** → keep (automated, zero extra human cost).
 - **Domain 2** → deferred. Not attempted.
 
 ## Status
-- [x] G0: Free-Resource Inventory received from human
+- [x] G0: Free-Resource Inventory received & confirmed (Apple Silicon Mac, 16 GB RAM, 512 GB SSD)
 - [x] G0: Search protocol written (`docs/search_protocol.md`)
 - [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
-- [x] G0: Comprehensive exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`)
+- [x] G0: Exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) for $n=90$ answerable items, clustered RQ2, and RQ5 slices
 - [x] G0: Registration tracking created (`docs/registration_record.md`)
-- [x] G0: Pre-registration v2.2 finalized (`docs/preregistration.md`) with human-time budget table, unconfounded contrasts, gap-free agreement rules, and exact clustered/paired MDEs
-- [ ] G0: Human review and approval of Pre-Registration v2.2 — STOP ← **HERE**
+- [x] G0: Pre-registration v2.3 finalized (`docs/preregistration.md`) with strictly answerable RQ1 ($n=90$), pilot adaptation rule, Rogan-Gladen corrected audit, 2D token break-even, and small-sample bias-corrected GEE
+- [ ] G0: Human review and approval of Pre-Registration v2.3 — STOP ← **HERE**
+- [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 - [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 
 ## Last Session
