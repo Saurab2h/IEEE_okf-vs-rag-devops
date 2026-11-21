@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "created": "PLACEHOLDER_FETCH_DATE",
   "domain": "Kubernetes + Docker + Deployment/Rollback + Incident Response",
   "scope": "Domain 1 only",
@@ -15,7 +15,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
       "category": "kubernetes_deployment",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/controllers/deployment.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-deploy-002",
@@ -23,7 +36,20 @@
       "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
       "category": "kubernetes_deployment",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tutorials/kubernetes-basics/update/update-intro.html",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-deploy-003",
@@ -31,7 +57,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
       "category": "kubernetes_deployment",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/controllers/replicaset.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-deploy-004",
@@ -39,7 +78,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
       "category": "kubernetes_deployment",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-deploy-005",
@@ -47,7 +99,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/",
       "category": "kubernetes_deployment",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/controllers/daemonset.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-rollback-001",
@@ -55,7 +120,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment",
       "category": "kubernetes_rollback",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/controllers/deployment.md#rolling-back-a-deployment",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-rollback-002",
@@ -63,7 +141,20 @@
       "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/",
       "category": "kubernetes_rollback",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/reference/kubectl/generated/kubectl_rollout/_index.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-rollback-003",
@@ -71,7 +162,20 @@
       "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/",
       "category": "kubernetes_rollback",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-rollback-004",
@@ -79,7 +183,20 @@
       "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history/",
       "category": "kubernetes_rollback",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_history.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-svc-001",
@@ -87,7 +204,20 @@
       "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
       "category": "kubernetes_networking",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/services-networking/service.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-svc-002",
@@ -95,7 +225,20 @@
       "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
       "category": "kubernetes_networking",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/services-networking/ingress.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-pod-001",
@@ -103,7 +246,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
       "category": "kubernetes_core",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/pods/_index.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-pod-002",
@@ -111,7 +267,20 @@
       "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
       "category": "kubernetes_core",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-pod-003",
@@ -119,7 +288,20 @@
       "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
       "category": "kubernetes_core",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-storage-001",
@@ -127,7 +309,20 @@
       "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
       "category": "kubernetes_storage",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/storage/persistent-volumes.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-config-001",
@@ -135,7 +330,20 @@
       "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
       "category": "kubernetes_config",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/configuration/configmap.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-config-002",
@@ -143,7 +351,20 @@
       "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
       "category": "kubernetes_config",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/configuration/secret.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-hpa-001",
@@ -151,7 +372,20 @@
       "url": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/",
       "category": "kubernetes_scaling",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/run-application/horizontal-pod-autoscale.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-incident-001",
@@ -159,7 +393,20 @@
       "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/",
       "category": "incident_response",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/debug/debug-cluster/_index.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-incident-002",
@@ -167,7 +414,20 @@
       "url": "https://kubernetes.io/docs/tasks/debug/debug-application/",
       "category": "incident_response",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/debug/debug-application/_index.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-incident-003",
@@ -175,7 +435,20 @@
       "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
       "category": "incident_response",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-incident-004",
@@ -183,7 +456,20 @@
       "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
       "category": "incident_response",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-incident-005",
@@ -191,7 +477,20 @@
       "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
       "category": "incident_response",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/tasks/debug/debug-application/debug-service.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-kubectl-001",
@@ -199,7 +498,20 @@
       "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
       "category": "kubernetes_reference",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/reference/kubectl/quick-reference.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-kubectl-002",
@@ -207,15 +519,41 @@
       "url": "https://kubernetes.io/docs/reference/kubectl/",
       "category": "kubernetes_reference",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/reference/kubectl/_index.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-deploy-001",
       "title": "Docker Compose Deploy Services",
-      "url": "https://docs.docker.com/compose/how-tos/deploy/",
+      "url": "https://docs.docker.com/compose/how-tos/production/",
       "category": "docker_deployment",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/manuals/compose/how-tos/production.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-deploy-002",
@@ -223,7 +561,20 @@
       "url": "https://docs.docker.com/reference/cli/docker/stack/deploy/",
       "category": "docker_deployment",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/cli/docker/stack/deploy.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-deploy-003",
@@ -231,7 +582,20 @@
       "url": "https://docs.docker.com/reference/cli/docker/service/update/",
       "category": "docker_deployment",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/cli/docker/service/update.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-deploy-004",
@@ -239,7 +603,20 @@
       "url": "https://docs.docker.com/reference/cli/docker/service/rollback/",
       "category": "docker_rollback",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/cli/docker/service/rollback.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-compose-001",
@@ -247,7 +624,20 @@
       "url": "https://docs.docker.com/compose/intro/compose-application-model/",
       "category": "docker_compose",
       "version_range": "v2.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/manuals/compose/intro/compose-application-model.md",
+        "version_track": "v2.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-compose-002",
@@ -255,7 +645,20 @@
       "url": "https://docs.docker.com/reference/compose-file/",
       "category": "docker_compose",
       "version_range": "v2.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/compose-file/_index.md",
+        "version_track": "v2.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-incident-001",
@@ -263,7 +666,20 @@
       "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
       "category": "incident_response",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/cli/docker/container/logs.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-incident-002",
@@ -271,7 +687,20 @@
       "url": "https://docs.docker.com/reference/cli/docker/system/events/",
       "category": "incident_response",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/cli/docker/system/events.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-incident-003",
@@ -279,7 +708,20 @@
       "url": "https://docs.docker.com/engine/daemon/troubleshoot/",
       "category": "incident_response",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/manuals/engine/daemon/troubleshoot.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-storage-001",
@@ -287,7 +729,20 @@
       "url": "https://docs.docker.com/engine/storage/",
       "category": "docker_storage",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/manuals/engine/storage/_index.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-network-001",
@@ -295,7 +750,20 @@
       "url": "https://docs.docker.com/engine/network/",
       "category": "docker_networking",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/manuals/engine/network/_index.md",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "docker-health-001",
@@ -303,7 +771,20 @@
       "url": "https://docs.docker.com/reference/dockerfile/#healthcheck",
       "category": "docker_deployment",
       "version_range": "24.x-27.x",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "upstream_source_path": "content/reference/dockerfile.md#healthcheck",
+        "version_track": "24.x-27.x",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-ns-001",
@@ -311,7 +792,20 @@
       "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
       "category": "kubernetes_core",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     },
     {
       "id": "k8s-rbac-001",
@@ -319,7 +813,43 @@
       "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
       "category": "kubernetes_security",
       "version_range": "1.26-1.31",
-      "fetch_method": "requests_html"
+      "fetch_method": "requests_html",
+      "provenance": {
+        "retrieval_mode": "live_url_snapshot",
+        "source_organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "upstream_source_path": "content/en/docs/reference/access-authn-authz/rbac.md",
+        "version_track": "1.26-1.31",
+        "upstream_git_ref": "UNVERIFIED_FOR_LIVE_FETCH",
+        "git_ref_status": "Document fetched from live HTTPS endpoint, not from a verified git commit checkout",
+        "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "license_verified": true
+      }
     }
-  ]
+  ],
+  "provenance_summary": {
+    "retrieval_mode": "live_url_snapshot",
+    "integrity_anchor": "SHA-256 cryptographic digest of fetched raw file on disk",
+    "retrieval_method_statement": "Documents were retrieved via HTTP GET requests against official documentation portals (kubernetes.io and docs.docker.com). Content integrity is anchored by SHA-256 hashes of the fetched files. Documents were NOT checked out directly from an upstream Git commit; upstream Git references are noted as UNVERIFIED_FOR_LIVE_FETCH.",
+    "authoritative_sources": {
+      "kubernetes": {
+        "organization": "Cloud Native Computing Foundation (CNCF) / Linux Foundation",
+        "upstream_repository": "https://github.com/kubernetes/website",
+        "license": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
+        "version_track": "1.26-1.31 (Stable release series at fetch date)"
+      },
+      "docker": {
+        "organization": "Docker, Inc.",
+        "upstream_repository": "https://github.com/docker/docs",
+        "license": "Apache-2.0",
+        "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
+        "version_track": "Docker Engine 24.x-27.x / Docker Compose v2.x"
+      }
+    }
+  }
 }

@@ -140,7 +140,11 @@ def main() -> None:
         # Checkpoint/resume: skip if already fetched and file is non-empty
         if not args.force and doc_id in fetched_records and out_path.exists() and out_path.stat().st_size > 0:
             print(f"[SKIP] {doc_id} — already fetched ({out_path.stat().st_size} bytes)")
-            results.append(fetched_records[doc_id])
+            rec = fetched_records[doc_id]
+            # Ensure provenance from manifest is attached/updated on existing records
+            if "provenance" in doc:
+                rec["provenance"] = doc["provenance"]
+            results.append(rec)
             skipped += 1
             continue
 
@@ -158,6 +162,7 @@ def main() -> None:
                 "category": doc["category"],
                 "version_range": doc["version_range"],
                 "fetch_method": fetch_method,
+                "provenance": doc.get("provenance", {}),
                 "raw_file": str(out_path.relative_to(REPO_ROOT)),
                 "size_bytes": out_path.stat().st_size,
                 "sha256": checksum,
@@ -190,8 +195,9 @@ def main() -> None:
 
         # Write checkpoint after every document
         snapshot_manifest = {
-            "schema_version": manifest.get("schema_version", "1.0"),
+            "schema_version": manifest.get("schema_version", "1.1"),
             "domain": manifest.get("domain", ""),
+            "provenance_summary": manifest.get("provenance_summary", {}),
             "snapshot_start": snapshot_start,
             "snapshot_end": "IN_PROGRESS",
             "fetch_summary": {
