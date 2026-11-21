@@ -221,7 +221,7 @@ To guarantee reviewer-hardened empirical integrity:
 
 ## 9. Immutable Registration Record
 
-- **Git Commit SHA:** `[RECORDED IMMEDIATELY UPON COMMIT]`
+- **Git Commit SHA:** `a7851f4`
 - **OSF / Zenodo DOI/URL:** `[RECORDED PRIOR TO TEST EVALUATION AT G3]`
 - **Registration Timestamp:** `2026-11-21`
 - **Benchmark Test File Hash (SHA-256):** `[FROZEN AT G3]`
