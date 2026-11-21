@@ -20,38 +20,41 @@
 - **Domain 2** → deferred. Not attempted.
 
 ## Status
-- [x] G0: Free-Resource Inventory received & confirmed (Apple Silicon Mac, 16 GB RAM, 512 GB SSD)
+- [x] G0: Free-Resource Inventory received & confirmed (macOS, 16 GB RAM, 512 GB SSD)
 - [x] G0: Search protocol written (`docs/search_protocol.md`)
 - [x] G0: Related-work matrix built (`docs/related_work_matrix.csv`) — 13 entries, all VERIFIED
 - [x] G0: Novelty risks assessed (`docs/novelty_risks.md`) — 6 unique contributions survive
-- [x] G0: Exact simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) for $n=90$ answerable items, clustered RQ2, and RQ5 slices
-- [x] G0: Registration tracking created (`docs/registration_record.md`)
-- [x] G0: Pre-registration v2.3 finalized (`docs/preregistration.md`) with strictly answerable RQ1 ($n=90$), pilot adaptation rule, Rogan-Gladen corrected audit, 2D token break-even, and small-sample bias-corrected GEE
-- [ ] G0: Human review and approval of Pre-Registration v2.3 — STOP ← **HERE**
-- [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
+- [x] G0: Random Nd simulation power analysis executed (`src/analysis/power_analysis.py`, `runs/power/power_results.json`) for $n=90$, clustered RQ2, and RQ5 slices
+- [x] G0: Registration tracking created (`docs/registration_record.md`) — deposit strictly held pending approval
+- [x] G0: Pre-registration v2.4 finalized (`docs/preregistration.md`) with uncompressed human-time table, two-tier benchmark, Horvitz-Thompson two-phase fidelity audit, paired cluster bootstrap RQ2, descriptive RQ5a/b, and gap-free agreement rules
+- [ ] G0: Human review and approval of Pre-Registration v2.4 — STOP ← **HERE**
 - [ ] G1: Repo and environment setup (lockfile, configs, smoke test)
 
 ## Last Session
 **Date:** 2026-11-21
-**Done (this sub-session):**
-- Expanded `src/analysis/power_analysis.py` (seed 42, $S=20,000$) to simulate all distinct analytical slices: static RQ1 ($n=110$), clustered RQ2 ($M=120, N_{\text{eff}} \in [55, 86]$), RQ5 answerable over-refusal ($n=90$), RQ5 perturbation abstention ($n=20$), and RQ5 zombie deletion probes ($n=15$)
-- Created `docs/registration_record.md` to track commit SHAs, public OSF/Zenodo pre-registration, and frozen benchmark hashes
-- Finalized `docs/preregistration.md` (v2.2):
-  1. Full human-time budget table (calibrated pilot + validation + descoped audits = 9.6h human, 1.75h volunteer)
-  2. Fixed test composition: 90 answerable + 20 perturbation unanswerable ($n=110$); deletion probes ($\ge 15$) moved to change set
-  3. Confirmatory contrasts updated to unconfounded set (A+ vs B, A+ vs C, B vs C, A vs A+); A0 as sanity floor
-  4. Equivalence explicitly defined via uncorrected paired 90% CIs with observed difference near zero ($|\hat{\Delta}| \le 1\text{--}2$ pp)
-  5. Single primary RQ2 contrast (immediate refresh, pooled across changes) with clustered GEE/GLMM analysis
-  6. Redesigned H5b (zombie knowledge) under immediate/batch refresh with paired exact test on $n \ge 15$ deletion probes
-  7. RQ5 confirmatory tests framed as item-level paired outcomes; precision/recall descriptive with bootstrap CIs
-  8. RQ3 framed as parameter estimation with Wilson 95% CI over $\ge 300$ audited claims and pre/post lint risk reduction
-  9. Gap-free agreement decision table with exact 95% CIs
-  10. Volunteer annotator strictly blinded to LLM drafts
-  11. Hard-coded model weights removed; fixed at G1.5 with drafting model decoupled from generators
-  12. Per-query inference cost and "no break-even rule" ($N^* = \infty$) added to H4b
-  13. Exact conditional confidence intervals specified for odds ratios
-  14. Typo fixed in H2c
-- Created `docs/gates/G0_addendum_rev2.2.md`
+**Done (Revision 2.4):**
+- Recomputed human-time budget table as units $\times$ unit time without squeezing (total 563.5 min = 9.39 h, strictly within $\le 10$ h cap)
+- Established two-tier benchmark: Tier 1 (40–50 hand-validated natural items) + Tier 2 (60–70 programmatic items with gold by construction, 10% human spot-check); strata reported separately and pooled; expected test size 100–120 items; reconciled 70-item floor (30 natural + 40 programmatic)
+- Confirmed `power_analysis.py` draws $N_d \sim \text{Binomial}(n, \pi_d)$ randomly per simulation; re-ran simulation (seed 42, $S=20,000$); computed analytical SE and 90% CI for equivalence
+- Designated RQ5a ($n=20$) and RQ5b ($n\ge 15$) as descriptive analyses with exact intervals; removed confirmatory significance claims
+- Upgraded RQ3 to design-aware Horvitz-Thompson double-sampling estimator with cluster bootstrap resampling concept files and sampling step
+- Fixed paired cluster bootstrap as primary RQ2 estimator; small-sample bias-corrected GEE as sensitivity analysis
+- Fixed agreement decision table gap: assigned ($\kappa \ge 0.70$ or $\text{AC}_1 \ge 0.75$ with $80\% \le P_o < 85\%$) to Tier 2
+- Formulated ties and explicit Case 4 formula in H4b break-even model; designated generative LLM tokens as primary cost metric; embedding tokens secondary
+- Stratified pilot at G3 across question types; added mid-course timing check after 25 Tier 1 natural items
+- Updated platform text to "macOS, 16GB RAM"
+- Created `docs/gates/G0_addendum_rev2.4.md`
+
+**Next (STOP — awaiting human approval):**
+1. Human reviews `docs/preregistration.md` v2.4 and gives approval
+2. Record commit SHA in `docs/registration_record.md`
+3. Advance to G1 (Repo and environment setup)
+
+**Resume command:**
+```
+cat docs/STATE.md
+cat docs/preregistration.md
+```
 
 **Next (STOP — awaiting human approval):**
 1. Human reviews `docs/preregistration.md` v2.2 and gives approval
