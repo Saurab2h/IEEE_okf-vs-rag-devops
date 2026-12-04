@@ -1,0 +1,274 @@
+{
+  "gate": "G10",
+  "mode": "confirmatory",
+  "started_at": "2026-12-01T11:37:11.856917+00:00",
+  "finished_at": "2026-12-01T11:53:15.898469+00:00",
+  "test_set_sha256": "b7df376b6d6956b132d4c5b1958da3458bd1dcccf61066956bac13e0bf4854ab",
+  "n_items": 114,
+  "arms_run": [
+    "A0",
+    "A",
+    "A+",
+    "B",
+    "B_plain",
+    "C"
+  ],
+  "families_run": [
+    "llama",
+    "qwen"
+  ],
+  "results": {
+    "A0__llama": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.2128,
+        "mean_claim_precision": 0.2128,
+        "mean_claim_f1": 0.2128,
+        "mean_citation_f1": 0.1754,
+        "abstention_accuracy_unanswerable": 0.1,
+        "over_refusal_rate_answerable": 0.0957,
+        "mean_latency_ms": 5353.06,
+        "mean_total_tokens": 310.9
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall": 0.2128
+      },
+      "n_items": 114,
+      "elapsed_s": 890.88
+    },
+    "A__llama": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.5851,
+        "mean_claim_precision": 0.5851,
+        "mean_claim_f1": 0.5851,
+        "mean_citation_f1": 0.3743,
+        "abstention_accuracy_unanswerable": 0.65,
+        "over_refusal_rate_answerable": 0.0319,
+        "mean_latency_ms": 6812.37,
+        "mean_total_tokens": 1076.5
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.3085,
+        "mean_hit_at_4": 0.6064,
+        "mean_mrr": 0.4433,
+        "mean_recall": 0.5745
+      },
+      "n_items": 114,
+      "elapsed_s": 1012.84
+    },
+    "A+__llama": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.6915,
+        "mean_claim_precision": 0.6915,
+        "mean_claim_f1": 0.6915,
+        "mean_citation_f1": 0.3402,
+        "abstention_accuracy_unanswerable": 0.4,
+        "over_refusal_rate_answerable": 0.0106,
+        "mean_latency_ms": 11873.43,
+        "mean_total_tokens": 1888.4
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.383,
+        "mean_hit_at_4": 0.6277,
+        "mean_mrr": 0.4796,
+        "mean_recall": 0.6011
+      },
+      "n_items": 114,
+      "elapsed_s": 1680.99
+    },
+    "B__llama": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.1596,
+        "mean_claim_precision": 0.1596,
+        "mean_claim_f1": 0.1596,
+        "mean_citation_f1": 0.207,
+        "abstention_accuracy_unanswerable": 0.3,
+        "over_refusal_rate_answerable": 0.1809,
+        "mean_latency_ms": 5800.88,
+        "mean_total_tokens": 809.6
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0957,
+        "mean_mrr": 0.0372,
+        "mean_recall": 0.0957
+      },
+      "n_items": 114,
+      "elapsed_s": 3777.12
+    },
+    "B_plain__llama": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.1596,
+        "mean_claim_precision": 0.1596,
+        "mean_claim_f1": 0.1596,
+        "mean_citation_f1": 0.1754,
+        "abstention_accuracy_unanswerable": 0.15,
+        "over_refusal_rate_answerable": 0.0957,
+        "mean_latency_ms": 2869.66,
+        "mean_total_tokens": 639.8
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall": 0.1596
+      },
+      "n_items": 114,
+      "elapsed_s": 490.99
+    },
+    "C__llama": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.2872,
+        "mean_claim_precision": 0.2872,
+        "mean_claim_f1": 0.2872,
+        "mean_citation_f1": 0.2515,
+        "abstention_accuracy_unanswerable": 0.3,
+        "over_refusal_rate_answerable": 0.1596,
+        "mean_latency_ms": 6817.01,
+        "mean_total_tokens": 820.3
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.1489,
+        "mean_mrr": 0.0745,
+        "mean_recall": 0.1277
+      },
+      "n_items": 114,
+      "elapsed_s": 1017.61
+    },
+    "A0__qwen": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.1277,
+        "mean_claim_precision": 0.1277,
+        "mean_claim_f1": 0.1277,
+        "mean_citation_f1": 0.1754,
+        "abstention_accuracy_unanswerable": 0.15,
+        "over_refusal_rate_answerable": 0.117,
+        "mean_latency_ms": 2395.25,
+        "mean_total_tokens": 193.5
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall": 0.2128
+      },
+      "n_items": 114,
+      "elapsed_s": 447.0
+    },
+    "A__qwen": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.8298,
+        "mean_claim_precision": 0.8298,
+        "mean_claim_f1": 0.8298,
+        "mean_citation_f1": 0.3743,
+        "abstention_accuracy_unanswerable": 0.25,
+        "over_refusal_rate_answerable": 0.0319,
+        "mean_latency_ms": 8908.4,
+        "mean_total_tokens": 1150.0
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.3085,
+        "mean_hit_at_4": 0.6064,
+        "mean_mrr": 0.4433,
+        "mean_recall": 0.5745
+      },
+      "n_items": 114,
+      "elapsed_s": 1268.93
+    },
+    "A+__qwen": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.8191,
+        "mean_claim_precision": 0.8191,
+        "mean_claim_f1": 0.8191,
+        "mean_citation_f1": 0.3402,
+        "abstention_accuracy_unanswerable": 0.3,
+        "over_refusal_rate_answerable": 0.0213,
+        "mean_latency_ms": 11004.48,
+        "mean_total_tokens": 1943.4
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.383,
+        "mean_hit_at_4": 0.6277,
+        "mean_mrr": 0.4796,
+        "mean_recall": 0.6011
+      },
+      "n_items": 114,
+      "elapsed_s": 1745.42
+    },
+    "B__qwen": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.4787,
+        "mean_claim_precision": 0.4787,
+        "mean_claim_f1": 0.4787,
+        "mean_citation_f1": 0.207,
+        "abstention_accuracy_unanswerable": 0.5,
+        "over_refusal_rate_answerable": 0.2234,
+        "mean_latency_ms": 5623.3,
+        "mean_total_tokens": 827.9
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0957,
+        "mean_mrr": 0.0372,
+        "mean_recall": 0.0957
+      },
+      "n_items": 114,
+      "elapsed_s": 880.48
+    },
+    "B_plain__qwen": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.3298,
+        "mean_claim_precision": 0.3298,
+        "mean_claim_f1": 0.3298,
+        "mean_citation_f1": 0.1754,
+        "abstention_accuracy_unanswerable": 0.2,
+        "over_refusal_rate_answerable": 0.1277,
+        "mean_latency_ms": 2937.41,
+        "mean_total_tokens": 574.6
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall": 0.1596
+      },
+      "n_items": 114,
+      "elapsed_s": 463.81
+    },
+    "C__qwen": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.5745,
+        "mean_claim_precision": 0.5745,
+        "mean_claim_f1": 0.5745,
+        "mean_citation_f1": 0.2515,
+        "abstention_accuracy_unanswerable": 0.5,
+        "over_refusal_rate_answerable": 0.0851,
+        "mean_latency_ms": 6150.71,
+        "mean_total_tokens": 848.3
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.1489,
+        "mean_mrr": 0.0745,
+        "mean_recall": 0.1277
+      },
+      "n_items": 114,
+      "elapsed_s": 964.02
+    }
+  }
+}

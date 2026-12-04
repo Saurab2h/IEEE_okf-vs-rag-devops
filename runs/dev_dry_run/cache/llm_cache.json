@@ -1,0 +1,1253 @@
+{
+  "038ff6c796d2acb6d77a2f2b1b19c9c33a592002042542420464810ec56684a8": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 130,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.505396,
+    "total_tokens": 152
+  },
+  "04fde53d2f6817f7b88228680c638b0eaf95ee3efc3e9790c5cea1d491f4f5d1": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 162,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.5092711,
+    "total_tokens": 197
+  },
+  "05241e33cf92fc35296b97d003d77aede6cac75b9252bbbc7411eab571f725c2": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 187,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.535251,
+    "total_tokens": 222
+  },
+  "05feabc4b79a7c95e261588c5454e59aa5e54b4f818853f9aa4a7e86e2eebc2d": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1312,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.460453,
+    "total_tokens": 1347
+  },
+  "0938bac3b358a2f94cc216883a5efc9f48f4521a5a3567aeebe90e8069501808": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 156,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.5298162,
+    "total_tokens": 191
+  },
+  "0977e98388e025ce73056523b4df306f5da857edb2ed6f4c210b76d8e65a1525": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 142,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.275035,
+    "total_tokens": 164
+  },
+  "09e20d70f705e76b2aafa068b3b5030318ecf4a54edce8a056d60f4f3808eafb": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 128,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.271963,
+    "total_tokens": 150
+  },
+  "09f7016984a0dc87d4ee1a1f9d6ab5f63bafe101a774be975e263e1ffd9e2513": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1127,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.3763041,
+    "total_tokens": 1162
+  },
+  "0aaa3b774c17a6282f81005fe0e4ed3f9134eb1bedb5148dd8d9ebd5ae289ece": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 153,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.5122728,
+    "total_tokens": 188
+  },
+  "0ccaad4c3bb508dd3529460b326764ec828e3efe98b1513a88f2cf038e16c459": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1264,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.47155,
+    "total_tokens": 1313
+  },
+  "11e1eedc9a8cfa10fa8b02c8eff1b4f8c21d9e0ef1f6038cee9602718d84d40c": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1424,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.512079,
+    "total_tokens": 1473
+  },
+  "13dcaa9866c5587724472a4a0e966e418f59cff088dcb2a12d2c98c69158fe6d": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 202,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5307388,
+    "total_tokens": 251
+  },
+  "14251d69070eb5ced28354a5d9e5215958b9d30f7e4f10b824d4c6b716a64b26": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1373,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.473805,
+    "total_tokens": 1408
+  },
+  "1803b4007cdba0e56f814c013daafa3b1d55efa9cdffff9aec8a67bcf5ec1f51": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 227,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5284212,
+    "total_tokens": 276
+  },
+  "19563412307edb55313a45036aad7adab1b979b7b96a628a3fd85f67b40c73ad": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 128,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.5051389,
+    "total_tokens": 150
+  },
+  "1b800e22b22f0a4419cdcb759cd53bc44aa4293d628086e159c0a2facb0a7e61": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 124,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.505881,
+    "total_tokens": 146
+  },
+  "1ce82fa39f5f322c0148d5450023035db5f739fe1235a133097390fc6bc20d5f": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1284,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.516217,
+    "total_tokens": 1333
+  },
+  "202e81df9ef1f46f90237b765fa6f4f5f5332423815bad10daf445adda0c9274": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1437,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.5110772,
+    "total_tokens": 1472
+  },
+  "20d8b7e53606d667b528613841c91493a20ab2558604c9ce283d38453e3613a9": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 121,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.276366,
+    "total_tokens": 143
+  },
+  "219d22d64a722da48be27a0b9cf00cb85d27f3f075134c99f36e042fe6b0bd43": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 128,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.5067651,
+    "total_tokens": 150
+  },
+  "2582055b07a23f35f73d6144fa3562852ec761219de5d5cc4b2f4e834b435dd7": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 217,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.521248,
+    "total_tokens": 266
+  },
+  "28ba6e1770e33ffec07786ea68be34cb4e1b540e110d724e73ce51d2a5aa8731": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 253,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.522059,
+    "total_tokens": 302
+  },
+  "2a6542b2e95d69ec2802206f72c8500b0734c86e37ec220f2a98fdd6bd988f16": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1166,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.481993,
+    "total_tokens": 1215
+  },
+  "2b29c3fe9f359c64d133aea2bcf8629af18360a88addbcf64283566628acef07": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1429,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.518379,
+    "total_tokens": 1478
+  },
+  "2bb88ceaf61aee5ae9e4584ecf9830c6645b8f470414b5290fc046ec6efab439": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1193,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.462522,
+    "total_tokens": 1242
+  },
+  "2bc3276a29eccfb004b77f04426374e35b1b73599356b149150a4f4e49ad9a8d": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1348,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.521545,
+    "total_tokens": 1383
+  },
+  "2c102057ce2c88b69777787be40c8ec4d84d3c881d50754dc0aac0df60a90685": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 132,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.506088,
+    "total_tokens": 154
+  },
+  "2d8b2076d263413a0bf0140ee4578bfe8400f33a89a06304a98edcf197d4c3bb": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 156,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.527058,
+    "total_tokens": 191
+  },
+  "2ea0783b697918d82e30d4bb543fcf1382641658b3efdd200653b7b01df5cafe": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1113,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.496254,
+    "total_tokens": 1162
+  },
+  "304655853d39a50712bc97d6ffe425baba89d64b6137abf876e6b2fcb4294495": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 178,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.50904,
+    "total_tokens": 227
+  },
+  "31c40748c3b6a7190705afaa0f504c97f12657d6ec835606fab4d357554e4239": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1268,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.480124,
+    "total_tokens": 1317
+  },
+  "331a6b96fa20b3a4f00e9ce074568591fbe323399e8b014fc5cdb690bfa37869": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 939,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.495295,
+    "total_tokens": 974
+  },
+  "3391747dc2ff28993744698c047cdb63492a7a9c402526ce6dc81ab3ed1de8e6": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 142,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.5070982,
+    "total_tokens": 164
+  },
+  "34321111ebdc71cc8bd1fd176e4bb3c912495d9ca84b69409dc90fb49cd8a54d": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1179,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.4887109,
+    "total_tokens": 1214
+  },
+  "38cb4f275d54a17b1e4bb9c5daf192366e886d40869f77b9395461c23e0cfab4": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 132,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.271379,
+    "total_tokens": 154
+  },
+  "391bd5de46934d6713c6752a976edc774d5ec055ab97b208592af816e733ebe2": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 230,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.521663,
+    "total_tokens": 279
+  },
+  "3e3ff9da43921088fa5fe7d4950f1d9b95091d6bc927ec528c9d9126413eb113": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 188,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.519231,
+    "total_tokens": 223
+  },
+  "3e874d0a53885806592bf85a44f3055fc5a4c1e0013c6e0ff35c2d0a1cbaf199": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1178,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.484918,
+    "total_tokens": 1213
+  },
+  "4093b7c5e031a6dc1abe804436d5c9b39c3ac74d1b59f3ed97bdc3543dfe0072": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 195,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.516581,
+    "total_tokens": 230
+  },
+  "45ad12ae08b6e04b21211e9035c6b1fd7bd57042ce92f3f3b248ff57dbac3a1c": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 122,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.272609,
+    "total_tokens": 144
+  },
+  "495b187995f6182e5182e93a853fe4b966096a79f83300dc0efde863c50a0636": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 190,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.526595,
+    "total_tokens": 239
+  },
+  "4af4d2490ec74ca53cd8d6062841215395fb240c37255a6219d860b78ff30ecb": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1097,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.4867818,
+    "total_tokens": 1146
+  },
+  "4b1ccd7dadd94a6294858879bf9c0bd2502201b734c7c6d240893ab1ab621db6": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1191,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.482927,
+    "total_tokens": 1226
+  },
+  "4b55223a77ffd36094b1bc7c32b59c4b9ae4c8aabf50a649e37cfc7bd0ce208a": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 177,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.509938,
+    "total_tokens": 226
+  },
+  "4eff6d10a3ae499c84ca8ec7f8bcb3fb2fc5eee35de8749a79bcabee6282764c": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 164,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.509717,
+    "total_tokens": 199
+  },
+  "4f1a8f8933661ecda2c91ed0cbf2d7d8518fc94afb80a645d70ba9b899879b63": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 214,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.515873,
+    "total_tokens": 263
+  },
+  "50dd3d00880521174875513daceb1d27dce4d33f16057cc73c6a2872f8d63346": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 930,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.3799522,
+    "total_tokens": 965
+  },
+  "56e8c336d86e5894768f356ec8850f20a4a62b323136a8b4d63eb8733d4b7899": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1184,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.454175,
+    "total_tokens": 1233
+  },
+  "5872cea331ec03a7a84315550d7f4c4836d7aa001c6075e6389314ccd4038d07": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 190,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.520072,
+    "total_tokens": 225
+  },
+  "58f8b9303ff8b473cddfe2a394f217c6a03a7405a8871c140a299e83cd6eacb5": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 180,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.523586,
+    "total_tokens": 215
+  },
+  "5cafaedfc3e7b30167fe5e807fd983abc204b4b5bc85dc09bebc44b050163b8c": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 184,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5293398,
+    "total_tokens": 233
+  },
+  "5cf7f88e63fa121e13a24b5474369c3ec58764d39083733265c12d4c6e72ea80": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1210,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.483826,
+    "total_tokens": 1259
+  },
+  "5d4644adde8ab2b46e521e46b8c6ab7ec87aa6f615ce5767cbcef3a695e3c7b9": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 171,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5118,
+    "total_tokens": 220
+  },
+  "5f23e92d38b3f3955e32528b7ada7081250f7ec18bbddd2e8a1e9cd386c45d3a": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1093,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.368221,
+    "total_tokens": 1142
+  },
+  "6183bab50134d55d32935eee75279996883aaed59bf4b0a9ef07eca704460e24": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 121,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.2756438,
+    "total_tokens": 143
+  },
+  "61e074d2622c572f593b8567c32a4004c46cb79fa44afcddfe4e370cda849a37": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 213,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.519656,
+    "total_tokens": 262
+  },
+  "625ce910c85289c2820d8c98905fff4dad9d37f3f8aaf4ab1b244bed8a661f78": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 213,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.511062,
+    "total_tokens": 262
+  },
+  "6391f7de4fedc4f18786d9a912004f031fe87b901d92fae96534865f0fb5e7de": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 947,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.4931352,
+    "total_tokens": 982
+  },
+  "6397a937dbab238191ba35b678d094b200dac758769264580ae55fabddf4812e": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 202,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5336928,
+    "total_tokens": 251
+  },
+  "641d6dee250bc18bff0e345ee118d6eb5f838dda8b932ed1eb8ee73417946015": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 191,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.527523,
+    "total_tokens": 240
+  },
+  "646e7edea0a66895ac6407851215bc0f2334b74bf34de0ef97b226c27e0a0192": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1354,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.4664361,
+    "total_tokens": 1403
+  },
+  "6e51b75f8125de4f65d0e80fc170a5c5838e851b418522c042e028f32110722f": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1049,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.358047,
+    "total_tokens": 1084
+  },
+  "6e6c29765a75dfba24598f0eb44b79a6f9808542a5ee112961ff8f9cbc7f8c42": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1282,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.464491,
+    "total_tokens": 1317
+  },
+  "6ee01841314ddb1a9ae7b334a3bd9377b4f9165e6a802a706fab1c04c2d582d8": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1398,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.5099761,
+    "total_tokens": 1447
+  },
+  "708d81441033d42237bc8a8c4c32a3b166cecab1de54d2f8f593d5e599b7fa8b": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1348,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.458376,
+    "total_tokens": 1397
+  },
+  "73c02c6d6ee002f6bf7545d853979474fd179d46fb7a6363f60daa9b2e1901ac": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 128,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.273238,
+    "total_tokens": 150
+  },
+  "7450cdc0c19f54762d351911edd277d7772505c3be35bc42c4779ea8d55752c8": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 193,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5171032,
+    "total_tokens": 242
+  },
+  "75211909f2849eb6fc17d6d864bad27387744d2b1175940315a5b01fc19591f9": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 167,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.526032,
+    "total_tokens": 202
+  },
+  "770d5bcee2b8cb6a67ee94caabf7cc1c022095964571915f8eb0841321bfa418": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1339,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.456435,
+    "total_tokens": 1374
+  },
+  "77be257ade6389eaaa9770a1e0758d6c7fa93391966537526d096294319b8a59": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 174,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.51147,
+    "total_tokens": 209
+  },
+  "77ce134e6b57d8b2a40bc81c31243da661ede2361f3634ea5df75c8d76c1955f": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 217,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5187871,
+    "total_tokens": 266
+  },
+  "78b345f76d99c18878c67c855d1407e2b93f2e98a336bfaba1d5911b726b1de1": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1235,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.494226,
+    "total_tokens": 1270
+  },
+  "793e67fe4a81cf633b5faa796182922125a8a9bb870a288e0a382bd613190d8b": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 128,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.50628,
+    "total_tokens": 150
+  },
+  "8391ae0b694f33252fab69cd0061c09384bef2686ca60d127dc05854a307f91f": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 929,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.355736,
+    "total_tokens": 978
+  },
+  "890cbede24472421b60a0bd5f8921fc7514e59f4b3bb84475e3fb5b0a92d9f77": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 191,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.524561,
+    "total_tokens": 240
+  },
+  "893a94bfc3b08d21a6b4a0ad127a4e96519fd7a1ae312acd9e2e45867478586f": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 216,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.520458,
+    "total_tokens": 265
+  },
+  "8a1042983e23390452b1f3de8115e7687df3cd96b0f69330e9a77f87f2a2f0a1": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 959,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.497476,
+    "total_tokens": 994
+  },
+  "8ff5c042c0cf654330d6dcb3410e5cdf88deb7d40df1903f17a49c055b6ad3c7": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1119,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.487735,
+    "total_tokens": 1168
+  },
+  "910252af75e6d63e95066e194294e6f422ead34197d2a31be202dbcf964fb41b": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 200,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.515502,
+    "total_tokens": 249
+  },
+  "9158506e8d5fb69d6b8a744b4216a4f31fa2c2d9e371706bca53768b425c4151": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 747,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.370752,
+    "total_tokens": 796
+  },
+  "921c7ba8618237831cb04a622a1b0827d58f5653fbd9a46d405b428a84bc99a4": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1198,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.468881,
+    "total_tokens": 1247
+  },
+  "9342ac3904b0ba2e71d4e43c8b5dfb5dbb2fd2818a7e773d8d43e8c380295b05": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 177,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.532278,
+    "total_tokens": 212
+  },
+  "9658182d755b5c42149abb694cba6fbb1aa022f22ae87db9426c97a3ee5401d4": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 130,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.270123,
+    "total_tokens": 152
+  },
+  "9a707af8f23a4165cac0c691d446f033f23fcb567e066db05b953a5e8264226d": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1117,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.360011,
+    "total_tokens": 1166
+  },
+  "9ddd058d3cdb032d0631b45ef8b1211d4c8407ad0825580046150447cc47a2dd": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 200,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.51477,
+    "total_tokens": 249
+  },
+  "9efd5fd6943892742ef3723df27c1577a372828c2ab0f6c120007f2762d13f15": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1134,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.4896152,
+    "total_tokens": 1183
+  },
+  "9f7a42825ff4788abd4374b28dccd35f46fe93a0bc147ee541bcf26c290da98d": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1422,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.513113,
+    "total_tokens": 1457
+  },
+  "a1b05f1fb0756ba62ab96885b1e647bc7ac8ae4d29b67de5b7b961e5209c0741": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1280,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.477441,
+    "total_tokens": 1315
+  },
+  "a39e360e599b8a79e466bbb0076deefd1d270f7ee1cf761c62b38903ed0c6830": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1019,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.364141,
+    "total_tokens": 1068
+  },
+  "a3cd7cd3922ae2964c3d5f279a6afbd4df3d8ac7719c7b16c7f676d9726a7560": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 998,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.378143,
+    "total_tokens": 1047
+  },
+  "a3fe07323cdf3a7bd53707bab0baff63ad87367d2e7278a2d27857da58acce48": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1259,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.4756439,
+    "total_tokens": 1308
+  },
+  "a4c278544f42635c27887a6258afe880999567bc65551f76052553cd6f15bfce": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 164,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.525074,
+    "total_tokens": 199
+  },
+  "ad24ecae7ee1488d145a37db9ad2e7453983ac8e79ce0ab44a7afb2736146a47": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 185,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.514379,
+    "total_tokens": 220
+  },
+  "aedb002884f523d1846e0334aaa017d5bfc6a5cbb51a93a316556f68f0fc678d": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 174,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5094929,
+    "total_tokens": 223
+  },
+  "b2a52dddb2a63f2cccd788b09c8c7822ebb23dd6060eb0ccdfa38e45b669b604": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 177,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.528851,
+    "total_tokens": 212
+  },
+  "b3300bcf404802af7779e2021caceb57232800a5ef20824a01990bd570086430": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1113,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.4921322,
+    "total_tokens": 1162
+  },
+  "b3703053d35fb495ea87bb4fe6667f75f2a66a156153ce30aace7f9007972768": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1158,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.4905689,
+    "total_tokens": 1193
+  },
+  "b5a5a08c18c34c7a06ee1d1d18579ea60de79cf5cf46eaf53bd3c1475b1472df": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 177,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5104158,
+    "total_tokens": 226
+  },
+  "b8e0acbefca5ab0c057bc0abafd6c7306223bc40b42f68f0fd035c2229163bb2": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 164,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.2744262,
+    "total_tokens": 186
+  },
+  "bd072a4fdcaf37ba705c318ce83673d3c1b0a1351b16e6c3c49c9f51ae22fb81": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 121,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.5081558,
+    "total_tokens": 143
+  },
+  "bf5af7dc372ba47e6695de1dc993a3a028c23e648442d387733c4d28148f1bc9": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 167,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.5332139,
+    "total_tokens": 202
+  },
+  "bfac451a5898edcf0983db8c93a23969eee5bb8ee817da84266032a5ce954333": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 196,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.514008,
+    "total_tokens": 245
+  },
+  "c00a805ac19ed4e3afee32124e884a731ae375fc28a730afd588b531da07e4d3": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 191,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.510657,
+    "total_tokens": 240
+  },
+  "c188ea9f6bea5c707f1583e5c5c7fe1395796222d716df2499b25de756c72c73": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 939,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.498541,
+    "total_tokens": 974
+  },
+  "c3d537adee9d64220b10633668ce9527794f17b31ee7b2105182cf1b9d4bf404": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 142,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.273825,
+    "total_tokens": 164
+  },
+  "c52efb7b87b2f4495e50952467d96c1629cd64ff288233c8775c112ca44cdf85": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 202,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.532737,
+    "total_tokens": 251
+  },
+  "c82635efcb5e67120f2754ae6bddcc19e51569b710ff3565636c3ccf1053d153": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 238,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.53473,
+    "total_tokens": 287
+  },
+  "c8535061b1f14629fa03322410783b93a13537b2bde5dbab64773f99a5e52ce2": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 183,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.5135832,
+    "total_tokens": 218
+  },
+  "c8e4838c36b6b665486127cbb3c5f9bb276995f2765014e35ca6b5862211d54a": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 142,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.5077891,
+    "total_tokens": 164
+  },
+  "c950589c31140a7e8ca709cfbf0e87bfe0886274254f71648e1c0476650859ed": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1378,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.519447,
+    "total_tokens": 1413
+  },
+  "ccaa6d7bcaadd2c4ac26cb4a10e2d6d7833c76e2366f04a558c2233090e6ae14": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1390,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.52047,
+    "total_tokens": 1439
+  },
+  "cd87a67771188f75d3dc6d7a7f47cf8d23c83140d1feded9ff8f4b3ce41f483a": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 187,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.525516,
+    "total_tokens": 236
+  },
+  "d144604cb0bb6a7f929197ba0cacc5252069d8d113a292f25aab9880838becd5": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 128,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.269153,
+    "total_tokens": 150
+  },
+  "d578bfa1e5486c759d06b1369d045da5b1438b24f0854a14761b4d828e20300f": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1055,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.362067,
+    "total_tokens": 1090
+  },
+  "d5d99cff96430080eb4a15cd5e8240510aa71a4a317a83ee811a692bd330be85": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1358,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.515174,
+    "total_tokens": 1393
+  },
+  "d5e849e96b3fa04cca38b065ec203d24294fe9c645439d73b0f2a5c883640fa0": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1167,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.481097,
+    "total_tokens": 1202
+  },
+  "d66d9792ead2917917bee8958839cfc291ae5288bc22a75c989a0804ca9ef20a": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1074,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795443138.36615,
+    "total_tokens": 1109
+  },
+  "d72ff82ad5e38f073a4afe409521f61c94b9e051a73c6653324bdffa9f088239": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 210,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.523016,
+    "total_tokens": 259
+  },
+  "d96a57ef66465f97a1347503cc7fb2a1c652eadb7a32799b0c4edd03787730b1": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 175,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.515158,
+    "total_tokens": 210
+  },
+  "d9caddd3ce46f4c94adba418f54f779e77329c05a3ae4531ad62d9c24ca5301f": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 121,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.50838,
+    "total_tokens": 143
+  },
+  "da0906b677a84c2cba3fb5a025ec0ed61af2f11e7f2c1fee31c6d8ce07f4f331": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 166,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.536247,
+    "total_tokens": 201
+  },
+  "de44a35c4aff59580126a2920452dfb737bdc3ca88fc6965b5f6d1fae75c5f84": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 180,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.520844,
+    "total_tokens": 215
+  },
+  "df27eabbd90c08bfe6bf7cd2ffbcd589bdbb9b8ba82407328359225eee77abf0": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 174,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.531373,
+    "total_tokens": 209
+  },
+  "e2d262ca54489a1ba56476039e91e0f84cc2d0271a7f0e69a76b91a471b7d373": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 204,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.528002,
+    "total_tokens": 253
+  },
+  "e4e110f524d1c3d6f8fe52e0e22c1169f90a1052d9ca8b983aee164e66ba6442": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1243,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.4858382,
+    "total_tokens": 1292
+  },
+  "e520b1465e47af782711cd25dc29142b6567dd5b1ee3d829ce01d82bfc2fe0ed": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 164,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.507427,
+    "total_tokens": 186
+  },
+  "e892fb1b4745e3b7c4e3d71f6dc40ce62ad6ca179ae947e4f9224db375bb7e83": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 200,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.522502,
+    "total_tokens": 235
+  },
+  "e9a8c0a1cf0add150959353a946114f2ecdc1705c732db2a07c7767a5b9b44f4": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 154,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.5101702,
+    "total_tokens": 189
+  },
+  "eafe1497bdb3857e7ed2e0fe81666f1d32bd071f5231390b3d7f9f7a05c3da0b": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1019,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.373976,
+    "total_tokens": 1068
+  },
+  "edc15357925ba6bc9b83933cd2c9665e1ee03000d9dfb7c9255e800cb1b7e206": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 236,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5162308,
+    "total_tokens": 285
+  },
+  "efa442a48ad9e6e69bcf8c78460fb376500592589d66f22146a6192f6f9c003d": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 216,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.534204,
+    "total_tokens": 265
+  },
+  "f28324be0f9d893dcce98e1df82591baee41854e826806478fc9964899dc84a9": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 124,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795443138.270775,
+    "total_tokens": 146
+  },
+  "f51817b73fcec5826d763df780e6a2cccd837a523aeebffc2d4a2ed81f3ee651": {
+    "completion_tokens": 35,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 175,
+    "text": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+    "timestamp": 1795442179.517874,
+    "total_tokens": 210
+  },
+  "f98c6e37d715faa6f51da25aa4c1cae1d420e947c10c1a5c4f687f2c29ada980": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 201,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.513224,
+    "total_tokens": 250
+  },
+  "fa5d5167f7bfd01f438c7deb5aa3efbef8b6ba5380cfd9e7e5e4464d7af0d30d": {
+    "completion_tokens": 22,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 122,
+    "text": "I do not have sufficient information in the provided documentation to answer this question.",
+    "timestamp": 1795442179.506459,
+    "total_tokens": 144
+  },
+  "fb32b52cd50ce83db2e9dad8cf3b6ba66769e9a69d264f550808fd5efab5a47d": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 198,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.531808,
+    "total_tokens": 247
+  },
+  "fbc84f50a81b63a0a575d65ab6f1ea07adcb48ba092e92a1a5c0d5e4666e3201": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1389,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.514133,
+    "total_tokens": 1438
+  },
+  "fc978595975631c3890f2f5ecb8da7f517104e6d50d55a31372d2dfd855d4085": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run_real_retrieval",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 1349,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795443138.5173051,
+    "total_tokens": 1398
+  },
+  "fddc8ab2570559790d8bf5071aa1d6dd9a2a94be1d43c2350b02b8db1ba0ace7": {
+    "completion_tokens": 49,
+    "model_digest": "sha256:dev_dry_run",
+    "model_name": "mock-dev-runner",
+    "prompt_tokens": 195,
+    "text": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+    "timestamp": 1795442179.5357509,
+    "total_tokens": 244
+  }
+}

@@ -1,0 +1,49 @@
+_metadata:
+  gate: G9
+  purpose: "Retrieval hyperparameter tuning \u2014 dev_set.json ONLY"
+  note: These configs are exploratory / scaffolding. Not confirmatory results.
+  tuned_at: '2026-11-30T16:41:04.940053+00:00'
+  dev_items_used: 10
+  scope: "DEVELOPMENT ONLY \u2014 test_set.json not accessed"
+arms:
+  A:
+    top_k: 4
+    evidence_token_budget: 1024
+    relevance_threshold: 0.0
+    dev_metrics:
+      hit_at_1: 0.1
+      hit_at_k: 0.4
+      mrr: 0.21666666666666665
+      recall: 0.26666666666666666
+  A+:
+    top_k: 6
+    evidence_token_budget: 2048
+    relevance_threshold: 0.0
+    dev_metrics:
+      hit_at_1: 0.1
+      hit_at_k: 0.5
+      mrr: 0.24500000000000002
+      recall: 0.31666666666666665
+  B:
+    evidence_token_budget: 512
+    dev_metrics:
+      hit_at_1: 0.0
+      hit_at_k: 0.1
+      mrr: 0.05
+      recall: 0.1
+  B_plain:
+    evidence_token_budget: 512
+    dev_metrics:
+      hit_at_1: 0.0
+      hit_at_k: 0.0
+      mrr: 0.0
+      recall: 0.0
+  C:
+    top_k: 2
+    evidence_token_budget: 512
+    relevance_threshold: 0.0
+    dev_metrics:
+      hit_at_1: 0.0
+      hit_at_k: 0.1
+      mrr: 0.05
+      recall: 0.05

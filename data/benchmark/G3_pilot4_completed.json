@@ -1,0 +1,228 @@
+{
+  "metadata": {
+    "status": "COMPLETED_AND_VERIFIED",
+    "pilot_id": "Pilot 4 (Clean Recovery)",
+    "annotator": "Saurabh Pandey",
+    "date": "2026-11-22",
+    "methodology": "Independent stopwatch timing on 10 fresh, previously unseen development corpus items",
+    "source_worksheet": "data/benchmark/G3_pilot4_worksheet.md"
+  },
+  "timing": {
+    "session_start_time": "17:05:11",
+    "session_stop_time": "17:38:33",
+    "gross_minutes": 33.37,
+    "interruption_minutes": 0.0,
+    "net_minutes": 33.37,
+    "mu_minutes_per_item": 3.337,
+    "validity": "VALID_INDEPENDENT_HUMAN_CALIBRATION"
+  },
+  "adapted_sizing": {
+    "formula": "max(30, floor((291.6 - 0.10 * 65 * mu) / mu))",
+    "tier2_spot_check_minutes": 21.69,
+    "tier1_available_minutes": 269.91,
+    "n_tier1_adapted": 80,
+    "n_tier2_planned": 65,
+    "n_total_test_benchmark": 145,
+    "scientific_floor_met": true,
+    "human_budget_hours_used": 4.5,
+    "human_budget_hours_cap": 10.0
+  },
+  "verdict_counts": {
+    "total_claims": 26,
+    "accept": 23,
+    "amend": 3,
+    "reject": 0,
+    "unanswerable_items": 1
+  },
+  "decisions": {
+    "dev4-fct-001": {
+      "item_id": "dev4-fct-001",
+      "claims": [
+        {
+          "claim_id": "dev4-fct-001-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-001-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-001-c3",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-fct-002": {
+      "item_id": "dev4-fct-002",
+      "claims": [
+        {
+          "claim_id": "dev4-fct-002-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-002-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-002-c3",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-fct-003": {
+      "item_id": "dev4-fct-003",
+      "claims": [
+        {
+          "claim_id": "dev4-fct-003-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-003-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-003-c3",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-fct-004": {
+      "item_id": "dev4-fct-004",
+      "claims": [
+        {
+          "claim_id": "dev4-fct-004-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-004-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-fct-004-c3",
+          "verdict": "amend",
+          "revision": "claim added 'on the host', which the sentence doesn't state, and omitted the consequence"
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-prc-001": {
+      "item_id": "dev4-prc-001",
+      "claims": [
+        {
+          "claim_id": "dev4-prc-001-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-prc-001-c2",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-prc-002": {
+      "item_id": "dev4-prc-002",
+      "claims": [
+        {
+          "claim_id": "dev4-prc-002-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-prc-002-c2",
+          "verdict": "amend",
+          "revision": "the passage (docker-incident-002_c0001) says \"Only the last 256 log events are returned\" and does not say \"by default\". The claim adds \"by default\", which the source sentence doesn't state. Amended to match the passage wording."
+        },
+        {
+          "claim_id": "dev4-prc-002-c3",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-dgn-001": {
+      "item_id": "dev4-dgn-001",
+      "claims": [
+        {
+          "claim_id": "dev4-dgn-001-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-dgn-001-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-dgn-001-c3",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-dgn-002": {
+      "item_id": "dev4-dgn-002",
+      "claims": [
+        {
+          "claim_id": "dev4-dgn-002-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-dgn-002-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-dgn-002-c3",
+          "verdict": "accept",
+          "revision": ""
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-mhp-001": {
+      "item_id": "dev4-mhp-001",
+      "claims": [
+        {
+          "claim_id": "dev4-mhp-001-c1",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-mhp-001-c2",
+          "verdict": "accept",
+          "revision": ""
+        },
+        {
+          "claim_id": "dev4-mhp-001-c3",
+          "verdict": "amend",
+          "revision": "An EndpointSlice is linked to a Service by setting the kubernetes.io/service-name label on that EndpointSlice; the example EndpointSlice lists endpoint addresses and a port."
+        }
+      ],
+      "unanswerable_verdict": null
+    },
+    "dev4-una-001": {
+      "item_id": "dev4-una-001",
+      "claims": [],
+      "unanswerable_verdict": "unanswerable"
+    }
+  }
+}

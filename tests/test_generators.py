@@ -28,6 +28,7 @@ from data.benchmark.programmatic_generators.generator_base import (
     VALID_CATEGORIES,
 )
 from data.benchmark.programmatic_generators.perturbation_generator import PerturbationGenerator
+from data.benchmark.programmatic_generators.config_cli_generator import ConfigCliGenerator
 
 
 # ---------------------------------------------------------------------------
@@ -208,3 +209,27 @@ def test_make_item_id():
     assert GeneratorBase._make_item_id("dev", "unanswerable", 1) == "dev-una-001"
     assert GeneratorBase._make_item_id("test", "factual", 42) == "test-fct-042"
     assert GeneratorBase._make_item_id("dev", "multi_hop", 7) == "dev-mhp-007"
+
+
+# ---------------------------------------------------------------------------
+# ConfigCliGenerator
+# ---------------------------------------------------------------------------
+
+def test_config_cli_generator_batch():
+    gen = ConfigCliGenerator()
+    batch = gen.generate_batch(55)
+    assert len(batch) == 55
+    for item in batch:
+        assert item["tier"] == 2
+        assert item["construction"] == "programmatic"
+        assert item["programmatic_generator"] == "ConfigCliGenerator"
+        assert len(item["required_claims"]) > 0
+        assert len(item["source_passage_ids"]) > 0
+
+
+def test_config_cli_generator_spot_check():
+    gen = ConfigCliGenerator()
+    batch = gen.generate_batch(55)
+    report = gen.run_spot_check(batch, spot_check_fraction=0.10)
+    assert report["decision"] == "PASS"
+    assert report["errors_found"] == 0

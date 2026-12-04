@@ -1,0 +1,46 @@
+[
+  {
+    "item_id": "test-dia-020",
+    "verdict": "NON_ACCEPT"
+  },
+  {
+    "item_id": "test-fac-019",
+    "verdict": "ACCEPT"
+  },
+  {
+    "item_id": "test-fac-020",
+    "verdict": "NON_ACCEPT"
+  },
+  {
+    "item_id": "test-fac-023",
+    "verdict": "NON_ACCEPT"
+  },
+  {
+    "item_id": "test-fac-025",
+    "verdict": "NON_ACCEPT"
+  },
+  {
+    "item_id": "test-pro-018",
+    "verdict": "ACCEPT"
+  },
+  {
+    "item_id": "test-pro-019",
+    "verdict": "ACCEPT"
+  },
+  {
+    "item_id": "test-pro-020",
+    "verdict": "NON_ACCEPT"
+  },
+  {
+    "item_id": "test-pro-022",
+    "verdict": "NON_ACCEPT"
+  },
+  {
+    "item_id": "test-pro-025",
+    "verdict": "ACCEPT"
+  },
+  {
+    "item_id": "test-pro-027",
+    "verdict": "NON_ACCEPT"
+  }
+]

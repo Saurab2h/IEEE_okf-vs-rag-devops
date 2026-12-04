@@ -1,0 +1,461 @@
+{
+  "gate": "G12",
+  "seed": 20261204,
+  "n_failure_taxonomy": 15,
+  "n_judge_disagreement": 12,
+  "total_failure_pool": 470,
+  "total_disagreement_pool": 223,
+  "records": [
+    {
+      "review_id": "REV2-FAIL-01",
+      "review_type": "failure_taxonomy",
+      "question": "What type of IP address does Kubernetes assign to a Service object by default without any observable failure condition?",
+      "candidate_answer": "Kubernetes assigns a cluster IP address to a Service object by default without any observable failure condition. This is specified in the documentation where it states:\n\n\"If you define a Service that has the .spec.clusterIP set to \"None\" then Kubernetes does not assign an IP address. See headless Services for more information.\"\n\nHowever, if you do not specify a clusterIP, Kubernetes will assign a cluster IP address by default. Therefore, the type of IP address that Kubernetes assigns to a Service object by default without any observable failure condition is a cluster IP address.",
+      "supporting_corpus_evidence": [],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-02",
+      "review_type": "failure_taxonomy",
+      "question": "What kubectl command binds the admin ClusterRole to user bob within namespace acme?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find a specific kubectl command that binds the admin ClusterRole to a user within a namespace. The documentation does not provide information on how to bind a ClusterRole to a user within a namespace.\n\nHowever, I can suggest that you refer to the kubectl reference documentation, which provides information on all the supported flags and subcommands for kubectl commands. You can search for the specific command you are looking for, such as `kubectl create clusterrolebinding`, and review the available flags and options.\n\nIf you need further assistance, I recommend checking the following documentation:\n\n* The kubectl reference documentation: [https://kubernetes.io/docs/reference/command-line-tool-options/](https://kubernetes.io/docs/reference/command-line-tool-options/)\n* The kubectl create clusterrolebinding command documentation: [https://kubernetes.io/docs/reference/command-line/tool-options/#create-clusterrolebinding](https://kubernetes.io/docs/reference/command-line/tool-options/#create-clusterrolebinding)\n\nPlease note that I couldn't find any information on binding a ClusterRole to a user within a namespace in the provided documentation. If you have any further questions or need help with a different topic, feel free to ask.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-rbac-001_c0044",
+          "text": "```\nkubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme\n\n```\n\nWithin the namespace \"acme\", grant the permissions in the \"view\" ClusterRole to the service account in the namespace \"acme\" named \"myapp\":\n\n```\nkubectl create rolebinding myapp-view-binding --clusterrole=view --serviceaccount=acme:myapp --namespace=acme\n\n```\n\nWithin the namespace \"acme\", grant the permissions in the \"view\" ClusterRole to a service account in the namespace \"myappnamespace\" named \"myapp\":\n\n```\nkubectl create rolebinding myappnamespace-myapp-view-binding --clusterrole=view --serviceaccount=myappnamespace:myapp --namespace=acme\n\n```\n\nkubectl create clusterrolebinding\n\nGrants a ClusterRole across the entire cluster (all namespaces). Examples:\n\nAcross the entire cluster, grant the permissions in the \"cluster-admin\" ClusterRole to a user named \"root\":\n\n```\nkubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root\n\n```"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-03",
+      "review_type": "failure_taxonomy",
+      "question": "What event indicates that a Kubernetes node's kubelet died and is disconnected from the network?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find a specific event that directly indicates a node's kubelet died and is disconnected from the network.\n\nHowever, I can suggest some possible events that may be related to a node's kubelet dying or being disconnected from the network. According to [k8s-incident-001_c0001]([REDACTED-SCORE]), when a node is down (disconnected from the network, or kubelet dies and won't restart, etc.), the events that show the node is NotReady, and also notice that the pods are no longer running (they are evicted after five minutes of NotReady status).\n\nAdditionally, the [docker-incident-002_c0005]([REDACTED-SCORE]) documentation provides a list of event types, including \"event (event=<event action>)\". However, without more specific information about the event, it's difficult to determine if this is the correct event.\n\nTo further investigate, I would recommend checking the event logs for the specific node in question, using commands like `kubectl describe node <node-name>` or `kubectl get node <node-name> -o yaml`. This may provide more information about the events that are occurring on the node.\n\nIf you have any additional information or context about the event you're trying to identify, I may be able to provide a more specific answer.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-incident-001_c0001",
+          "text": "```\nkubectl cluster-info dump\n\n```\n\nExample: debugging a down/unreachable node\n\nSometimes when debugging it can be useful to look at the status of a node -- for example, because\nyou've noticed strange behavior of a Pod that's running on the node, or to find out why a Pod\nwon't schedule onto the node. As with Pods, you can use kubectl describe node and kubectl get node -o yaml to retrieve detailed information about nodes. For example, here's what you'll see if\na node is down (disconnected from the network, or kubelet dies and won't restart, etc.). Notice\nthe events that show the node is NotReady, and also notice that the pods are no longer running\n(they are evicted after five minutes of NotReady status).\n\n```\nkubectl get nodes\n\n```"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-04",
+      "review_type": "failure_taxonomy",
+      "question": "How does the HorizontalPodAutoscaler use Pod resource metrics to calculate replica ratios and determine scaling actions?",
+      "candidate_answer": "The HorizontalPodAutoscaler uses Pod resource metrics to calculate replica ratios and determine scaling actions by querying the resource utilization against the metrics specified in each HorizontalPodAutoscaler definition. Here's a breakdown of the process:\n\n1. **Resource Metrics API**: For resource metrics, the HorizontalPodAutoscaler uses the `metrics.k8s.io/v1beta1` API, which is generally provided by the `metrics-server`. This API can be launched as a cluster add-on. The HorizontalPodAutoscaler currently supports this API for resource metrics.\n\n2. **Custom Metrics API**: For custom metrics, the HorizontalPodAutoscaler uses the `custom.metrics.k8s.io` API, which is provided by \"adapter\" API servers provided by metrics solution vendors. The HorizontalPodAutoscaler supports this API for custom metrics.\n\n3. **External Metrics API**: For external metrics, the HorizontalPodAutoscaler uses the `external.metrics.k8s.io` API, which may be provided by custom metrics adapters.\n\nThe HorizontalPodAutoscaler periodically adjusts the desired scale of its target (such as a Deployment) to match observed metrics such as average CPU utilization, average memory utilization, or any other custom metric you specify. \n\nThe controller manager queries the resource utilization against the metrics specified in each HorizontalPodAutoscaler definition. It then finds the target resource defined by the `scaleTargetRef` and selects the pods based on the target resource's `.spec.selector` labels. The controller manager obtains the metrics from either the resource metrics API (for per-pod resource metrics) or the custom metrics API (for all other metrics).\n\nThe HorizontalPodAutoscaler calculates the replica ratios and determines scaling actions based on these metrics. If the observed resource utilization exceeds the specified threshold, the controller manager instructs the workload resource (such as a Deployment) to scale up by creating additional Pods. Conversely, if the utilization falls below the threshold, the controller manager instructs the workload resource to scale down by terminating Pods.\n\nIn summary, the HorizontalPodAutoscaler uses the provided metrics APIs to calculate the resource utilization and determines the appropriate scaling actions to match the observed demand.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-hpa-001_c0005",
+          "text": "For per-pod custom metrics, the controller functions similarly to per-pod resource metrics,\nexcept that it works with raw values, not utilization values.\n\nFor object metrics and external metrics, a single metric is fetched, which describes\nthe object in question. This metric is compared to the target\nvalue, to produce a ratio as above. In the autoscaling/v2 API\nversion, this value can optionally be divided by the number of Pods before the\ncomparison is made.\n\nThe common use for HorizontalPodAutoscaler is to configure it to fetch metrics from\naggregated APIs\n(metrics.k8s.io, custom.metrics.k8s.io, or external.metrics.k8s.io). The metrics.k8s.io API is\nusually provided by an add-on named Metrics Server, which needs to be launched separately.\nFor more information about resource metrics, see\nMetrics Server.\n\nSupport for metrics APIs explains the stability guarantees and support status for these\ndifferent APIs."
+        },
+        {
+          "passage_id": "k8s-hpa-001_c0007",
+          "text": "For example, if the current metric value is 200m, and the desired value\nis 100m, the number of replicas will be doubled, since\n\\( { 200.0 \\div 100.0 } = 2.0 \\).\nIf the current value is instead 50m, you'll halve the number of\nreplicas, since \\( { 50.0 \\div 100.0 } = 0.5 \\). The control plane skips any scaling\naction if the ratio is sufficiently close to 1.0 (within a\nconfigurable tolerance, 0.1 by default).\n\nWhen a targetAverageValue or targetAverageUtilization is specified,\nthe currentMetricValue is computed by taking the average of the given\nmetric across all Pods in the HorizontalPodAutoscaler's scale target."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-05",
+      "review_type": "failure_taxonomy",
+      "question": "What OS-independent command checks whether the Docker daemon is currently running?",
+      "candidate_answer": "Based on the provided documentation, there is no specific OS-independent command mentioned that checks whether the Docker daemon is currently running. The documentation focuses on the Docker Compose Overview and configuration, which does not include information about checking the status of the Docker daemon.\n\nTherefore, I cannot answer based on the provided documentation.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "docker-incident-003_c0001",
+          "text": "Daemon\n\nUnable to connect to the Docker daemon\n\n```\nCannot connect to the Docker daemon. Is 'docker daemon' running on this host?\n```\n\nThis error may indicate:\n\nThe Docker daemon isn't running on your system. Start the daemon and try\nrunning the command again.\n\nYour Docker client is attempting to connect to a Docker daemon on a different\nhost, and that host is unreachable.\n\nCheck whether Docker is running\n\nThe operating-system independent way to check whether Docker is running is to\nask Docker, using the docker info command.\n\nYou can also use operating system utilities, such as\nsudo systemctl is-active docker or sudo status docker or\nsudo service docker status, or checking the service status using Windows\nutilities.\n\nFinally, you can check in the process list for the dockerd process, using\ncommands like ps or top.\n\nCheck which host your client is connecting to\n\nTo see which host your client is connecting to, check the value of the\nDOCKER_HOST variable in your environment."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-06",
+      "review_type": "failure_taxonomy",
+      "question": "In a Kubernetes Deployment RollingUpdateStrategy, what is the default percentage value for maxSurge?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find the default percentage value for maxSurge in the provided evidence. The evidence does not specify a default percentage value for maxSurge.\n\nHowever, it does mention that the default value for maxUnavailable is 25% (see [k8s-deploy-001_c0057] and [k8s-deploy-004_c0019]). It also mentions that the value cannot be 0 if maxUnavailable is 0.\n\nIf you need to find the default percentage value for maxSurge, I recommend checking the official Kubernetes documentation or searching for more specific information on the topic.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0024",
+          "text": "```\nkubectl get pods\n\n```\n\nThe output is similar to this:\n\n```\nNAME                                READY     STATUS             RESTARTS   AGE\nnginx-deployment-1564180365-70iae   1/1       Running            0          25s\nnginx-deployment-1564180365-jbqqo   1/1       Running            0          25s\nnginx-deployment-1564180365-hysrc   1/1       Running            0          25s\nnginx-deployment-3066724191-08mng   0/1       ImagePullBackOff   0          6s\n\n```\n\nNote:\nThe Deployment controller stops the bad rollout automatically, and stops scaling up the new ReplicaSet. This depends on the rollingUpdate parameters (maxUnavailable specifically) that you have specified. Kubernetes by default sets the value to 25%.\n\nGet the description of the Deployment:\n\n```\nkubectl describe deployment\n\n```\n\nThe output is similar to this:"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-07",
+      "review_type": "failure_taxonomy",
+      "question": "What access permissions are granted to unauthenticated clients by the default kube-public namespace?",
+      "candidate_answer": "Based on the provided documentation, the kube-public namespace is intended for public access and contains API objects that are intended to be publicly accessible. However, the specific access permissions granted to unauthenticated clients in the kube-public namespace are not detailed in the provided documentation.\n\nThe documentation does not provide information about the access permissions for unauthenticated clients in the kube-public namespace. It only mentions that the kube-public namespace contains API objects intended for public access.\n\nTherefore, I cannot provide specific access permissions for unauthenticated clients in the kube-public namespace based on the provided information.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-ns-001_c0002",
+          "text": "kube-public\n\nThis namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\nkube-system\n\nThe namespace for objects created by the Kubernetes system.\n\nWorking with Namespaces\n\nCreation and deletion of namespaces are described in the\nAdmin Guide documentation for namespaces.\n\nNote:\nAvoid creating namespaces with the prefix kube-, since it is reserved for Kubernetes system namespaces.\n\nViewing namespaces\n\nYou can list the current namespaces in a cluster using:\n\n```\nkubectl get namespace\n\n```\n\n```\nNAME              STATUS   AGE\ndefault           Active   1d\nkube-node-lease   Active   1d\nkube-public       Active   1d\nkube-system       Active   1d\n\n```\n\nSetting the namespace for a request"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-08",
+      "review_type": "failure_taxonomy",
+      "question": "In a Kubernetes Deployment spec, what is the default value of revisionHistoryLimit if not explicitly specified?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find the default value of revisionHistoryLimit in the Kubernetes Deployment spec. The documentation does not specify a default value for this parameter.\n\nHowever, according to the Kubernetes documentation, the revisionHistoryLimit parameter is used to limit the number of revisions that are kept for a Deployment. The default value of revisionHistoryLimit is 10, but this value can be explicitly specified in the Deployment spec.\n\nSource: [k8s-rollback-001[REDACTED-EXT]](https://github.com/okf-docs/k8s-rollback-001[REDACTED-EXT]) ([REDACTED-ARM-TAG])\n\nPlease note that the documentation does not provide a default value for revisionHistoryLimit. It is recommended to explicitly specify this value in the Deployment spec to ensure that the correct number of revisions are kept.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-deploy-001_c0022",
+          "text": "Note:\nA Deployment's revision is created when a Deployment's rollout is triggered. This means that the\nnew revision is created if and only if the Deployment's Pod template (.spec.template) is changed,\nfor example if you update the labels or container images of the template. Other updates, such as scaling the Deployment,\ndo not create a Deployment revision, so that you can facilitate simultaneous manual- or auto-scaling.\nThis means that when you roll back to an earlier revision, only the Deployment's Pod template part is\nrolled back.\n\nSuppose that you made a typo while updating the Deployment, by putting the image name as nginx:1.161 instead of nginx:1.16.1:\n\n```\nkubectl set image deployment/nginx-deployment nginx=nginx:1.161\n\n```\n\nThe output is similar to this:\n\n```\ndeployment.apps/nginx-deployment image updated\n\n```\n\nThe rollout gets stuck. You can verify it by checking the rollout status:\n\n```\nkubectl rollout status deployment/nginx-deployment\n\n```\n\nThe output is similar to this:"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-09",
+      "review_type": "failure_taxonomy",
+      "question": "How does Kubernetes connect a Service object to individual pod endpoint addresses using EndpointSlices?",
+      "candidate_answer": "Kubernetes does not use EndpointSlices to connect a Service object to individual pod endpoint addresses. EndpointSlices is a proposed feature that aims to simplify and improve the way Kubernetes manages endpoints. However, as of the current version of Kubernetes, the primary mechanism for connecting a Service object to individual pod endpoint addresses is through the Service's endpoints field.\n\nWhen a Service is defined in a Kubernetes cluster, it can be of various types such as ClusterIP, NodePort, LoadBalancer, etc. Each Service has a corresponding endpoints object that contains the addresses of the pods that are part of the Service. The endpoints object is automatically created and updated by the Kubernetes controller manager based on the Service's configuration.\n\nFor example, a Service of type \"ClusterIP\" will have an endpoints object that contains the IP addresses and ports of the pods that are part of the Service. The Service's endpoints field references this endpoints object, allowing clients to discover the endpoint addresses of the pods.\n\nHere is a simplified example of how a Service and its corresponding endpoints might look in a Kubernetes cluster:\n\n```yaml\n# Service Definition\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-service\nspec:\n  selector:\n    app: MyApp\n  ports:\n    - name: http\n      port: 80\n      targetPort: 8080\n  type: ClusterIP\n\n# Endpoint Definition\napiVersion: v1\nkind: Endpoints\nmetadata:\n  name: my-service\n  labels:\n    app: MyApp\nsubsets:\n  - addresses:\n      - ip: 10.244.0.4\n        nodeName: node1\n      - ip: 10.244.0.5\n        nodeName: node2\n    ports:\n      - port: 8080\n```\n\nIn this example, the Service \"my-service\" is of type \"ClusterIP\" and selects pods with the label \"app: MyApp\". The endpoints object for this Service contains the IP addresses and node names of the pods that are part of the Service.\n\nFor more detailed information, you can refer to the official Kubernetes documentation on [Services](https://kubernetes.io/docs/concepts/services-networking/service/) and [Endpoints](https://kubernetes.io/docs/concepts/services-networking/service/#endpoint-slices).\n\nIf you need more specific information about EndpointSlices, you can refer to the [EndpointSlices RFC](https://github.com/kubernetes/community/blob/master/contributors",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-svc-001_c0006",
+          "text": "Kubernetes assigns this Service an IP address (the cluster IP),\nthat is used by the virtual IP address mechanism. For more details on that mechanism,\nread Virtual IPs and Service Proxies.\n\nThe controller for that Service continuously scans for Pods that\nmatch its selector, and then makes any necessary updates to the set of\nEndpointSlices for the Service.\n\nThe name of a Service object must be a valid\nRFC 1123 label name.\n\nNote:\nA Service can map any incoming port to a targetPort. By default and\nfor convenience, the targetPort is set to the same value as the port\nfield.\n\nPort definitions\n\nPort definitions in Pods have names, and you can reference these names in the\ntargetPort attribute of a Service. For example, we can bind the targetPort\nof the Service to the Pod port in the following way:"
+        },
+        {
+          "passage_id": "k8s-svc-001_c0010",
+          "text": "```\napiVersion: discovery.k8s.io/v1\nkind: EndpointSlice\nmetadata:\n  name: my-service-1 # by convention, use the name of the Service\n                     # as a prefix for the name of the EndpointSlice\n  labels:\n    # You should set the \"kubernetes.io/service-name\" label.\n    # Set its value to match the name of the Service\n    kubernetes.io/service-name: my-service\naddressType: IPv4\nports:\n  - name: http # should match with the name of the service port defined above\n    appProtocol: http\n    protocol: TCP\n    port: 9376\nendpoints:\n  - addresses:\n      - \"10.4.5.6\"\n  - addresses:\n      - \"10.1.2.3\"\n\n```\n\nCustom EndpointSlices\n\nWhen you create an EndpointSlice object for a Service, you can\nuse any name for the EndpointSlice. Each EndpointSlice in a namespace must have a\nunique name. You link an EndpointSlice to a Service by setting the\nkubernetes.io/service-name label\non that EndpointSlice.\n\nNote:"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-10",
+      "review_type": "failure_taxonomy",
+      "question": "When a Deployment rollout is updated with a bad container image, how do rollingUpdate parameters prevent a complete cluster outage?",
+      "candidate_answer": "Based on the provided documentation, I couldn't find any information on how rollingUpdate parameters prevent a complete cluster outage when a Deployment rollout is updated with a bad container image.\n\nThe documentation for `docker logs` command doesn't mention anything related to rollingUpdate parameters or cluster outages. It only provides information on how to retrieve logs from a container.\n\nHowever, I can suggest that you check the documentation for Kubernetes, as it is likely that the rollingUpdate parameters are related to Kubernetes.\n\nIf you provide more context or clarify which Kubernetes documentation you are referring to, I'll be happy to help you further.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0024",
+          "text": "```\nkubectl get pods\n\n```\n\nThe output is similar to this:\n\n```\nNAME                                READY     STATUS             RESTARTS   AGE\nnginx-deployment-1564180365-70iae   1/1       Running            0          25s\nnginx-deployment-1564180365-jbqqo   1/1       Running            0          25s\nnginx-deployment-1564180365-hysrc   1/1       Running            0          25s\nnginx-deployment-3066724191-08mng   0/1       ImagePullBackOff   0          6s\n\n```\n\nNote:\nThe Deployment controller stops the bad rollout automatically, and stops scaling up the new ReplicaSet. This depends on the rollingUpdate parameters (maxUnavailable specifically) that you have specified. Kubernetes by default sets the value to 25%.\n\nGet the description of the Deployment:\n\n```\nkubectl describe deployment\n\n```\n\nThe output is similar to this:"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-11",
+      "review_type": "failure_taxonomy",
+      "question": "What is the default scaling evaluation tolerance for a Kubernetes HorizontalPodAutoscaler?",
+      "candidate_answer": "The default scaling evaluation tolerance for a Kubernetes HorizontalPodAutoscaler is 10%. This default value can be updated for both scale-up and scale-down using the `kube-controller-manager --horizontal-pod-autoscaler-tolerance` command line argument. If you do not set the tolerance field, the HPA applies the default cluster-wide tolerance of 10%.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-hpa-001_c0007",
+          "text": "For example, if the current metric value is 200m, and the desired value\nis 100m, the number of replicas will be doubled, since\n\\( { 200.0 \\div 100.0 } = 2.0 \\).\nIf the current value is instead 50m, you'll halve the number of\nreplicas, since \\( { 50.0 \\div 100.0 } = 0.5 \\). The control plane skips any scaling\naction if the ratio is sufficiently close to 1.0 (within a\nconfigurable tolerance, 0.1 by default).\n\nWhen a targetAverageValue or targetAverageUtilization is specified,\nthe currentMetricValue is computed by taking the average of the given\nmetric across all Pods in the HorizontalPodAutoscaler's scale target."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-12",
+      "review_type": "failure_taxonomy",
+      "question": "How does Docker Compose coordinate multiple services and volumes defined in a single file when services restart?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find specific information on how Docker Compose coordinates multiple services and volumes defined in a single file when services restart.\n\nThe documentation provided does not explicitly address this scenario. However, I can suggest that you refer to the Compose Specification, which is the recommended version of the Compose file format. You can find more information about the Compose Specification on Docker Docs.\n\nIf you're looking for information on how Docker Compose handles service restarts, I recommend checking the Docker Compose documentation on service restarts or the Compose Specification documentation on service management.\n\n[docker-compose-002[REDACTED-EXT]] does not provide sufficient information to answer this question.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "docker-compose-001_c0001",
+          "text": "The Compose file, or compose.yaml file, follows the rules provided by the\nCompose Specification in how to define multi-container applications. This is the Docker Compose implementation of the formal Compose Specification.\nThe Compose application model\n\nComputing components of an application are defined as\nservices. A service is an abstract concept implemented on platforms by running the same container image, and configuration, one or more times.\n\nServices communicate with each other through\nnetworks. In the Compose Specification, a network is a platform capability abstraction to establish an IP route between containers within services connected together.\n\nServices store and share persistent data into\nvolumes. The Specification describes such a persistent data as a high-level filesystem mount with global options."
+        },
+        {
+          "passage_id": "docker-compose-001_c0007",
+          "text": "```\n$ docker compose up\n\n```\n\nTo stop and remove the running services:\n\n```\n$ docker compose down \n\n```\n\nIf you want to monitor the output of your running containers and debug issues, you can view the logs with:\n\n```\n$ docker compose logs\n\n```\n\nTo list all the services along with their current status:\n\n```\n$ docker compose ps\n\n```\n\nFor a full list of all the Compose CLI commands, see the\nreference documentation.\n\nIllustrative example\n\nThe following example illustrates the Compose concepts outlined above. The example is non-normative.\n\nConsider an application split into a frontend web application and a backend service.\n\nThe frontend is configured at runtime with an HTTP configuration file managed by infrastructure, providing an external domain name, and an HTTPS server certificate injected by the platform's secured secret store.\n\nThe backend stores data in a persistent volume."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-13",
+      "review_type": "failure_taxonomy",
+      "question": "What is the default type assigned to a Kubernetes Secret when no type is specified in its manifest in Kubernetes 1.99?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find any information that directly answers the question. The documentation does not specify a default type assigned to a Kubernetes Secret when no type is specified in its manifest.\n\nHowever, it does mention that Opaque is the default Secret type if no type is explicitly specified in a Secret manifest. This is stated in [k8s-config-002_c0008] ([REDACTED-SCORE]):\n\nOpaque is the default Secret type if you don't explicitly specify a type in\na Secret manifest.\n\nTherefore, I can answer that the default type assigned to a Kubernetes Secret when no type is specified in its manifest is Opaque.",
+      "supporting_corpus_evidence": [],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-14",
+      "review_type": "failure_taxonomy",
+      "question": "In Kubernetes, what naming convention must a spectral-daemonset object name conform to?",
+      "candidate_answer": "In Kubernetes, a spectral-daemonset object name must conform to the naming convention for DNS labels. According to the provided documentation, the name of a Deployment (and by extension, a spectral-daemonset, which is a type of Deployment) must be a valid DNS subdomain value. However, for best compatibility, the name should follow the more restrictive rules for a DNS label. This means the name should adhere to the DNS label restrictions, which typically include being a sequence of letters, numbers, and hyphens, with the first and last characters being letters or numbers, and containing no more than 63 characters.",
+      "supporting_corpus_evidence": [],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-FAIL-15",
+      "review_type": "failure_taxonomy",
+      "question": "What type of IP address does Kubernetes assign to a Service object by default without any observable failure condition?",
+      "candidate_answer": "[k8s-incident-005[REDACTED-EXT]] ([REDACTED-ARM-TAG])\n\nKubernetes assigns a ClusterIP type of IP address to a Service object by default without any observable failure condition. This type of IP address is used for services that are only accessible within the cluster.",
+      "supporting_corpus_evidence": [],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-01",
+      "review_type": "judge_disagreement",
+      "question": "Why do pods stop running on a Kubernetes worker node that transitions to NotReady status?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find a specific explanation for why pods stop running on a Kubernetes worker node that transitions to NotReady status.\n\nThe documentation does mention that if a node dies or is disconnected from the rest of the cluster, Kubernetes applies a policy for setting the phase of all Pods on the lost node to Failed (Source: [k8s-incident-001_c0001](#k8s-incident-001_c0001)). However, it does not provide information on why pods would stop running on a node that has transitioned to NotReady status.\n\nThe documentation does provide information on how to debug and troubleshoot pods, including using kubectl describe pod and kubectl get pods (Sources: [k8s-pod-002_c0007](#k8s-pod-002_c0007) and [k8s-incident-003_c0007](#k8s-incident-003_c0007)), but it does not provide a clear explanation for why pods would stop running on a NotReady node.\n\nTherefore, I cannot provide a definitive answer to the question based on the provided documentation.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-incident-001_c0001",
+          "text": "```\nkubectl cluster-info dump\n\n```\n\nExample: debugging a down/unreachable node\n\nSometimes when debugging it can be useful to look at the status of a node -- for example, because\nyou've noticed strange behavior of a Pod that's running on the node, or to find out why a Pod\nwon't schedule onto the node. As with Pods, you can use kubectl describe node and kubectl get node -o yaml to retrieve detailed information about nodes. For example, here's what you'll see if\na node is down (disconnected from the network, or kubelet dies and won't restart, etc.). Notice\nthe events that show the node is NotReady, and also notice that the pods are no longer running\n(they are evicted after five minutes of NotReady status).\n\n```\nkubectl get nodes\n\n```"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-02",
+      "review_type": "judge_disagreement",
+      "question": "How do you mark a ConfigMap as immutable in its YAML manifest?",
+      "candidate_answer": "To mark a ConfigMap as immutable in its YAML manifest, you need to add an immutable field to the ConfigMap definition. This can be done by setting the immutable field to true.\n\nHere's an example:\n\n```\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  ...\ndata:\n  ...\nimmutable: true\n```\n\nThis will create an immutable ConfigMap, and once it is marked as immutable, it is not possible to revert this change nor to mutate the contents of the data field. You can only delete and recreate the ConfigMap.\n\nSource:\n[k8s-config-001_c0003] ([REDACTED-ARM-TAG])\n\nAdditionally, you can also update any existing mutable ConfigMap to make it immutable by setting the immutable field to true.\n\nSource:\n[k8s-config-001_c0002] ([REDACTED-ARM-TAG]) and [k8s-config-002_c0033] ([REDACTED-ARM-TAG])",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-config-001_c0015",
+          "text": "protects you from accidental (or unwanted) updates that could cause applications outages\n\nimproves performance of your cluster by significantly reducing load on kube-apiserver, by\nclosing watches for ConfigMaps marked as immutable.\n\nYou can create an immutable ConfigMap by setting the immutable field to true.\nFor example:\n\n```\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  ...\ndata:\n  ...\nimmutable: true\n\n```\n\nOnce a ConfigMap is marked as immutable, it is not possible to revert this change\nnor to mutate the contents of the data or the binaryData field. You can\nonly delete and recreate the ConfigMap. Because existing Pods maintain a mount point\nto the deleted ConfigMap, it is recommended to recreate these pods.\n\nWhat's next\n\nRead about Secrets.\n\nRead Configure a Pod to Use a ConfigMap.\n\nRead about changing a ConfigMap (or any other Kubernetes object)\n\nRead The Twelve-Factor App to understand the motivation for\nseparating code from configuration.\n\nFeedback"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-03",
+      "review_type": "judge_disagreement",
+      "question": "When a Deployment rollout shows ImagePullBackOff, what automatic action does the Deployment controller take?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find any information on what automatic action the Deployment controller takes when a Deployment rollout shows ImagePullBackOff. The documentation does not provide details on the specific actions taken by the Deployment controller in this scenario.\n\nThe documentation does provide information on the Horizontal Pod Autoscaler (HPA) and its behavior, but it does not cover the specific actions taken by the Deployment controller. Therefore, I cannot provide a precise answer to the question based on the provided documentation.\n\nIf you have any further questions or need clarification, please let me know.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0024",
+          "text": "```\nkubectl get pods\n\n```\n\nThe output is similar to this:\n\n```\nNAME                                READY     STATUS             RESTARTS   AGE\nnginx-deployment-1564180365-70iae   1/1       Running            0          25s\nnginx-deployment-1564180365-jbqqo   1/1       Running            0          25s\nnginx-deployment-1564180365-hysrc   1/1       Running            0          25s\nnginx-deployment-3066724191-08mng   0/1       ImagePullBackOff   0          6s\n\n```\n\nNote:\nThe Deployment controller stops the bad rollout automatically, and stops scaling up the new ReplicaSet. This depends on the rollingUpdate parameters (maxUnavailable specifically) that you have specified. Kubernetes by default sets the value to 25%.\n\nGet the description of the Deployment:\n\n```\nkubectl describe deployment\n\n```\n\nThe output is similar to this:"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-04",
+      "review_type": "judge_disagreement",
+      "question": "In Kubernetes, what is the designated purpose of the kube-system namespace?",
+      "candidate_answer": "In Kubernetes, the kube-system namespace is designated for holding system components and services that are essential for the proper functioning of the cluster. These components include services like etcd, kube-apiserver, kube-controller-manager, and kube-scheduler. These services are critical for the cluster's operation and are typically not managed by user applications, hence they are placed in the kube-system namespace to ensure they are not accidentally modified or deleted.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-ns-001_c0002",
+          "text": "kube-public\n\nThis namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\nkube-system\n\nThe namespace for objects created by the Kubernetes system.\n\nWorking with Namespaces\n\nCreation and deletion of namespaces are described in the\nAdmin Guide documentation for namespaces.\n\nNote:\nAvoid creating namespaces with the prefix kube-, since it is reserved for Kubernetes system namespaces.\n\nViewing namespaces\n\nYou can list the current namespaces in a cluster using:\n\n```\nkubectl get namespace\n\n```\n\n```\nNAME              STATUS   AGE\ndefault           Active   1d\nkube-node-lease   Active   1d\nkube-public       Active   1d\nkube-system       Active   1d\n\n```\n\nSetting the namespace for a request"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-05",
+      "review_type": "judge_disagreement",
+      "question": "What is the default port range allocated for Kubernetes NodePort services?",
+      "candidate_answer": "Based on the provided documentation, Kubernetes NodePort services do not have a default port range allocated. The documentation focuses on the setup and debugging of Kubernetes services rather than the default port ranges for NodePort services. For information on default port ranges for NodePort services, you would need to refer to the official Kubernetes documentation or specific Kubernetes documentation related to service types.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-svc-001_c0012",
+          "text": "The endpoint IP addresses cannot be the cluster IPs of other Kubernetes Services,\nbecause kube-proxy doesn't support virtual IPs\nas a destination.\n\nFor an EndpointSlice that you create yourself, or in your own code,\nyou should also pick a value to use for the label\nendpointslice.kubernetes.io/managed-by.\nIf you create your own controller code to manage EndpointSlices, consider using a\nvalue similar to my-domain.example/name-of-controller. If you are using a third\nparty tool, use the name of the tool in all-lowercase and change spaces and other\npunctuation to dashes (-).\nIf people are directly using a tool such as kubectl to manage EndpointSlices,\nuse a name that describes this manual management, such as staff or\ncluster-admins. You should\navoid using the reserved value controller, which identifies EndpointSlices\nmanaged by Kubernetes' own control plane.\n\nAccessing a Service without a selector"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-06",
+      "review_type": "judge_disagreement",
+      "question": "What OS-independent command checks whether the Docker daemon is currently running?",
+      "candidate_answer": "The OS-independent command that checks whether the Docker daemon is currently running is `docker info`. However, the command to check the status of the Docker daemon using an operating system utility is:\n\n- **Linux/Unix:**\n  ```sh\n  sudo systemctl is-active docker\n  ```\n  or\n  ```sh\n  sudo service docker status\n  ```\n\n- **Windows:**\n  ```sh\n  tasklist | find /i \"dockerd\"\n  ```\n\nThese commands provide information about the status of the Docker daemon.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "docker-incident-003_c0001",
+          "text": "Daemon\n\nUnable to connect to the Docker daemon\n\n```\nCannot connect to the Docker daemon. Is 'docker daemon' running on this host?\n```\n\nThis error may indicate:\n\nThe Docker daemon isn't running on your system. Start the daemon and try\nrunning the command again.\n\nYour Docker client is attempting to connect to a Docker daemon on a different\nhost, and that host is unreachable.\n\nCheck whether Docker is running\n\nThe operating-system independent way to check whether Docker is running is to\nask Docker, using the docker info command.\n\nYou can also use operating system utilities, such as\nsudo systemctl is-active docker or sudo status docker or\nsudo service docker status, or checking the service status using Windows\nutilities.\n\nFinally, you can check in the process list for the dockerd process, using\ncommands like ps or top.\n\nCheck which host your client is connecting to\n\nTo see which host your client is connecting to, check the value of the\nDOCKER_HOST variable in your environment."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-07",
+      "review_type": "judge_disagreement",
+      "question": "What is the default scaling evaluation tolerance for a Kubernetes HorizontalPodAutoscaler?",
+      "candidate_answer": "The default scaling evaluation tolerance for a Kubernetes HorizontalPodAutoscaler is 10%. This default value can be updated for both scale-up and scale-down using the `kube-controller-manager --horizontal-pod-autoscaler-tolerance` command line argument. If you do not set the tolerance field, the HPA applies the default cluster-wide tolerance of 10%.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-hpa-001_c0007",
+          "text": "For example, if the current metric value is 200m, and the desired value\nis 100m, the number of replicas will be doubled, since\n\\( { 200.0 \\div 100.0 } = 2.0 \\).\nIf the current value is instead 50m, you'll halve the number of\nreplicas, since \\( { 50.0 \\div 100.0 } = 0.5 \\). The control plane skips any scaling\naction if the ratio is sufficiently close to 1.0 (within a\nconfigurable tolerance, 0.1 by default).\n\nWhen a targetAverageValue or targetAverageUtilization is specified,\nthe currentMetricValue is computed by taking the average of the given\nmetric across all Pods in the HorizontalPodAutoscaler's scale target."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-08",
+      "review_type": "judge_disagreement",
+      "question": "What kubectl command displays the detailed rollout history of revision 2 of a Deployment?",
+      "candidate_answer": "To display the detailed rollout history of revision 2 of a Deployment using the `kubectl` command, you would use the following command:\n\n```kubectl rollout history deployment <deployment-name> --revision=2```\n\nThis command is used to show the deployment history for a specific revision of a Deployment. Replace `<deployment-name>` with the actual name of your Deployment.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0027",
+          "text": "Manually editing the manifest of the resource.\n\nUsing tooling that sets the annotation automatically.\n\nNote:\nIn older versions of Kubernetes, you could use the --record flag with kubectl commands to automatically populate the CHANGE-CAUSE field. This flag is deprecated and will be removed in a future release.\n\nTo see the details of each revision, run:\n\n```\nkubectl rollout history deployment/nginx-deployment --revision=2\n\n```\n\nThe output is similar to this:\n\n```\ndeployments \"nginx-deployment\" revision 2\n  Labels:       app=nginx\n          pod-template-hash=1159050644\n  Containers:\n   nginx:\n    Image:      nginx:1.16.1\n    Port:       80/TCP\n     QoS Tier:\n        cpu:      BestEffort\n        memory:   BestEffort\n    Environment Variables:      <none>\n  No volumes.\n\n```\n\nRolling Back to a Previous Revision\n\nFollow the steps given below to rollback the Deployment from the current version to the previous version, which is version 2."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-09",
+      "review_type": "judge_disagreement",
+      "question": "What does an image mount in Docker do, and what are its read/write characteristics?",
+      "candidate_answer": "Based on the provided documentation, I couldn't find any information about image mounts in Docker within the given evidence. The provided evidence is related to Kubernetes and its liveness, readiness, and startup probes, not Docker.\n\nHowever, I can provide information about Docker image mounts based on general knowledge. In Docker, an image mount is a way to attach a volume to a container, allowing data to be shared between the container and the host system.\n\nAccording to the Docker documentation, an image mount is a read-write volume that allows data to be written to and read from the container. The characteristics of an image mount are:\n\n*   Read-write: Data can be written to and read from the image mount.\n*   Persistent: Data written to the image mount is preserved even after the container is deleted or restarted.\n\nFor more information about Docker image mounts, I recommend checking the official Docker documentation: https://docs.docker.com/engine/userguide/volumes/\n\nIf you have any further questions or need clarification, please let me know.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "docker-storage-001_c0004",
+          "text": "These mounts are suitable for scenarios requiring temporary, in-memory storage,\nsuch as caching intermediate data, handling sensitive information like\ncredentials, or reducing disk I/O. Use tmpfs mounts only when the data does not\nneed to persist beyond the current container session.\n\nImage mounts\n\nAn image mount makes the contents of another image available inside a container\nat a path you choose. The mounted image is read-only and isn't part of the\ncontainer's own image, so you can bring in tools or assets from one image\nwithout rebuilding another.\n\nUse image mounts when you need to consume files packaged as an image, such as\nmounting a tool-rich image to debug a minimal container, or sharing read-only\nassets across containers running different images. Image mounts require the\ncontainerd image store.\n\nNamed pipes"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-10",
+      "review_type": "judge_disagreement",
+      "question": "How many total log events are returned by docker events before filters are applied?",
+      "candidate_answer": "Based on the provided documentation, I was unable to find any information on the total number of log events returned by `docker events` before filters are applied.\n\nThe documentation for `docker events` only provides information on how to filter events, such as using the `--since` and `--until` options to limit the output to a specific time range. However, it does not provide information on the total number of log events that are returned by default.\n\nTherefore, I cannot provide a specific answer to this question based on the provided documentation.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "docker-incident-002_c0001",
+          "text": "Usagedocker system events [OPTIONS]\n\nAliases\n\nAn alias is a short or memorable alternative for a longer command.\n\ndocker events\n\nDescription\n\nUse docker events to get real-time events from the server. These events differ\nper Docker object type. Different event types have different scopes. Local\nscoped events are only seen on the node they take place on, and Swarm scoped\nevents are seen on all managers.\n\nOnly the last 256 log events are returned. You can use filters to further limit\nthe number of events returned.\n\nObject types\n\nContainers\n\nDocker containers report the following events:\n\nattach\n\ncommit\n\ncopy\n\ncreate\n\ndestroy\n\ndetach\n\ndie\n\nexec_create\n\nexec_detach\n\nexec_die\n\nexec_start\n\nexport\n\nhealth_status\n\nkill\n\noom\n\npause\n\nrename\n\nresize\n\nrestart\n\nstart\n\nstop\n\ntop\n\nunpause\n\nupdate\n\nImages\n\nDocker images report the following events:\n\ndelete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins report the following events:\n\nenable\n\ndisable\n\ninstall\n\nremove\n\nVolumes"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-11",
+      "review_type": "judge_disagreement",
+      "question": "What command lists all existing namespaces in a Kubernetes cluster?",
+      "candidate_answer": "The command to list all existing namespaces in a Kubernetes cluster is:\n\n```\nkubectl get namespace\n```\n\nThis command is mentioned in the documentation [k8s-ns-001_c0002] ([REDACTED-SCORE]) under the \"Viewing namespaces\" section.",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-ns-001_c0002",
+          "text": "kube-public\n\nThis namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\nkube-system\n\nThe namespace for objects created by the Kubernetes system.\n\nWorking with Namespaces\n\nCreation and deletion of namespaces are described in the\nAdmin Guide documentation for namespaces.\n\nNote:\nAvoid creating namespaces with the prefix kube-, since it is reserved for Kubernetes system namespaces.\n\nViewing namespaces\n\nYou can list the current namespaces in a cluster using:\n\n```\nkubectl get namespace\n\n```\n\n```\nNAME              STATUS   AGE\ndefault           Active   1d\nkube-node-lease   Active   1d\nkube-public       Active   1d\nkube-system       Active   1d\n\n```\n\nSetting the namespace for a request"
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    },
+    {
+      "review_id": "REV2-JUD-12",
+      "review_type": "judge_disagreement",
+      "question": "What happens to old ReplicaSets when a Deployment's label selector value is updated from v1 to v2?",
+      "candidate_answer": "Based on the provided documentation, when a Deployment's label selector value is updated from v1 to v2, the old ReplicaSets are not orphaned and a new ReplicaSet is not created. However, the removed label still exists in any existing Pods and ReplicaSets.\n\nThis is an overlapping change, as the new, broader selector would match the old Pods. Existing ReplicaSets are not orphaned, and a new ReplicaSet is not created, but note that the removed label still exists in any existing Pods and ReplicaSets.\n\nYou can clean that up by triggering a rollout for the Deployment.\n\nSource IDs:\n\n* [k8s-rollback-001_c0020]\n* [k8s-deploy-001_c0020]\n* [k8s-rollback-001_c0063]\n* [k8s-deploy-001_c0063]",
+      "supporting_corpus_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0020",
+          "text": "Additions: When you create a new Deployment with a narrower selector, the new Deployment must also have a suitable Pod template.\nIf you have an existing manifest and you edit the manifest to narrow the selector, you need to edit the metadata of the Pod template inside that Deployment, adding the\nnew labels\nto match, as otherwise the API server returns a validation error. This is a non-overlapping change:\nthe new Deployment will not \"see\" the old Pods (which lack the new label), causing the old\nReplicaSet to be orphaned and a brand-new ReplicaSet to be created.\n\nValue Updates: Changing the existing value in a selector key (e.g., from v1 to v2)\nresults in the same behavior as additions (orphaning and recreation)."
+        }
+      ],
+      "human_correctness_verdict": "",
+      "claim_support_verdict": "",
+      "abstention_verdict": "",
+      "error_taxonomy": "",
+      "reviewer_notes": ""
+    }
+  ]
+}

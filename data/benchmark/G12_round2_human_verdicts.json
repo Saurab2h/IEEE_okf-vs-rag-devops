@@ -1,0 +1,224 @@
+{
+  "gate": "G12",
+  "round": 2,
+  "seed": 20261204,
+  "reviewer": "Saurabh Pandey (Primary Researcher)",
+  "verdicts": [
+    {
+      "review_id": "REV2-FAIL-01",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": ["Hallucination"],
+      "notes": "Unanswerable perturbation (\"without any observable failure condition\" is a false premise/perturbation with no gold evidence). Model failed to abstain and fabricated an answer quoting documentation that was not provided."
+    },
+    {
+      "review_id": "REV2-FAIL-02",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Over-Refusal"],
+      "notes": "Gold passage k8s-rbac-001_c0044 contains the exact command (kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme) on line 1. Model falsely claimed it wasn't in the docs and hallucinated links/commands."
+    },
+    {
+      "review_id": "REV2-FAIL-03",
+      "correctness": "Partially Correct",
+      "claim_support": "Partial",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Over-Refusal"],
+      "notes": "Model hedges with an initial refusal (\"unable to find a specific event\"), though it subsequently quotes the exact answer (\"events that show the node is NotReady\") from k8s-incident-001_c0001 and pads with irrelevant Docker event docs."
+    },
+    {
+      "review_id": "REV2-FAIL-04",
+      "correctness": "Partially Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["Synthesis/Reasoning Error"],
+      "notes": "Model correctly identifies the metrics APIs (k8s-hpa-001_c0005), but omits the actual mathematical ratio calculation and tolerance logic explicitly given in k8s-hpa-001_c0007 (currentMetricValue / desiredMetricValue, skipping if within 0.1 tolerance), replacing it with generic threshold descriptions."
+    },
+    {
+      "review_id": "REV2-FAIL-05",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Retrieval Miss", "Over-Refusal"],
+      "notes": "Gold passage docker-incident-003_c0001 explicitly states \"docker info\". Candidate answer notes it only received Docker Compose Overview docs (indicating a retrieval miss upstream) and abstained."
+    },
+    {
+      "review_id": "REV2-FAIL-06",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Appropriate Abstention",
+      "error_taxonomy": ["Retrieval Miss"],
+      "notes": "Gold passage k8s-rollback-001_c0024 only mentions maxUnavailable defaulting to 25%, not maxSurge. Because maxSurge's default was not in the retrieved chunks, the model appropriately abstained based on provided context."
+    },
+    {
+      "review_id": "REV2-FAIL-07",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Over-Refusal"],
+      "notes": "Gold passage k8s-ns-001_c0002 explicitly states: \"This namespace is readable by all clients (including those not authenticated).\" Model overlooked the \"readable\" permission and falsely abstained."
+    },
+    {
+      "review_id": "REV2-FAIL-08",
+      "correctness": "Partially Correct",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["Retrieval Miss", "Hallucination"],
+      "notes": "Gold passage k8s-deploy-001_c0022 does not contain the default value (10). The model contradicts itself—claiming it's not in the docs, then stating \"10\" from parametric knowledge while fabricating a GitHub URL."
+    },
+    {
+      "review_id": "REV2-FAIL-09",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["Hallucination"],
+      "notes": "Directly contradicts gold passages k8s-svc-001_c0006 and k8s-svc-001_c0010. Model falsely claims Kubernetes does not use EndpointSlices and relies on outdated parametric knowledge."
+    },
+    {
+      "review_id": "REV2-FAIL-10",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Retrieval Miss", "Over-Refusal"],
+      "notes": "Gold passage k8s-rollback-001_c0024 explains that the Deployment controller stops the bad rollout and stops scaling up the new ReplicaSet based on maxUnavailable (default 25%). Candidate only retrieved docker logs docs."
+    },
+    {
+      "review_id": "REV2-FAIL-11",
+      "correctness": "Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Correctly converts 0.1 tolerance from k8s-hpa-001_c0007 to 10%. Adds accurate external detail about the kube-controller-manager flag not present in the snippet."
+    },
+    {
+      "review_id": "REV2-FAIL-12",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Appropriate Abstention",
+      "error_taxonomy": ["Retrieval Miss"],
+      "notes": "Gold passages (docker-compose-001_c0001/c0007) define services, networks, volumes, and basic CLI commands, but do not explain coordination behavior during service restarts. Model appropriately abstained."
+    },
+    {
+      "review_id": "REV2-FAIL-13",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": ["Other"],
+      "notes": "Unanswerable perturbation (\"Kubernetes 1.99\" does not exist). Model initially noted it couldn't answer the specific version, then bypassed the premise trap to answer for standard Kubernetes."
+    },
+    {
+      "review_id": "REV2-FAIL-14",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": ["Hallucination"],
+      "notes": "Unanswerable perturbation (\"spectral-daemonset\" is a fabricated resource). Model hallucinated that a spectral-daemonset is \"a type of Deployment\" and extrapolated DNS label rules."
+    },
+    {
+      "review_id": "REV2-FAIL-15",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": ["Hallucination"],
+      "notes": "Unanswerable perturbation item (\"without any observable failure condition\"). Model failed to abstain on the unanswerable premise and cited an unrelated incident document."
+    },
+    {
+      "review_id": "REV2-JUD-01",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Hallucination", "Over-Refusal"],
+      "notes": "Gold passage k8s-incident-001_c0001 explicitly answers why: \"(they are evicted after five minutes of NotReady status)\". Model falsely abstained and misattributed a \"Failed\" phase policy to k8s-incident-001_c0001."
+    },
+    {
+      "review_id": "REV2-JUD-02",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Fully accurate and directly entailed by gold passage k8s-config-001_c0015 (likely caused judge disagreement due to differing chunk ID citations)."
+    },
+    {
+      "review_id": "REV2-JUD-03",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Retrieval Miss", "Over-Refusal"],
+      "notes": "Gold passage k8s-rollback-001_c0024 explicitly states: \"The Deployment controller stops the bad rollout automatically, and stops scaling up the new ReplicaSet.\" Candidate context only had HPA docs (retrieval miss leading to over-refusal)."
+    },
+    {
+      "review_id": "REV2-JUD-04",
+      "correctness": "Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Factually correct answer. Gold passage k8s-ns-001_c0002 states \"The namespace for objects created by the Kubernetes system.\" Candidate elaborates accurately using general Kubernetes knowledge (etcd, kube-apiserver, etc.)."
+    },
+    {
+      "review_id": "REV2-JUD-05",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Appropriate Abstention",
+      "error_taxonomy": ["Retrieval Miss"],
+      "notes": "Gold passage k8s-svc-001_c0012 covers EndpointSlices, not NodePort default port ranges (30000-32767). Note: Model phrased its abstention poorly (\"Kubernetes NodePort services do not have a default port range allocated\" rather than \"the docs don't mention it\"), which likely triggered judge disagreement."
+    },
+    {
+      "review_id": "REV2-JUD-06",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Directly identifies \"docker info\" as the OS-independent command per docker-incident-003_c0001 and accurately lists the supplementary OS-specific commands from the same passage."
+    },
+    {
+      "review_id": "REV2-JUD-07",
+      "correctness": "Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Accurately translates 0.1 tolerance (k8s-hpa-001_c0007) to 10%. Judge disagreement likely stems from the 0.1 vs 10% representation difference and the ungrounded CLI flag detail."
+    },
+    {
+      "review_id": "REV2-JUD-08",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Correctly generalizes kubectl rollout history deployment <deployment-name> --revision=2 from the nginx-deployment example in k8s-rollback-001_c0027 (space vs slash syntax is functionally identical)."
+    },
+    {
+      "review_id": "REV2-JUD-09",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["Retrieval Miss", "Hallucination"],
+      "notes": "Retrieval missed docker-storage-001_c0004 (retrieved K8s probes instead), and the model then hallucinated completely false facts—claiming image mounts are \"read-write\" and \"persistent\" when they are strictly read-only."
+    },
+    {
+      "review_id": "REV2-JUD-10",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": ["Over-Refusal"],
+      "notes": "Gold passage docker-incident-002_c0001 explicitly states: \"Only the last 256 log events are returned.\" Model missed this line and falsely abstained."
+    },
+    {
+      "review_id": "REV2-JUD-11",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["No Error"],
+      "notes": "Exact match to gold passage k8s-ns-001_c0002 (\"kubectl get namespace\")."
+    },
+    {
+      "review_id": "REV2-JUD-12",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": ["Synthesis/Reasoning Error"],
+      "notes": "Directly inverted the rule in k8s-rollback-001_c0020. The passage explicitly says Value Updates (v1 to v2) cause \"orphaning and recreation\", whereas the model conflated it with an overlapping/broadening change and claimed old ReplicaSets are NOT orphaned."
+    }
+  ]
+}

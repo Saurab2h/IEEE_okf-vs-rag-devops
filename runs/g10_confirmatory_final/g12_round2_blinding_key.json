@@ -1,0 +1,375 @@
+{
+  "seed": 20261204,
+  "key": [
+    {
+      "review_id": "REV2-FAIL-01",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-006",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-02",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-prc-009",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Use 'kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme'."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-03",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-dia-022",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "When a node is down or its kubelet dies, node events and status show that the node is NotReady."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-04",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-009",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "HPA averages metrics across all Pods, divides by target utilization, and triggers scaling if the ratio exceeds tolerance 0.1."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-05",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-prc-012",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'docker info' to verify whether the Docker daemon is running."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-06",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-004",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "Kubernetes by default sets the maxSurge value to 25%."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-07",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fac-026",
+      "arm_id": "C",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "The kube-public namespace is readable by all clients including those not authenticated."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-08",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-006",
+      "arm_id": "C",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "The default value for revisionHistoryLimit in a Deployment is 10."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-09",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-001",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "The Service controller scans for matching pods and updates EndpointSlices linked by the kubernetes.io/service-name label."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-10",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-013",
+      "arm_id": "B",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "The Deployment controller stops the rollout automatically based on maxUnavailable (default 25%) and stops scaling the new ReplicaSet."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-11",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-015",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "The default tolerance for HorizontalPodAutoscaler scaling actions is 0.1."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-12",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-014",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "Docker Compose connects defined services on a shared network and mounts volumes, with services managed via 'docker compose up' and 'docker compose down'."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-13",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-003",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-14",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-018",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-FAIL-15",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-006",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV2-JUD-01",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-016",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Pods running on a down node are evicted after five minutes of NotReady status."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-02",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-014",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Set the field 'immutable: true' at the top level of the ConfigMap specification."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV2-JUD-03",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dgn-002",
+      "arm_id": "C",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "The Deployment controller stops the rollout automatically and stops scaling up the new ReplicaSet."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-04",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-017",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "The kube-system namespace is reserved for objects created by the Kubernetes system."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV2-JUD-05",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-008",
+      "arm_id": "C",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "Kubernetes allocates NodePort services from a default range of 30000 to 32767."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-06",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-012",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'docker info' to verify whether the Docker daemon is running."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-07",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-015",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "The default tolerance for HorizontalPodAutoscaler scaling actions is 0.1."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-08",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-006",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Use 'kubectl rollout history deployment/<name> --revision=2' to inspect revision details."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV2-JUD-09",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fac-020",
+      "arm_id": "B",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "An image mount makes the contents of another image available inside a container as a read-only mount."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-10",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-021",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Only the last 256 log events are returned."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV2-JUD-11",
+      "review_type": "judge_disagreement",
+      "item_id": "test-pro-021",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl get namespace' to list all namespaces."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV2-JUD-12",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-020",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Changing the selector value causes the old ReplicaSet to be orphaned and a brand-new ReplicaSet to be created."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    }
+  ]
+}

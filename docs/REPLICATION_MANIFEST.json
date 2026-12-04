@@ -1,0 +1,99 @@
+{
+  "gate": "G14",
+  "generated_at": "2026-12-04T08:00:58.481754+00:00",
+  "preregistration_sha256": "0d6314fd29dc3b78355e109458c4a6ffd041c2d3ee099dbd2abf84cf9d4e63ef",
+  "test_set_sha256": "b7df376b6d6956b132d4c5b1958da3458bd1dcccf61066956bac13e0bf4854ab",
+  "cited_bibtex_keys": [
+    "agenkc2026",
+    "fresco2026",
+    "hoh2025",
+    "stalebench2025",
+    "trainkb2026",
+    "versionrag2025",
+    "writebackrag2026"
+  ],
+  "all_citations_verified_in_bib": true,
+  "artifact_count": 20,
+  "artifacts": {
+    "docs/preregistration.md": {
+      "sha256": "0d6314fd29dc3b78355e109458c4a6ffd041c2d3ee099dbd2abf84cf9d4e63ef",
+      "bytes": 34695
+    },
+    "docs/deviations.md": {
+      "sha256": "efc099b7fc0a60eb903261a81c9d03a5164e5cf807f5f6969192a713b3e49374",
+      "bytes": 31693
+    },
+    "docs/registration_record.md": {
+      "sha256": "7881e632d497121119cca78250171fccb8654c439ce55a1c2fc375c1cf6b1ed4",
+      "bytes": 3067
+    },
+    "data/corpus_snapshot/MANIFEST.json": {
+      "sha256": "9537731691608e115e23675a6db4961352978bcd446a757080d5e170303a9046",
+      "bytes": 66823
+    },
+    "data/benchmark/test_set.json": {
+      "sha256": "b7df376b6d6956b132d4c5b1958da3458bd1dcccf61066956bac13e0bf4854ab",
+      "bytes": 106800
+    },
+    "data/benchmark/dev_set.json": {
+      "sha256": "d161177494cca217493099d877a86c9c05e3ad23b20430ead2e8dc425d54a0f1",
+      "bytes": 14033
+    },
+    "data/benchmark/G12_round2_human_verdicts.json": {
+      "sha256": "d3d52e5b43bab9185f95cfdcac58daca09238ad898b2960884b28b1b2a65b84e",
+      "bytes": 11782
+    },
+    "data/changes/change_events_40.json": {
+      "sha256": "3f1231ffe447b83b9b598916dc9baa6b328f034a11e07731ba7e7071f4bfe269",
+      "bytes": 107785
+    },
+    "configs/models.yaml": {
+      "sha256": "6840c98cc8525285ba06322ded840eb80bfbfd0b862edec401b213b659718a85",
+      "bytes": 2115
+    },
+    "configs/g9_tuned.yaml": {
+      "sha256": "c63ef9c211635da628bc39c8fa0d70cbc6cd8548449e8da7ace8b7602ff9dcde",
+      "bytes": 1139
+    },
+    "runs/g10_confirmatory_final/summary.json": {
+      "sha256": "d0873622be3e1fba3214aa4bb879ceddf6e6fcfb758e81363df558b6f31af8a3",
+      "bytes": 7769
+    },
+    "runs/g10_confirmatory_final/g11_stats.json": {
+      "sha256": "6e0423635f6c3941bd59312e68b22db82e85b4c00f0f9e8121f3ded56852963a",
+      "bytes": 7122
+    },
+    "runs/g10_confirmatory_final/g12_unblinded_report.json": {
+      "sha256": "21c6717a95a19acedb6d3cd1481231830b79c2809df77e8886f805570ad5784b",
+      "bytes": 28497
+    },
+    "runs/g10_confirmatory_final/rq4_economics.json": {
+      "sha256": "ccd5102712f4e50e0e5120375eeabe58bc4d69277fe2b4c4fb554f8e76007d49",
+      "bytes": 9357
+    },
+    "runs/rq2_change_probes/rq2_summary_llama.json": {
+      "sha256": "305508af18f5a2918058dfe0f39fe160428488fff02e5653d0bb742912c0bfff",
+      "bytes": 31994
+    },
+    "runs/rq2_change_probes/rq2_summary_qwen.json": {
+      "sha256": "468302992236138fd900cdd2adeed2198665a2ba3cd3fa19d04644b43046fe98",
+      "bytes": 31969
+    },
+    "paper/main.tex": {
+      "sha256": "ca07e1c87fcf149f0be351a955c876c5db772de16fb7bdc9ac806d2155f3d195",
+      "bytes": 9079
+    },
+    "paper/references.bib": {
+      "sha256": "4058bead58fd0d3746ce6d338cb5e5df323d5852cdb617fe42d4e0e8aac7a486",
+      "bytes": 2710
+    },
+    "paper/generated/macros.tex": {
+      "sha256": "285f4271ec36e10efd494f111b970eed99b1939eec1c06fb093b6fc94a756595",
+      "bytes": 1267
+    },
+    "requirements.lock": {
+      "sha256": "f896b53a41e47d7f75ef986018e7a936cb2767aa04af307fb6840ebce6cc0f26",
+      "bytes": 189
+    }
+  }
+}

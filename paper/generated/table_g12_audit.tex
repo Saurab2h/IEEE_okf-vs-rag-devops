@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Gate G12 Blinded Human Review: Failure Taxonomy ($n=15$, Multi-Label) and Judge Audit ($n=12$).}
+\label{tab:g12_audit}
+\begin{tabular}{lc}
+\toprule
+Category / Comparison & Count (Rate) \\
+\midrule
+\multicolumn{2}{l}{\textit{Failure Taxonomy (REV2-FAIL-01..15)}} \\
+\quad Hallucination & 5 \\
+\quad Over-Refusal & 5 \\
+\quad Retrieval Miss & 5 \\
+\quad Synthesis/Reasoning Error & 1 \\
+\quad No Error & 1 \\
+\quad Other & 1 \\
+\midrule
+\multicolumn{2}{l}{\textit{Judge Disagreement Check (REV2-JUD-01..12)}} \\
+\quad Human vs.\ LLMJudge (Mistral 7B) & 10/12 (83.3\%) \\
+\quad Human vs.\ MockJudge (Lexical) & 2/12 (16.7\%) \\
+\bottomrule
+\end{tabular}
+\end{table}

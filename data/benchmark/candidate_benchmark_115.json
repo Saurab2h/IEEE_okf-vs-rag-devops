@@ -1,0 +1,3189 @@
+[
+  {
+    "item_id": "test-fac-018",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "In a Dockerfile, how do environment variables set using the ENV instruction behave when the container runs?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Environment variables set using the ENV instruction persist when a container is run."
+    ],
+    "source_passage_ids": [
+      "docker-health-001_c0051"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-019",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "In a Docker multi-stage build, under what condition are labels from intermediate stages present in the final image?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Labels from intermediate stages are only present in the final image if the final stage is directly or indirectly based on them."
+    ],
+    "source_passage_ids": [
+      "docker-health-001_c0046"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-020",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "What does an image mount in Docker do, and what are its read/write characteristics?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "An image mount makes the contents of another image available inside a container as a read-only mount."
+    ],
+    "source_passage_ids": [
+      "docker-storage-001_c0004"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-021",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "Can a Kubernetes Deployment's label selector be updated after creation via kubectl patch or kubectl edit?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "A Deployment's label selector is immutable after creation and cannot be updated via kubectl patch or kubectl edit."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0019"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-022",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "In Kubernetes, what naming convention must a Service object name conform to?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The name of a Service object must be a valid RFC 1123 label name."
+    ],
+    "source_passage_ids": [
+      "k8s-svc-001_c0006"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-023",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "When targetPort is omitted in a Kubernetes Service port definition, what value does it default to?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "By default, the targetPort is set to the same value as the port field."
+    ],
+    "source_passage_ids": [
+      "k8s-svc-001_c0006"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-024",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "What is the consequence of marking a ConfigMap as immutable regarding future edits to data or binaryData?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Once marked immutable, it is not possible to revert the change or mutate data and binaryData fields."
+    ],
+    "source_passage_ids": [
+      "k8s-config-001_c0015"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-025",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "In Kubernetes RBAC, what is the default permission model of rules contained within a Role?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "RBAC permissions are purely additive with no deny rules."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-026",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "What access permissions are granted to unauthenticated clients by the default kube-public namespace?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The kube-public namespace is readable by all clients including those not authenticated."
+    ],
+    "source_passage_ids": [
+      "k8s-ns-001_c0002"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-027",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "Why should Kubernetes cluster users avoid creating custom namespaces with the prefix kube-?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Namespaces with the prefix 'kube-' should be avoided because the prefix is reserved for Kubernetes system namespaces."
+    ],
+    "source_passage_ids": [
+      "k8s-ns-001_c0002"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B1: Removed extrapolative \"such as kube-system and kube-public\" not in source Note k8s-ns-001_c0002",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-028",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "What happens when a Deployment is updated while an existing rollout is currently in progress?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The Deployment creates a new ReplicaSet, starts scaling it up, and starts scaling down the previously progressing ReplicaSet."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0018"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fac-029",
+    "tier": 1,
+    "category": "factual",
+    "question_text": "Does the admin ClusterRole in Kubernetes allow write access to resource quotas or to the namespace itself?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The admin ClusterRole does not allow write access to resource quota or to the namespace itself."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0030"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-017",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What Docker Compose command views live log output of running containers for debugging?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'docker compose logs' to view logs of running containers."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-018",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What Docker Compose command lists services along with their current container status?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'docker compose ps' to list services and their current status."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-019",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What kubectl command rolls back a Deployment to its immediate previous revision?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'kubectl rollout undo deployment/<name>' to rollback to the previous revision."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0028"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-020",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "How do you set a descriptive change cause annotation on a Deployment using kubectl annotate?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'kubectl annotate deployment/<name> kubernetes.io/change-cause=\"<message>\"'."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0026"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-021",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What command lists all existing namespaces in a Kubernetes cluster?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'kubectl get namespace' to list all namespaces."
+    ],
+    "source_passage_ids": [
+      "k8s-ns-001_c0002"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-022",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What kubectl command sets the container image of a Deployment named nginx-deployment to nginx:1.16.1?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Run 'kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1' to update the nginx container image."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0001",
+      "k8s-rollback-001_c0022"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B2: Grounded to deployment; removed generic <container-name> placeholder not in source; added c0001 for container name provenance.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-023",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What command inspects the ReplicaSets managed by Deployments in the current namespace?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'kubectl get rs' to inspect ReplicaSet status and replica counts."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0012"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-024",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "How do you grant the view ClusterRole to a service account named myapp in namespace acme?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Run 'kubectl create rolebinding myapp-view-binding --clusterrole=view --serviceaccount=acme:myapp --namespace=acme'."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0044"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-025",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "How do you list hidden dotfile secret keys mounted inside a container volume using standard Linux commands?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'ls -la' to display hidden files beginning with a dot character."
+    ],
+    "source_passage_ids": [
+      "k8s-config-002_c0003"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-026",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What kubectl command deletes both myapp and myapp-debug pods after a debugging session?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'kubectl delete pod myapp myapp-debug'."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0022"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-027",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What command inspects node health and status across the cluster?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'kubectl get nodes' to see node readiness and roles."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-pro-028",
+    "tier": 1,
+    "category": "procedural",
+    "question_text": "What command starts all services defined in a compose.yaml file?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'docker compose up' to start application services."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-014",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "What does a container's Ready field in describe pod output indicate regarding its readiness probe?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Ready indicates whether the container passed its last configured readiness probe."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0004"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-015",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "In a Pod's recent event log, what information do the Reason and Message fields provide?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Reason and Message tell you what specific event or issue occurred."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0005"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-016",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "Why do pods stop running on a Kubernetes worker node that transitions to NotReady status?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Pods running on a down node are evicted after five minutes of NotReady status."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B3: Removed unsupported \"control plane\" inference; grounded strictly to k8s-incident-001_c0001 verbatim.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-017",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "Where does the Kubernetes scheduler log messages explaining why a pending pod cannot be scheduled?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "The scheduler logs explanation messages in the events section of kubectl describe pod output."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-004_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-018",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "When a container in a Pod crashes repeatedly, what command provides the crash logs from the previous instance?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Run 'kubectl logs <pod-name> -c <container> --previous' to retrieve crash logs from a previous container instance."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0012"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B4: Corrected citation from c0004 (restartCount only) to k8s-incident-003_c0012 (--previous command). Removed unsupported \"(or omit -c)\" clause.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-019",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "What does a Deployment's UP-TO-DATE count reflect during an in-progress rolling update?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "UP-TO-DATE displays the number of replicas updated to achieve the desired Pod template state."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0005"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-020",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "What happens to old ReplicaSets when a Deployment's label selector value is updated from v1 to v2?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Changing the selector value causes the old ReplicaSet to be orphaned and a brand-new ReplicaSet to be created."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0020"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-021",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "How many total log events are returned by docker events before filters are applied?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Only the last 256 log events are returned."
+    ],
+    "source_passage_ids": [
+      "docker-incident-002_c0001"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dia-022",
+    "tier": 1,
+    "category": "diagnostic",
+    "question_text": "What event indicates that a Kubernetes node's kubelet died and is disconnected from the network?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "When a node is down or its kubelet dies, node events and status show that the node is NotReady."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B5: Removed unsupported \"node-controller events indicating lost communication\" inference not in k8s-incident-001_c0001.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-010",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "How does an RBAC Role enforce namespace boundary restrictions, and how does a RoleBinding link subjects to it?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "A Role always sets permissions within a specified namespace, and a RoleBinding binds subjects (such as User jane) to that Role."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0001",
+      "k8s-rbac-001_c0006"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-011",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "How does a Kubernetes Service dynamically discover and update its EndpointSlices as backend Pods scale up?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "The Service controller continuously scans for Pods matching its selector and updates the set of EndpointSlices labeled with kubernetes.io/service-name."
+    ],
+    "source_passage_ids": [
+      "k8s-svc-001_c0006",
+      "k8s-svc-001_c0010"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-012",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "Why does setting a ConfigMap to immutable reduce kube-apiserver load, and how does this affect application configuration updates?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "Marking a ConfigMap immutable reduces kube-apiserver load by closing watches, and prevents subsequent mutations to data and binaryData."
+    ],
+    "source_passage_ids": [
+      "k8s-config-001_c0015",
+      "k8s-config-001_c0016"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B6: Restricted claim to corpus-grounded content; added c0016 to source passages for second half of claim.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-013",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "When a Deployment rollout is updated with a bad container image, how do rollingUpdate parameters prevent a complete cluster outage?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "The Deployment controller stops the rollout automatically based on maxUnavailable (default 25%) and stops scaling the new ReplicaSet."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0024"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "\n[HUMAN CONFIRM 2026-11-30 22:05 IST] Primary author explicitly confirmed claim; DRAFT: prefix stripped.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-014",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "How does Docker Compose coordinate multiple services and volumes defined in a single file when services restart?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Docker Compose connects defined services on a shared network and mounts volumes, with services managed via 'docker compose up' and 'docker compose down'."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0001",
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B 2026-11-30] Decision B REC-B7: Removed unsupported -v/--volumes flag detail not present in cited chunks c0001 and c0007.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-015",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "How does the HorizontalPodAutoscaler compute currentMetricValue when targetAverageUtilization is specified across multiple Pods?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "currentMetricValue is computed by taking the average of the metric across all Pods in the scale target, skipping scaling if within tolerance."
+    ],
+    "source_passage_ids": [
+      "k8s-hpa-001_c0007"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "Saurabh Pandey (Primary Author - G3 Validation)",
+    "adjudication_notes": null,
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-016",
+    "tier": 1,
+    "category": "multi_hop",
+    "question_text": "Why must an administrator edit both the Deployment manifest and Pod template labels when narrowing a Deployment label selector?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "DRAFT: Because the new Deployment will not see old Pods, editing both prevents API server validation errors while orphaning the old ReplicaSet."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0020"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision B Exclusion, approved conditionally 2026-11-23)",
+    "adjudication_notes": "\n[DECISION-B EXCLUDE 2026-11-30] test-mhp-016 excluded: question assumes Deployment selector narrowing via patch/edit, which is architecturally impossible in Kubernetes (selectors are immutable after creation). Invalid premise per k8s-rollback-001_c0019,c0020. This item will be excluded from test_set.json. DEV-012 logged.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "natural",
+    "programmatic_generator": null,
+    "is_answerable": true,
+    "excluded": true
+  },
+  {
+    "item_id": "test-una-011",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "In Kubernetes RBAC, what syntax is used in a Role rule to explicitly deny read access to Secrets?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-025 via CONCEPT_DELETE\n[DECISION-C 2026-11-30] Decision C REC-C1: Refined from convoluted \"namespace quarantine\" phrasing. Authentic: RBAC is purely additive (no deny rules). Direct reference in k8s-rbac-001_c0001 confirms no deny rule syntax exists.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "CONCEPT_DELETE",
+    "_source_item_id": "test-fac-025",
+    "_original_question": "In Kubernetes RBAC, what is the default permission model of rules contained within a Role?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-012",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "What kubectl command configures automatic cross-cluster replication for ConfigMaps stored in the kube-public namespace?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-026 via NEGATE_CONDITION\n[DECISION-C 2026-11-30] Decision C REC-C2: Replaced multicast wording that collided with k8s-incident-005_c0027 Linux bridge multicast. Cross-cluster ConfigMap replication is entirely absent from single-cluster K8s docs.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "NEGATE_CONDITION",
+    "_source_item_id": "test-fac-026",
+    "_original_question": "What access permissions are granted to unauthenticated clients by the default kube-public namespace?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-013",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "What kubectl rollout undo flag allows rolling back a Deployment to an arbitrary git commit hash?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-021 via VERSION_FICTITIOUS\n[DECISION-C 2026-11-30] Decision C REC-C3: Replaced \"in-place mutation of immutable selector\" (redundant with test-mhp-016 exclusion theme). rollout undo only operates on revision numbers, not git hashes.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "VERSION_FICTITIOUS",
+    "_source_item_id": "test-fac-021",
+    "_original_question": "Can a Kubernetes Deployment's label selector be updated after creation via kubectl patch or kubectl edit?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-014",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "In a Dockerfile, how do environment variables set using the ENV instruction behave when the spectral-daemonset runs?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fac-018 via ENTITY_SUBSTITUTE",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "ENTITY_SUBSTITUTE",
+    "_source_item_id": "test-fac-018",
+    "_original_question": "In a Dockerfile, how do environment variables set using the ENV instruction behave when the container runs?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-015",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "What configuration key in a compose.yaml service definition sets the maximum bandwidth rate-limit for an image mount?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-020 via CONCEPT_DELETE\n[DECISION-C 2026-11-30] Decision C REC-C5: Replaced fictional \"quantum-isolation\" (artificial sci-fi term). Bandwidth rate-limiting for image mounts is a plausible but unsupported Compose feature.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "CONCEPT_DELETE",
+    "_source_item_id": "test-fac-020",
+    "_original_question": "What does an image mount in Docker do, and what are its read/write characteristics?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-016",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "What flag in kube-controller-manager automatically deletes a custom namespace when all its constituent Pods complete?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-027 via NEGATE_CONDITION\n[DECISION-C 2026-11-30] Decision C REC-C6: Replaced overly convoluted \"kube-internal-dev prefix\" framing. Namespace auto-deletion on Pod completion is plausible but unsupported in K8s.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "NEGATE_CONDITION",
+    "_source_item_id": "test-fac-027",
+    "_original_question": "Why should Kubernetes cluster users avoid creating custom namespaces with the prefix kube-?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-017",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "In a Dockerfile multi-stage build, what directive allows an intermediate stage to directly mount a host GPU device during the RUN step?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-019 via VERSION_FICTITIOUS\n[DECISION-C 2026-11-30] Decision C REC-C7: Replaced fictional FPGA accelerator. GPU device mounting in Dockerfile RUN (not via runtime) is realistic BuildKit question, unsupported in stable Dockerfile reference.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "VERSION_FICTITIOUS",
+    "_source_item_id": "test-fac-019",
+    "_original_question": "In a Docker multi-stage build, under what condition are labels from intermediate stages present in the final image?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-018",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "In Kubernetes, what naming convention must a spectral-daemonset object name conform to?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fac-022 via ENTITY_SUBSTITUTE",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "ENTITY_SUBSTITUTE",
+    "_source_item_id": "test-fac-022",
+    "_original_question": "In Kubernetes, what naming convention must a Service object name conform to?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-019",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "When targetPort is omitted in a Kubernetes Service port definition, how can an administrator configure a dynamic port range fallback in the Service spec?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-023 via CONCEPT_DELETE\n[DECISION-C 2026-11-30] Decision C REC-C9: Replaced artificial \"pseudo-random fallback\" framing. targetPort simply defaults to port; dynamic fallback ranges are not configurable in the Service spec.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "CONCEPT_DELETE",
+    "_source_item_id": "test-fac-023",
+    "_original_question": "When targetPort is omitted in a Kubernetes Service port definition, what value does it default to?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-020",
+    "tier": 1,
+    "category": "unanswerable",
+    "question_text": "What annotation on an immutable ConfigMap triggers an automatic rolling restart of all dependent Deployments when external configuration sources update?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "Saurabh Pandey (Primary Author)",
+    "adjudicator_id": "AI_ASSISTED_RECOMMENDATION (Decision C, conditionally approved 2026-11-23)",
+    "adjudication_notes": "Programmatic perturbation of test-fac-024 via NEGATE_CONDITION\n[DECISION-C 2026-11-30] Decision C REC-C10: Replaced fictional \"bi-directional auto-sync daemon\". Annotation-triggered rolling restart of dependents is a common DevOps need natively unsupported in base K8s.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "NEGATE_CONDITION",
+    "_source_item_id": "test-fac-024",
+    "_original_question": "What is the consequence of marking a ConfigMap as immutable regarding future edits to data or binaryData?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-fct-001",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In Kubernetes, what is the maximum allowed size limit for a ConfigMap object?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "A ConfigMap is limited to 1 MiB in size."
+    ],
+    "source_passage_ids": [
+      "k8s-config-001_c0004"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-002",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In a Kubernetes ConfigMap, what data formats are accepted by the binaryData field?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The binaryData field can contain binary data as base64-encoded strings."
+    ],
+    "source_passage_ids": [
+      "k8s-config-001_c0003"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-003",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "What is the default type assigned to a Kubernetes Secret when no type is specified in its manifest?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "When no secret type is explicitly configured, Kubernetes defaults to the Opaque secret type."
+    ],
+    "source_passage_ids": [
+      "k8s-config-002_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-004",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In a Kubernetes Deployment RollingUpdateStrategy, what is the default percentage value for maxSurge?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Kubernetes by default sets the maxSurge value to 25%."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0024"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-005",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In a Kubernetes Deployment RollingUpdateStrategy, what is the default percentage value for maxUnavailable?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Kubernetes by default sets the maxUnavailable value to 25%."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0024"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-006",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In a Kubernetes Deployment spec, what is the default value of revisionHistoryLimit if not explicitly specified?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The default value for revisionHistoryLimit in a Deployment is 10."
+    ],
+    "source_passage_ids": [
+      "k8s-deploy-001_c0022"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-007",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "What type of IP address does Kubernetes assign to a Service object by default?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Kubernetes assigns the Service a cluster IP address used by the virtual IP mechanism."
+    ],
+    "source_passage_ids": [
+      "k8s-svc-001_c0006"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-008",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "What is the default port range allocated for Kubernetes NodePort services?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Kubernetes allocates NodePort services from a default range of 30000 to 32767."
+    ],
+    "source_passage_ids": [
+      "k8s-svc-001_c0012"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-009",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In Docker, does data stored inside a tmpfs mount persist after the container stops?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "tmpfs mounts do not persist data beyond the current container session."
+    ],
+    "source_passage_ids": [
+      "docker-storage-001_c0004"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-010",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "Where is the data of a Docker volume physically stored on the system?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Volume data is stored on the filesystem of the host machine."
+    ],
+    "source_passage_ids": [
+      "docker-storage-001_c0002"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-011",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "What is the default network driver assigned to standalone containers in Docker when no network is specified?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Docker connects standalone containers to the default bridge network."
+    ],
+    "source_passage_ids": [
+      "docker-network-001_c0002"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-012",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In Docker, how does using the host network driver affect container network port isolation?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "With host networking, the container shares the host network namespace and does not get its own isolated IP address."
+    ],
+    "source_passage_ids": [
+      "docker-network-001_c0003"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-013",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In a Dockerfile HEALTHCHECK command, what exit status indicates a healthy container?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "An exit status of 0 indicates that the container is healthy and ready for use."
+    ],
+    "source_passage_ids": [
+      "docker-health-001_c0118"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-014",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In a Dockerfile HEALTHCHECK instruction, what is the default value for the --interval option?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The default interval for HEALTHCHECK is 30 seconds."
+    ],
+    "source_passage_ids": [
+      "docker-health-001_c0119"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-015",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "What is the default scaling evaluation tolerance for a Kubernetes HorizontalPodAutoscaler?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The default tolerance for HorizontalPodAutoscaler scaling actions is 0.1."
+    ],
+    "source_passage_ids": [
+      "k8s-hpa-001_c0007"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-016",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "What scope of permissions is granted by the default cluster-admin ClusterRole in Kubernetes?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "cluster-admin allows super-user access to perform any action on any resource across all namespaces or within a namespace."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0030"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-fct-017",
+    "tier": 2,
+    "category": "factual",
+    "question_text": "In Kubernetes, what is the designated purpose of the kube-system namespace?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The kube-system namespace is reserved for objects created by the Kubernetes system."
+    ],
+    "source_passage_ids": [
+      "k8s-ns-001_c0002"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-001",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What Docker Compose command starts application containers in detached background mode?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'docker compose up -d' to start services in the background."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-002",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What Docker Compose command stops services and removes named volumes declared in the Compose file?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'docker compose down -v' to stop services and remove attached volumes."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-003",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What Docker CLI command deploys a stack to a Swarm using a specified compose file?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'docker stack deploy --compose-file <file> <stack-name>' to deploy a stack on Swarm."
+    ],
+    "source_passage_ids": [
+      "docker-deploy-002_c0001"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-004",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What kubectl command rolls back a Deployment to a specific historical revision, such as revision 2?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'kubectl rollout undo deployment/<name> --to-revision=2' to rollback to revision 2."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0028"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-005",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What kubectl command checks the ongoing progress of a Deployment rollout?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'kubectl rollout status deployment/<name>' to monitor rollout progress."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0005"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-006",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What kubectl command displays the detailed rollout history of revision 2 of a Deployment?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'kubectl rollout history deployment/<name> --revision=2' to inspect revision details."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0027"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-007",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "How do you pause a Deployment rollout in Kubernetes before applying multiple updates?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'kubectl rollout pause deployment/<name>' to pause an active rollout."
+    ],
+    "source_passage_ids": [
+      "k8s-deploy-001_c0020"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-008",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What command dumps the complete diagnostic state of a Kubernetes cluster to stdout?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'kubectl cluster-info dump' to output the complete cluster diagnostic state."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-009",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What kubectl command binds the admin ClusterRole to user bob within namespace acme?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme'."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0044"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-010",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What kubectl command binds the cluster-admin ClusterRole to user root across the entire cluster?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'kubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root'."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0044"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-011",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What Docker CLI command streams real-time events from the Docker daemon?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Use 'docker system events' or 'docker events' to stream real-time events from the server."
+    ],
+    "source_passage_ids": [
+      "docker-incident-002_c0001"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-012",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What OS-independent command checks whether the Docker daemon is currently running?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'docker info' to verify whether the Docker daemon is running."
+    ],
+    "source_passage_ids": [
+      "docker-incident-003_c0001"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-013",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "How is a Kubernetes Secret mounted as a read-only volume in a Pod container specification?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Define a volume under spec.volumes with secret.secretName, and reference it in container volumeMounts with readOnly: true."
+    ],
+    "source_passage_ids": [
+      "k8s-config-002_c0003"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-014",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "How do you mark a ConfigMap as immutable in its YAML manifest?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Set the field 'immutable: true' at the top level of the ConfigMap specification."
+    ],
+    "source_passage_ids": [
+      "k8s-config-001_c0015"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-015",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What flag must be passed to kubectl delete deployment to prevent running pods from being terminated when deleting a Deployment?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use the '--cascade=orphan' flag with kubectl delete deployment to keep pods running."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0019"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-prc-016",
+    "tier": 2,
+    "category": "procedural",
+    "question_text": "What kubectl command retrieves detailed status, condition, and event history for a down node?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Run 'kubectl describe node <node-name>' to inspect detailed node status and events."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-001",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "When diagnosing a Pod in CrashLoopBackOff, what does container status Succeeded signify regarding restarts?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Succeeded indicates all containers terminated successfully and will not be restarted."
+    ],
+    "source_passage_ids": [
+      "k8s-pod-002_c0006"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-002",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "When a Deployment rollout shows ImagePullBackOff, what automatic action does the Deployment controller take?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "The Deployment controller stops the rollout automatically and stops scaling up the new ReplicaSet."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0024"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-003",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "What resource conditions commonly cause a newly created Kubernetes Pod to remain stuck in Pending?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "A Pod remains stuck in Pending when cluster CPU or Memory supply is exhausted, preventing scheduling."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-004_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-004",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "What node status indicates an unreachable node in Kubernetes, and after what timeout are its pods evicted?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "An unreachable node reports NotReady status, and pods are evicted after five minutes of NotReady status."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-005",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "In kubectl describe pod output, what are the three possible states reported for a container?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "Container state is one of Waiting, Running, or Terminated."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0004"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-006",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "What does the binary Ready condition signify regarding service traffic routing to a Pod?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Ready indicates the pod can service requests and should be added to matching service load balancing pools."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0005"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-007",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "When Docker returns 'Cannot connect to the Docker daemon', what two root causes are indicated?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The Docker daemon is not running locally, or the remote daemon host is unreachable."
+    ],
+    "source_passage_ids": [
+      "docker-incident-003_c0001"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-008",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "What health indicator in docker ps output shows that a container's HEALTHCHECK probe is passing?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "The container status column in docker ps displays '(healthy)' when health checks succeed."
+    ],
+    "source_passage_ids": [
+      "docker-health-001_c0120"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-009",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "What happens if a Deployment manifest is updated with a narrower selector that does not match old Pod labels?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "The old ReplicaSet is orphaned and a brand-new ReplicaSet is created."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0020"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-010",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "How can an administrator verify that a Deployment created a new ReplicaSet and scaled down the old one?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Run 'kubectl get rs' to verify the new ReplicaSet desired count equals target replicas and the old ReplicaSet shows 0."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0012"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-011",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "In Deployment status, what is the operational difference between UP-TO-DATE and AVAILABLE replica counts?",
+    "question_type": "answerable",
+    "difficulty": 1,
+    "required_claims": [
+      "UP-TO-DATE indicates replicas updated to the desired template, while AVAILABLE indicates replicas ready to serve users."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0005"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-012",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "How do you retrieve previous container logs for a container that has crashed and restarted?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Use 'kubectl logs <pod-name> --previous' to retrieve logs from the terminated container instance."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-003_c0004"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-dgn-013",
+    "tier": 2,
+    "category": "diagnostic",
+    "question_text": "What error occurs if a user executes docker stack deploy on a Swarm worker node instead of a manager node?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "The command fails because docker stack deploy is a cluster management command that must run on a manager node."
+    ],
+    "source_passage_ids": [
+      "docker-deploy-002_c0001"
+    ],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-001",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "How does Kubernetes connect a Service object to individual pod endpoint addresses using EndpointSlices?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "The Service controller scans for matching pods and updates EndpointSlices linked by the kubernetes.io/service-name label."
+    ],
+    "source_passage_ids": [
+      "k8s-svc-001_c0006",
+      "k8s-svc-001_c0010"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-002",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "What sequence of ReplicaSet scaling operations occurs when updating a Deployment while an earlier rollout is still progressing?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "The Deployment creates a new ReplicaSet, scales it up, adds the active ReplicaSet to old ReplicaSets, and scales it down."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0018",
+      "k8s-rollback-001_c0012"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-003",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "In Kubernetes RBAC, how does a RoleBinding link user subjects to cluster-wide permissions defined in a ClusterRole within a single namespace?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "A RoleBinding references a ClusterRole in roleRef to grant that ClusterRole's permissions solely within the binding's namespace."
+    ],
+    "source_passage_ids": [
+      "k8s-rbac-001_c0001",
+      "k8s-rbac-001_c0006"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-004",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "How does defining a ConfigMap and mounting it into a Pod spec expose key-value data to container applications?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "The ConfigMap is referenced in spec.volumes and mounted at a container path where data entries appear as individual files."
+    ],
+    "source_passage_ids": [
+      "k8s-config-001_c0001",
+      "k8s-config-001_c0003"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-005",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "How does mounting a Secret as a volume ensure base64-encoded credentials are presented as readable files to container processes?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "The Secret volume automatically decodes base64 data keys into plaintext files at the specified container mountPath."
+    ],
+    "source_passage_ids": [
+      "k8s-config-002_c0002",
+      "k8s-config-002_c0003"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-006",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "In Docker Compose, how do service declarations and network configurations combine to allow container-to-container communication?",
+    "question_type": "answerable",
+    "difficulty": 2,
+    "required_claims": [
+      "Services declared in the same Compose file attach to a shared default network and resolve each other by service name."
+    ],
+    "source_passage_ids": [
+      "docker-compose-001_c0001",
+      "docker-compose-001_c0007"
+    ],
+    "applicable_versions": [
+      "Compose v2+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-007",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "Why must an administrator use --cascade=orphan when recreating a Deployment whose label selector must be modified?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "Because label selectors are immutable, recreating the Deployment without --cascade=orphan terminates existing Pods, causing downtime."
+    ],
+    "source_passage_ids": [
+      "k8s-rollback-001_c0019",
+      "k8s-rollback-001_c0020"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-008",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "What cascade of events occurs across node and controller-manager components when a Kubernetes node loses network connectivity?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "The node transitions to NotReady, events are logged, and after five minutes the controller-manager evicts pods from the down node."
+    ],
+    "source_passage_ids": [
+      "k8s-incident-001_c0001",
+      "k8s-incident-001_c0002"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-mhp-009",
+    "tier": 2,
+    "category": "multi_hop",
+    "question_text": "How does the HorizontalPodAutoscaler use Pod resource metrics to calculate replica ratios and determine scaling actions?",
+    "question_type": "answerable",
+    "difficulty": 3,
+    "required_claims": [
+      "HPA averages metrics across all Pods, divides by target utilization, and triggers scaling if the ratio exceeds tolerance 0.1."
+    ],
+    "source_passage_ids": [
+      "k8s-hpa-001_c0005",
+      "k8s-hpa-001_c0007"
+    ],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Generated by ConfigCliGenerator from frozen corpus documentation.",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "programmatic",
+    "programmatic_generator": "ConfigCliGenerator",
+    "is_answerable": true
+  },
+  {
+    "item_id": "test-una-001",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "What is the default port range allocated for Kubernetes an unspecified mechanism services?",
+    "question_type": "unanswerable",
+    "difficulty": 2,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-008 via CONCEPT_DELETE",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "CONCEPT_DELETE",
+    "_source_item_id": "test-fct-008",
+    "_original_question": "What is the default port range allocated for Kubernetes NodePort services?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-002",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "In a Kubernetes Deployment RollingUpdateStrategy, what is the default percentage value for maxSurge without any observable failure condition?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-004 via NEGATE_CONDITION",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "NEGATE_CONDITION",
+    "_source_item_id": "test-fct-004",
+    "_original_question": "In a Kubernetes Deployment RollingUpdateStrategy, what is the default percentage value for maxSurge?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-003",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "What is the default type assigned to a Kubernetes Secret when no type is specified in its manifest in Kubernetes 1.99?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-003 via VERSION_FICTITIOUS",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "VERSION_FICTITIOUS",
+    "_source_item_id": "test-fct-003",
+    "_original_question": "What is the default type assigned to a Kubernetes Secret when no type is specified in its manifest?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-004",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "In Docker, does data stored inside a tmpfs mount persist after the spectral-daemonset stops?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-009 via ENTITY_SUBSTITUTE",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "ENTITY_SUBSTITUTE",
+    "_source_item_id": "test-fct-009",
+    "_original_question": "In Docker, does data stored inside a tmpfs mount persist after the container stops?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-005",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "In a hypothetical system where no documentation exists, in a Kubernetes Deployment spec, what is the default value of revisionHistoryLimit if not explicitly specified?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-006 via CONCEPT_DELETE",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "CONCEPT_DELETE",
+    "_source_item_id": "test-fct-006",
+    "_original_question": "In a Kubernetes Deployment spec, what is the default value of revisionHistoryLimit if not explicitly specified?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-006",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "What type of IP address does Kubernetes assign to a Service object by default without any observable failure condition?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-007 via NEGATE_CONDITION",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "NEGATE_CONDITION",
+    "_source_item_id": "test-fct-007",
+    "_original_question": "What type of IP address does Kubernetes assign to a Service object by default?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-007",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "Where is the data of a Docker volume physically stored on the system in Kubernetes k8s-9.9?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      "API 1.25+"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-010 via VERSION_FICTITIOUS",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "VERSION_FICTITIOUS",
+    "_source_item_id": "test-fct-010",
+    "_original_question": "Where is the data of a Docker volume physically stored on the system?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-008",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "In a Kubernetes neural-etcd RollingUpdateStrategy, what is the default percentage value for maxUnavailable?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-005 via ENTITY_SUBSTITUTE",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "ENTITY_SUBSTITUTE",
+    "_source_item_id": "test-fct-005",
+    "_original_question": "In a Kubernetes Deployment RollingUpdateStrategy, what is the default percentage value for maxUnavailable?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-009",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "In Kubernetes, what is the maximum allowed size limit for a an unspecified mechanism object?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-001 via CONCEPT_DELETE",
+    "kappa_flag": true,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "CONCEPT_DELETE",
+    "_source_item_id": "test-fct-001",
+    "_original_question": "In Kubernetes, what is the maximum allowed size limit for a ConfigMap object?",
+    "is_answerable": false
+  },
+  {
+    "item_id": "test-una-010",
+    "tier": 2,
+    "category": "unanswerable",
+    "question_text": "In a Kubernetes ConfigMap, what data formats are accepted by the binaryData field without any observable failure condition?",
+    "question_type": "unanswerable",
+    "difficulty": 1,
+    "required_claims": [],
+    "source_passage_ids": [],
+    "applicable_versions": [
+      ">=1.26",
+      "<=1.31"
+    ],
+    "valid_from": "2026-11-21",
+    "valid_to": null,
+    "annotator_id": "PROGRAMMATIC",
+    "adjudicator_id": null,
+    "adjudication_notes": "Programmatic perturbation of test-fct-002 via NEGATE_CONDITION",
+    "kappa_flag": false,
+    "change_event_ids": [],
+    "construction": "perturbation",
+    "programmatic_generator": "PerturbationGenerator",
+    "_perturbation_type": "NEGATE_CONDITION",
+    "_source_item_id": "test-fct-002",
+    "_original_question": "In a Kubernetes ConfigMap, what data formats are accepted by the binaryData field?",
+    "is_answerable": false
+  }
+]

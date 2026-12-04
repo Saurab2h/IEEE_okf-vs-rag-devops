@@ -164,10 +164,31 @@ class OllamaBackend(LLMBackend):
                 "num_predict": params.get("max_tokens", 512),
             }
         }
-        resp = requests.post(url, json=payload, timeout=120)
-        resp.raise_for_status()
-        data = resp.json()
-        text = data.get("response", "")
-        prompt_tokens = data.get("prompt_eval_count", len(prompt) // 4)
-        completion_tokens = data.get("eval_count", len(text) // 4)
-        return text, prompt_tokens, completion_tokens
+        last_err = None
+        for attempt in range(3):
+            try:
+                resp = requests.post(url, json=payload, timeout=180)
+                if resp.status_code == 500 and "token repeat limit reached" in resp.text:
+                    # Deterministic greedy-decoding repetition abort; return explicit failure marker
+                    # rather than crashing the batch (preserves temperature=0.0, seed=42).
+                    return (
+                        "[GENERATION ABORTED: Ollama token repeat limit reached]",
+                        max(1, len(prompt) // 4),
+                        0,
+                    )
+                resp.raise_for_status()
+                data = resp.json()
+                text = data.get("response", "")
+                prompt_tokens = data.get("prompt_eval_count", len(prompt) // 4)
+                completion_tokens = data.get("eval_count", len(text) // 4)
+                return text, prompt_tokens, completion_tokens
+            except requests.RequestException as err:
+                last_err = err
+                detail = ""
+                if getattr(err, "response", None) is not None:
+                    detail = f" — Ollama response: {err.response.text[:300]}"
+                if attempt < 2:
+                    time.sleep(2 * (attempt + 1))
+                else:
+                    raise requests.RequestException(f"{err}{detail}") from err
+        raise last_err

@@ -1,0 +1,516 @@
+{
+  "arm_id": "B",
+  "generation_metrics": {
+    "total_items": 12,
+    "mean_claim_recall": 0.0,
+    "mean_claim_precision": 0.0,
+    "mean_claim_f1": 0.0,
+    "mean_citation_f1": 0.2222,
+    "abstention_accuracy_unanswerable": 0.0,
+    "over_refusal_rate_answerable": 0.0,
+    "mean_latency_ms": 0.95,
+    "mean_total_tokens": 1414.0
+  },
+  "retrieval_metrics": {
+    "mean_hit_at_1": 0.0,
+    "mean_hit_at_4": 0.1,
+    "mean_mrr": 0.05,
+    "mean_passage_recall": 0.1,
+    "mean_citation_fidelity": 1.0
+  },
+  "predictions": [
+    {
+      "item_id": "dev-fct-001",
+      "arm_id": "B",
+      "question": "What is the default grace period (in seconds) Kubernetes waits before forcefully terminating a pod during a graceful shutdown?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-hpa-001_c0000",
+        "k8s-hpa-001_c0001",
+        "k8s-hpa-001_c0002",
+        "k8s-hpa-001_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-hpa-001_c0000",
+        "k8s-hpa-001_c0001",
+        "k8s-hpa-001_c0002",
+        "k8s-hpa-001_c0003"
+      ],
+      "evidence_tokens": 1141,
+      "nav_tokens": 195,
+      "prompt_tokens": 1268,
+      "completion_tokens": 49,
+      "total_tokens": 1512,
+      "latency_ms": 0.91,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The default terminationGracePeriodSeconds value in Kubernetes is 30 seconds.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: This grace period begins when the kubelet sends SIGTERM to the pod's main container process.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: After the grace period expires, the kubelet sends SIGKILL if the container has not yet exited."
+      ],
+      "gold_source_passage_ids": [
+        "k8s-pod-002_c0047",
+        "k8s-pod-002_c0048",
+        "k8s-pod-001_c0016"
+      ],
+      "category": "factual",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-fct-002",
+      "arm_id": "B",
+      "question": "What Docker instruction sets the working directory for subsequent RUN, CMD, ENTRYPOINT, COPY, and ADD instructions in a Dockerfile?",
+      "predicted_answer": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+      "retrieved_source_ids": [
+        "docker-health-001_c0000",
+        "docker-health-001_c0001",
+        "docker-health-001_c0002",
+        "docker-health-001_c0003"
+      ],
+      "cited_source_ids": [
+        "docker-health-001_c0000",
+        "docker-health-001_c0001",
+        "docker-health-001_c0002",
+        "docker-health-001_c0003"
+      ],
+      "evidence_tokens": 1038,
+      "nav_tokens": 195,
+      "prompt_tokens": 1167,
+      "completion_tokens": 35,
+      "total_tokens": 1397,
+      "latency_ms": 0.96,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The WORKDIR instruction sets the working directory in a Dockerfile.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: WORKDIR applies to RUN, CMD, ENTRYPOINT, COPY, and ADD instructions that follow it.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: If the specified directory does not exist, WORKDIR creates it automatically along with missing parent directories."
+      ],
+      "gold_source_passage_ids": [
+        "docker-health-001_c0101"
+      ],
+      "category": "factual",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-fct-003",
+      "arm_id": "B",
+      "question": "What is the default Service type in Kubernetes when the `spec.type` field is omitted from a Service manifest?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-incident-005_c0000",
+        "k8s-incident-005_c0001",
+        "k8s-incident-005_c0002",
+        "k8s-incident-005_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-incident-005_c0000",
+        "k8s-incident-005_c0001",
+        "k8s-incident-005_c0002",
+        "k8s-incident-005_c0003"
+      ],
+      "evidence_tokens": 1042,
+      "nav_tokens": 195,
+      "prompt_tokens": 1166,
+      "completion_tokens": 49,
+      "total_tokens": 1410,
+      "latency_ms": 0.91,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The default Service type in Kubernetes is ClusterIP.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: ClusterIP exposes the Service on an internal IP address reachable only from within the cluster.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Other supported Service types include NodePort, LoadBalancer, and ExternalName."
+      ],
+      "gold_source_passage_ids": [
+        "k8s-svc-001_c0018"
+      ],
+      "category": "factual",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-fct-004",
+      "arm_id": "B",
+      "question": "What is Docker's default network driver for standalone containers when no custom network is specified, and what connectivity does it provide?",
+      "predicted_answer": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+      "retrieved_source_ids": [
+        "docker-network-001_c0000",
+        "docker-network-001_c0001",
+        "docker-network-001_c0002",
+        "docker-network-001_c0003"
+      ],
+      "cited_source_ids": [
+        "docker-network-001_c0000",
+        "docker-network-001_c0001",
+        "docker-network-001_c0002",
+        "docker-network-001_c0003"
+      ],
+      "evidence_tokens": 1060,
+      "nav_tokens": 195,
+      "prompt_tokens": 1191,
+      "completion_tokens": 35,
+      "total_tokens": 1421,
+      "latency_ms": 0.92,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The default network driver for standalone Docker containers is the bridge driver (default bridge network).",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Containers on the default bridge can communicate with external networks via IP masquerading (NAT).",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Containers on the default bridge communicate with each other by IP address unless legacy links are configured."
+      ],
+      "gold_source_passage_ids": [
+        "docker-network-001_c0001",
+        "docker-network-001_c0002"
+      ],
+      "category": "factual",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 1.0,
+        "mrr": 0.5,
+        "passage_recall": 1.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-prc-001",
+      "arm_id": "B",
+      "question": "What is the step-by-step procedure to perform a rolling update of a Kubernetes Deployment to a new container image version?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-deploy-002_c0000",
+        "k8s-deploy-002_c0001",
+        "k8s-deploy-002_c0002",
+        "k8s-deploy-002_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-deploy-002_c0000",
+        "k8s-deploy-002_c0001",
+        "k8s-deploy-002_c0002",
+        "k8s-deploy-002_c0003"
+      ],
+      "evidence_tokens": 1083,
+      "nav_tokens": 195,
+      "prompt_tokens": 1210,
+      "completion_tokens": 49,
+      "total_tokens": 1454,
+      "latency_ms": 1.07,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Use `kubectl set image deployment/<name> <container>=<new-image>:<tag>` or update the pod template to trigger a rollout.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Kubernetes replaces pods incrementally according to maxSurge and maxUnavailable parameters.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Monitor the rollout progress with `kubectl rollout status deployment/<name>`.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: If issues occur, roll back using `kubectl rollout undo deployment/<name>`."
+      ],
+      "gold_source_passage_ids": [
+        "k8s-deploy-001_c0001",
+        "k8s-deploy-001_c0015"
+      ],
+      "category": "procedural",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-prc-002",
+      "arm_id": "B",
+      "question": "How do you configure a Docker multi-stage build to reduce the final image size for a Go application?",
+      "predicted_answer": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+      "retrieved_source_ids": [
+        "docker-compose-001_c0000",
+        "docker-compose-001_c0001",
+        "docker-compose-001_c0002",
+        "docker-compose-001_c0003"
+      ],
+      "cited_source_ids": [
+        "docker-compose-001_c0000",
+        "docker-compose-001_c0001",
+        "docker-compose-001_c0002",
+        "docker-compose-001_c0003"
+      ],
+      "evidence_tokens": 1057,
+      "nav_tokens": 195,
+      "prompt_tokens": 1178,
+      "completion_tokens": 35,
+      "total_tokens": 1408,
+      "latency_ms": 0.93,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Use multiple FROM instructions in a single Dockerfile, naming the build stage (e.g., `FROM golang:1.22 AS builder`).",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Compile the Go application binary in the builder stage.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Start a subsequent stage using a minimal runtime image (e.g., `FROM alpine` or `FROM scratch`).",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Copy only the compiled binary from the builder stage using `COPY --from=builder /path/to/binary /target/path`."
+      ],
+      "gold_source_passage_ids": [
+        "docker-health-001_c0021",
+        "docker-health-001_c0074"
+      ],
+      "category": "procedural",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-dgn-001",
+      "arm_id": "B",
+      "question": "A Kubernetes pod is stuck in the 'CrashLoopBackOff' state. What are the primary diagnostic steps to identify the root cause?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-deploy-004_c0000",
+        "k8s-deploy-004_c0001",
+        "k8s-deploy-004_c0002",
+        "k8s-deploy-004_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-deploy-004_c0000",
+        "k8s-deploy-004_c0001",
+        "k8s-deploy-004_c0002",
+        "k8s-deploy-004_c0003"
+      ],
+      "evidence_tokens": 1116,
+      "nav_tokens": 195,
+      "prompt_tokens": 1243,
+      "completion_tokens": 49,
+      "total_tokens": 1487,
+      "latency_ms": 0.92,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Run `kubectl describe pod <pod-name>` to inspect termination reason, exit code, and restart count.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Run `kubectl logs <pod-name> --previous` to retrieve application output from the crashed container.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Evaluate container exit code (e.g., exit code 1 for application exception, exit code 137 for OOMKilled SIGKILL).",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Inspect liveness probe definitions and container resource limits."
+      ],
+      "gold_source_passage_ids": [
+        "k8s-incident-003_c0000",
+        "k8s-incident-003_c0011"
+      ],
+      "category": "diagnostic",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-dgn-002",
+      "arm_id": "B",
+      "question": "During a Kubernetes deployment rollout, all new pods remain in 'Pending' state. The describe output shows 'Insufficient cpu'. What is the most likely cause and how is it resolved?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-incident-004_c0000",
+        "k8s-incident-004_c0001",
+        "k8s-incident-004_c0002",
+        "k8s-incident-004_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-incident-004_c0000",
+        "k8s-incident-004_c0001",
+        "k8s-incident-004_c0002",
+        "k8s-incident-004_c0003"
+      ],
+      "evidence_tokens": 956,
+      "nav_tokens": 195,
+      "prompt_tokens": 1097,
+      "completion_tokens": 49,
+      "total_tokens": 1341,
+      "latency_ms": 0.93,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The scheduler cannot find any node with allocatable CPU greater than or equal to the pod's CPU request.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Root cause is that container `resources.requests.cpu` exceeds available capacity across cluster nodes.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Resolve by decreasing CPU requests in the pod spec, adding nodes, or scaling down other workloads.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Check node allocatable CPU and existing requests via `kubectl describe nodes`."
+      ],
+      "gold_source_passage_ids": [
+        "k8s-incident-003_c0001"
+      ],
+      "category": "diagnostic",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-mhp-001",
+      "arm_id": "B",
+      "question": "A Kubernetes Deployment's rolling update stalls with zero pods progressing. The ReplicaSet shows new pods created but immediately failing. How does Kubernetes decide to pause the rollout, and what rollout configuration parameters control the stall detection threshold?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-incident-004_c0000",
+        "k8s-incident-004_c0001",
+        "k8s-incident-004_c0002",
+        "k8s-incident-004_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-incident-004_c0000",
+        "k8s-incident-004_c0001",
+        "k8s-incident-004_c0002",
+        "k8s-incident-004_c0003"
+      ],
+      "evidence_tokens": 956,
+      "nav_tokens": 195,
+      "prompt_tokens": 1119,
+      "completion_tokens": 49,
+      "total_tokens": 1363,
+      "latency_ms": 0.94,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Kubernetes flags a rollout stall when progress is not observed within the duration specified by `spec.progressDeadlineSeconds`.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: The condition `Progressing` is set to `False` with reason `ProgressDeadlineExceeded`.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: `spec.progressDeadlineSeconds` defaults to 600 seconds (10 minutes).",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: `spec.strategy.rollingUpdate.maxSurge` and `maxUnavailable` control the concurrent pod replacement rates."
+      ],
+      "gold_source_passage_ids": [
+        "k8s-deploy-001_c0015",
+        "k8s-deploy-001_c0017"
+      ],
+      "category": "multi_hop",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-mhp-002",
+      "arm_id": "B",
+      "question": "How does Docker BuildKit's layer caching interact with multi-stage builds, and what instruction ordering rule maximizes cache reuse when frequently changing application source code?",
+      "predicted_answer": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+      "retrieved_source_ids": [
+        "docker-health-001_c0000",
+        "docker-health-001_c0001",
+        "docker-health-001_c0002",
+        "docker-health-001_c0003"
+      ],
+      "cited_source_ids": [
+        "docker-health-001_c0000",
+        "docker-health-001_c0001",
+        "docker-health-001_c0002",
+        "docker-health-001_c0003"
+      ],
+      "evidence_tokens": 1038,
+      "nav_tokens": 195,
+      "prompt_tokens": 1179,
+      "completion_tokens": 35,
+      "total_tokens": 1409,
+      "latency_ms": 1.0,
+      "gold_claims": [
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: Docker BuildKit caches each layer (instruction result) independently; cache is invalidated for a layer and all subsequent layers when input changes.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: In multi-stage builds, each stage has its own independent layer cache.",
+        "DRAFT [UNVERIFIED AGENT DRAFT - NOT MODEL GENERATED]: To maximize cache reuse, dependency installation instructions (COPY go.mod go.sum ... RUN go mod download) should appear before source code COPY instructions."
+      ],
+      "gold_source_passage_ids": [
+        "docker-health-001_c0021",
+        "docker-health-001_c0074"
+      ],
+      "category": "multi_hop",
+      "is_answerable": true,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-una-001",
+      "arm_id": "B",
+      "question": "What is the default value of the `terminationGracePeriodSeconds` field in Kubernetes version 0.9?",
+      "predicted_answer": "To diagnose a CrashLoopBackOff in Kubernetes: check logs using 'kubectl logs <pod-name>' and review exit code and events with 'kubectl describe pod <pod-name>' [source: k8s-pod-troubleshooting.md].",
+      "retrieved_source_ids": [
+        "k8s-config-001_c0000",
+        "k8s-config-001_c0001",
+        "k8s-config-001_c0002",
+        "k8s-config-001_c0003"
+      ],
+      "cited_source_ids": [
+        "k8s-config-001_c0000",
+        "k8s-config-001_c0001",
+        "k8s-config-001_c0002",
+        "k8s-config-001_c0003"
+      ],
+      "evidence_tokens": 1014,
+      "nav_tokens": 195,
+      "prompt_tokens": 1134,
+      "completion_tokens": 49,
+      "total_tokens": 1378,
+      "latency_ms": 0.91,
+      "gold_claims": [],
+      "gold_source_passage_ids": [],
+      "category": "unanswerable",
+      "is_answerable": false,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    },
+    {
+      "item_id": "dev-una-002",
+      "arm_id": "B",
+      "question": "How do you configure Docker's `HYPERVOLUME` instruction to persist data across container restarts?",
+      "predicted_answer": "For Docker container inspection, execute 'docker inspect <container-id>' to review health status and mounts [source: docker-cli-reference.md].",
+      "retrieved_source_ids": [
+        "docker-health-001_c0000",
+        "docker-health-001_c0001",
+        "docker-health-001_c0002",
+        "docker-health-001_c0003"
+      ],
+      "cited_source_ids": [
+        "docker-health-001_c0000",
+        "docker-health-001_c0001",
+        "docker-health-001_c0002",
+        "docker-health-001_c0003"
+      ],
+      "evidence_tokens": 1038,
+      "nav_tokens": 195,
+      "prompt_tokens": 1158,
+      "completion_tokens": 35,
+      "total_tokens": 1388,
+      "latency_ms": 0.95,
+      "gold_claims": [],
+      "gold_source_passage_ids": [],
+      "category": "unanswerable",
+      "is_answerable": false,
+      "retrieval_metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "passage_recall": 0.0
+      },
+      "citation_fidelity": 1.0
+    }
+  ]
+}

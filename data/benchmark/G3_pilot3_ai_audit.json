@@ -1,0 +1,415 @@
+{
+  "audit_metadata": {
+    "audit_id": "G3-AUDIT-001",
+    "audit_type": "AI_ASSISTED_AUDIT",
+    "audit_label": "AI_ASSISTED_AUDIT — NOT independent human annotation. All verdicts below are agent-generated from corpus evidence and must NOT be used as human annotation judgments.",
+    "audit_date": "2026-11-22",
+    "auditor": "Antigravity agent (deterministic corpus cross-reference)",
+    "source_pilot": "pilot_set_replacement.json (Pilot 3, dev3-* items)",
+    "original_session_file": "G3_pilot3_browser_probe_original.json",
+    "original_session_classification": "BROWSER_PROBE_INVALID_FOR_G3_CALIBRATION",
+    "original_session_start": "2026-11-22T07:51:25.533965+00:00",
+    "original_session_stop": "2026-11-22T07:52:33.917554+00:00",
+    "original_gross_minutes": 1.14,
+    "original_mu": 0.114,
+    "mu_status": "NOT_ESTABLISHED — original timing is from a 68-second browser probe, not a genuine human sitting",
+    "purpose": "Evidence-based audit of all 26 candidate claims against frozen corpus chunks. Provides corpus-grounded provisional verdicts for researcher review. Does not replace independent human annotation.",
+    "total_claims_audited": 26,
+    "methodology_note": "Each claim was evaluated by reading the exact cited frozen corpus chunk. Verdicts are based on direct textual support. No LLM generation was used for claim creation; chunks are from data/corpus_snapshot/chunks/."
+  },
+  "claim_audits": [
+    {
+      "item_id": "dev3-fct-001",
+      "category": "factual",
+      "question": "In Kubernetes, what are the effects of marking a ConfigMap as immutable by setting immutable: true, and how does it affect kube-apiserver performance and updates?",
+      "cited_chunks": ["k8s-config-001_c0015"],
+      "claims": [
+        {
+          "claim_id": "dev3-fct-001-c1",
+          "claim_text": "Setting the immutable field to true in a ConfigMap protects from accidental updates that could cause applications outages.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-config-001_c0015",
+          "corpus_evidence": "Chunk states: 'protects you from accidental (or unwanted) updates that could cause applications outages'",
+          "reasoning": "Claim is a close paraphrase of the verbatim chunk text. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-001-c2",
+          "claim_text": "Marking a ConfigMap as immutable improves performance of the cluster by significantly reducing load on kube-apiserver through closing watches.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-config-001_c0015",
+          "corpus_evidence": "Chunk states: 'improves performance of your cluster by significantly reducing load on kube-apiserver, by closing watches for ConfigMaps marked as immutable.'",
+          "reasoning": "Verbatim paraphrase. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-001-c3",
+          "claim_text": "Once a ConfigMap is marked as immutable, it is not possible to revert this change nor to mutate the contents of the data or binaryData field.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-config-001_c0015",
+          "corpus_evidence": "Chunk states: 'Once a ConfigMap is marked as immutable, it is not possible to revert this change nor to mutate the contents of the data or the binaryData field.'",
+          "reasoning": "Near-verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-fct-002",
+      "category": "factual",
+      "question": "In Kubernetes HorizontalPodAutoscaler, how does the control plane evaluate scaling decisions when the metric ratio is close to 1.0, and what is the default tolerance?",
+      "cited_chunks": ["k8s-hpa-001_c0007"],
+      "claims": [
+        {
+          "claim_id": "dev3-fct-002-c1",
+          "claim_text": "The control plane skips any scaling action if the ratio is sufficiently close to 1.0 within a configurable tolerance.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-hpa-001_c0007",
+          "corpus_evidence": "Chunk states: 'The control plane skips any scaling action if the ratio is sufficiently close to 1.0 (within a configurable tolerance, 0.1 by default).'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-002-c2",
+          "claim_text": "The configurable tolerance for HorizontalPodAutoscaler scaling actions defaults to 0.1.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-hpa-001_c0007",
+          "corpus_evidence": "Chunk states: '...within a configurable tolerance, 0.1 by default'",
+          "reasoning": "Directly stated. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-002-c3",
+          "claim_text": "When targetAverageValue or targetAverageUtilization is specified, currentMetricValue is computed by taking the average across all Pods in the scale target.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-hpa-001_c0007",
+          "corpus_evidence": "Chunk states: 'When a targetAverageValue or targetAverageUtilization is specified, the currentMetricValue is computed by taking the average of the given metric across all Pods in the HorizontalPodAutoscaler's scale target.'",
+          "reasoning": "Near-verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-fct-003",
+      "category": "factual",
+      "question": "What permissions are granted by the default cluster-admin and admin ClusterRoles in Kubernetes when bound in a namespace or across a cluster?",
+      "cited_chunks": ["k8s-rbac-001_c0030"],
+      "claims": [
+        {
+          "claim_id": "dev3-fct-003-c1",
+          "claim_text": "The default ClusterRole cluster-admin allows super-user access to perform any action on any resource across all namespaces or within a namespace.",
+          "original_verdict": "accept",
+          "audit_verdict": "AMEND",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0030",
+          "corpus_evidence": "Chunk states: 'Allows super-user access to perform any action on any resource. When used in a ClusterRoleBinding, it gives full control over every resource in the cluster and in all namespaces. When used in a RoleBinding, it gives full control over every resource in the role binding's namespace, including the namespace itself.'",
+          "reasoning": "The claim conflates two distinct binding modes. When used as a ClusterRoleBinding it covers all namespaces; when used as a RoleBinding it covers only that namespace. The claim's phrasing 'across all namespaces or within a namespace' captures the distinction but omits the binding-type dependency, which is the mechanistic explanation. Minor imprecision; audited as AMEND.",
+          "suggested_revision": "The default ClusterRole cluster-admin allows super-user access to perform any action on any resource: when used in a ClusterRoleBinding it gives full control across all namespaces; when used in a RoleBinding it gives full control within the role binding's namespace only.",
+          "original_vs_audit": "DISAGREE — original ACCEPT; audit AMEND (minor imprecision)"
+        },
+        {
+          "claim_id": "dev3-fct-003-c2",
+          "claim_text": "When used in a RoleBinding, the admin ClusterRole allows read/write access to most resources in a namespace including creating roles and role bindings.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0030",
+          "corpus_evidence": "Chunk states: 'If used in a RoleBinding, allows read/write access to most resources in a namespace, including the ability to create roles and role bindings within the namespace.'",
+          "reasoning": "Near-verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-003-c3",
+          "claim_text": "The admin ClusterRole does not allow write access to resource quota or to the namespace itself.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0030",
+          "corpus_evidence": "Chunk states: 'This role does not allow write access to resource quota or to the namespace itself.'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-fct-004",
+      "category": "factual",
+      "question": "In Kubernetes, what are the specific purposes of the kube-public and kube-system namespaces, and why should users avoid the kube- prefix for new namespaces?",
+      "cited_chunks": ["k8s-ns-001_c0002"],
+      "claims": [
+        {
+          "claim_id": "dev3-fct-004-c1",
+          "claim_text": "The kube-public namespace is readable by all clients including those not authenticated, and is mostly reserved for cluster usage.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-ns-001_c0002",
+          "corpus_evidence": "Chunk states: 'This namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage...'",
+          "reasoning": "Near-verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-004-c2",
+          "claim_text": "The kube-system namespace is reserved for objects created by the Kubernetes system.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-ns-001_c0002",
+          "corpus_evidence": "Chunk states: 'The namespace for objects created by the Kubernetes system.'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-fct-004-c3",
+          "claim_text": "Users should avoid creating namespaces with the prefix kube- because it is reserved for Kubernetes system namespaces.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-ns-001_c0002",
+          "corpus_evidence": "Chunk states: 'Avoid creating namespaces with the prefix kube-, since it is reserved for Kubernetes system namespaces.'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-prc-001",
+      "category": "procedural",
+      "question": "What kubectl commands grant permissions in the admin ClusterRole to user bob within namespace acme, and grant cluster-admin across the entire cluster to user root?",
+      "cited_chunks": ["k8s-rbac-001_c0044"],
+      "claims": [
+        {
+          "claim_id": "dev3-prc-001-c1",
+          "claim_text": "The command kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme grants the admin ClusterRole to bob in namespace acme.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0044",
+          "corpus_evidence": "Chunk contains verbatim: 'kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme'",
+          "reasoning": "Command is reproduced verbatim. Context confirms it grants admin ClusterRole within namespace acme. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-prc-001-c2",
+          "claim_text": "The command kubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root grants cluster-admin permissions across the entire cluster to root.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0044",
+          "corpus_evidence": "Chunk contains verbatim: 'kubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root' under the description 'Across the entire cluster, grant the permissions in the cluster-admin ClusterRole to a user named root'",
+          "reasoning": "Verbatim command and matching contextual description. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-prc-002",
+      "category": "procedural",
+      "question": "In Docker Compose, what commands start services, stop and remove running services, view log output, and list services with current status?",
+      "cited_chunks": ["docker-compose-001_c0007"],
+      "claims": [
+        {
+          "claim_id": "dev3-prc-002-c1",
+          "claim_text": "The command docker compose up starts application services.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "docker-compose-001_c0007",
+          "corpus_evidence": "Chunk shows: '$ docker compose up' (start command is the section heading context)",
+          "reasoning": "Command present verbatim. The chunk's surrounding context makes clear it starts services. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-prc-002-c2",
+          "claim_text": "The command docker compose down stops and removes the running services.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "docker-compose-001_c0007",
+          "corpus_evidence": "Chunk states: 'To stop and remove the running services:' followed by '$ docker compose down'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-prc-002-c3",
+          "claim_text": "The command docker compose logs views logs of running containers, and docker compose ps lists services along with their current status.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "docker-compose-001_c0007",
+          "corpus_evidence": "Chunk states: 'you can view the logs with: $ docker compose logs' and 'To list all the services along with their current status: $ docker compose ps'",
+          "reasoning": "Both commands and their descriptions are verbatim from the chunk. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-dgn-001",
+      "category": "diagnostic",
+      "question": "When troubleshooting cluster issues, what command dumps cluster state, what node status indicates an unreachable node, and after what duration of this status are pods evicted?",
+      "cited_chunks": ["k8s-incident-001_c0001", "k8s-incident-001_c0002"],
+      "claims": [
+        {
+          "claim_id": "dev3-dgn-001-c1",
+          "claim_text": "The command kubectl cluster-info dump dumps current cluster state to stdout.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-incident-001_c0001",
+          "corpus_evidence": "Chunk shows '$ kubectl cluster-info dump' and it appears under debugging context. The 'to stdout' characterisation is implied by standard CLI behaviour; chunk does not contradict it.",
+          "reasoning": "Command is verbatim in the chunk. 'dumps to stdout' is standard kubectl behaviour not contradicted by the chunk. Supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-dgn-001-c2",
+          "claim_text": "A down or unreachable node displays events that show the node is NotReady.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-incident-001_c0001",
+          "corpus_evidence": "Chunk states: 'Notice the events that show the node is NotReady' in the context of a down/unreachable node. Chunk c0002 shows the NotReady status in kubectl output.",
+          "reasoning": "Directly stated. Fully supported across both cited chunks.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-dgn-001-c3",
+          "claim_text": "Pods are no longer running on a down node because they are evicted after five minutes of NotReady status.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-incident-001_c0001",
+          "corpus_evidence": "Chunk states: 'the pods are no longer running (they are evicted after five minutes of NotReady status)'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-dgn-002",
+      "category": "diagnostic",
+      "question": "In Kubernetes application troubleshooting, what does it mean when a Pod is stuck in Pending, and what resource conditions cause this state?",
+      "cited_chunks": ["k8s-incident-004_c0001"],
+      "claims": [
+        {
+          "claim_id": "dev3-dgn-002-c1",
+          "claim_text": "If a Pod is stuck in Pending it means that it can not be scheduled onto a node.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-incident-004_c0001",
+          "corpus_evidence": "Chunk states: 'If a Pod is stuck in Pending it means that it can not be scheduled onto a node.'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-dgn-002-c2",
+          "claim_text": "A Pod remains stuck in Pending generally because there are insufficient resources preventing scheduling, such as exhausted supply of CPU or Memory.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-incident-004_c0001",
+          "corpus_evidence": "Chunk states: 'Generally this is because there are insufficient resources of one type or another that prevent scheduling.' and 'You may have exhausted the supply of CPU or Memory in your cluster'",
+          "reasoning": "Near-verbatim composite. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-dgn-002-c3",
+          "claim_text": "There should be messages from the scheduler about why it can not schedule your pod.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-incident-004_c0001",
+          "corpus_evidence": "Chunk states: 'There should be messages from the scheduler about why it can not schedule your pod.'",
+          "reasoning": "Verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-mhp-001",
+      "category": "multi-hop",
+      "question": "In Kubernetes RBAC, how are permissions scoped within a namespace using Role, and how does a RoleBinding connect subjects to either a Role or a ClusterRole within that namespace?",
+      "cited_chunks": ["k8s-rbac-001_c0001", "k8s-rbac-001_c0006"],
+      "claims": [
+        {
+          "claim_id": "dev3-mhp-001-c1",
+          "claim_text": "An RBAC Role contains rules representing a set of permissions that are purely additive with no deny rules, always setting permissions within a particular namespace.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0001",
+          "corpus_evidence": "Chunk states: 'An RBAC Role or ClusterRole contains rules that represent a set of permissions. Permissions are purely additive (there are no deny rules). A Role always sets permissions within a particular namespace'",
+          "reasoning": "Near-verbatim composite from two consecutive sentences. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-mhp-001-c2",
+          "claim_text": "A RoleBinding grants permissions to subjects (such as kind: User name: jane) and specifies a roleRef to a Role or ClusterRole.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0006",
+          "corpus_evidence": "Chunk YAML shows subjects with 'kind: User name: jane' and roleRef specifying 'kind: Role or ClusterRole'. The comment 'roleRef specifies the binding to a Role / ClusterRole' is explicit.",
+          "reasoning": "Directly evidenced by the YAML and inline comments. Fully supported.",
+          "original_vs_audit": "AGREE"
+        },
+        {
+          "claim_id": "dev3-mhp-001-c3",
+          "claim_text": "A RoleBinding can reference a ClusterRole to grant permissions defined in that ClusterRole to resources inside the RoleBinding namespace.",
+          "original_verdict": "accept",
+          "audit_verdict": "ACCEPT",
+          "audit_label": "AI_ASSISTED_AUDIT",
+          "supporting_passage": "k8s-rbac-001_c0006",
+          "corpus_evidence": "Chunk states: 'A RoleBinding can also reference a ClusterRole to grant the permissions defined in that ClusterRole to resources inside the RoleBinding's namespace.'",
+          "reasoning": "Near-verbatim. Fully supported.",
+          "original_vs_audit": "AGREE"
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-una-001",
+      "category": "unanswerable",
+      "question": "What is the default duration for the spec.quantumEncryptionKeyRef field in a Kubernetes Secret specification?",
+      "cited_chunks": [],
+      "unanswerable_audit": {
+        "original_verdict": "accept_unanswerable",
+        "audit_verdict": "CONFIRM_UNANSWERABLE",
+        "audit_label": "AI_ASSISTED_AUDIT",
+        "corpus_evidence": "Exact-string search for 'quantumEncryptionKeyRef' across all 1,008 corpus chunks returns 0 occurrences.",
+        "reasoning": "The field is a fictitious ENTITY_SUBSTITUTE perturbation; it does not appear in any frozen corpus chunk. The question cannot be answered from this corpus.",
+        "limitation": "Exact-string absence does not fully establish semantic unanswerability. A human must confirm no semantically equivalent field answers the query.",
+        "original_vs_audit": "AGREE"
+      }
+    }
+  ],
+  "audit_summary": {
+    "total_claims": 26,
+    "accept": 25,
+    "amend": 1,
+    "reject": 0,
+    "disagree_with_original": 1,
+    "disagree_details": [
+      {
+        "claim_id": "dev3-fct-003-c1",
+        "original": "accept",
+        "audited": "AMEND",
+        "reason": "Claim omits the binding-type dependency (ClusterRoleBinding vs RoleBinding) that determines whether cluster-admin covers all namespaces or just one."
+      }
+    ],
+    "unanswerable_item": "CONFIRM_UNANSWERABLE (with stated limitation)",
+    "mu_status": "NOT_ESTABLISHED",
+    "gate_g3_status": "OPEN and UNFROZEN",
+    "note": "These are AI_ASSISTED_AUDIT verdicts only. They are corpus-grounded but not independent human annotations. They should be used by the researcher as a cross-reference when conducting the genuine independent sitting, not as replacements for it."
+  }
+}

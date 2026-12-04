@@ -180,7 +180,7 @@ class PerturbationGenerator(GeneratorBase):
             "source_passage_ids": [],
             "applicable_versions": src.get("applicable_versions", []),
             "valid_from": src.get("valid_from", ""),
-            "valid_to": src.get("valid_to", ""),
+            "valid_to": src.get("valid_to", None),
             "annotator_id": "PROGRAMMATIC",
             "adjudicator_id": None,
             "adjudication_notes": f"Programmatic perturbation of {src.get('item_id','?')} via {ptype}",

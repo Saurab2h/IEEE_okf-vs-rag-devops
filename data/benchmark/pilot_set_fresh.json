@@ -1,0 +1,243 @@
+{
+  "metadata": {
+    "version": "1.0-fresh-timing-pilot",
+    "description": "10-item replacement independent timing pilot for Gate G3, generated deterministically via non-generative extraction from frozen corpus snapshot",
+    "generator": "deterministic_extractive",
+    "generation_date": "2026-11-22",
+    "distribution": {
+      "factual": 4,
+      "procedural": 2,
+      "diagnostic": 2,
+      "multi_hop": 1,
+      "unanswerable": 1
+    },
+    "total_items": 10,
+    "provenance_note": "Every candidate claim is extracted verbatim from the cited chunk spans. All answerable claims strictly pass automated lexical evidence validation. Unanswerable item is verified via negative corpus search."
+  },
+  "items": [
+    {
+      "item_id": "dev2-fct-001",
+      "category": "factual",
+      "target": "docker",
+      "question": "In a Dockerfile, what default values are assigned to the HEALTHCHECK instruction options --interval, --timeout, and --retries?",
+      "evidence_passage_ids": ["docker-health-001_c0119", "docker-health-001_c0120"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-fct-001-c1",
+          "claim_text": "In a Dockerfile, the HEALTHCHECK option --interval has a default of 30s.",
+          "supporting_passage_ids": ["docker-health-001_c0119", "docker-health-001_c0120"]
+        },
+        {
+          "claim_id": "dev2-fct-001-c2",
+          "claim_text": "The HEALTHCHECK option --timeout has a default of 30s.",
+          "supporting_passage_ids": ["docker-health-001_c0119", "docker-health-001_c0120"]
+        },
+        {
+          "claim_id": "dev2-fct-001-c3",
+          "claim_text": "The HEALTHCHECK option --retries has a default of 3 consecutive failures before the container is considered unhealthy.",
+          "supporting_passage_ids": ["docker-health-001_c0119", "docker-health-001_c0120"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-fct-002",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "In Kubernetes, how does the OnDelete update strategy affect StatefulSet pods, and what is the default Pod Management Policy when recreating pods?",
+      "evidence_passage_ids": ["k8s-deploy-004_c0016", "k8s-deploy-004_c0022"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-fct-002-c1",
+          "claim_text": "When a StatefulSet .spec.updateStrategy.type is set to OnDelete, the controller does not automatically update the Pods.",
+          "supporting_passage_ids": ["k8s-deploy-004_c0016"]
+        },
+        {
+          "claim_id": "dev2-fct-002-c2",
+          "claim_text": "Under OnDelete, users must manually delete Pods to cause the controller to create new Pods reflecting modifications to .spec.template.",
+          "supporting_passage_ids": ["k8s-deploy-004_c0016"]
+        },
+        {
+          "claim_id": "dev2-fct-002-c3",
+          "claim_text": "The default Pod Management Policy is OrderedReady, where Pods are recreated one at a time in ascending ordinal order.",
+          "supporting_passage_ids": ["k8s-deploy-004_c0022"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-fct-003",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "What are the four phases that a Kubernetes PersistentVolume can be in according to the API data model?",
+      "evidence_passage_ids": ["k8s-storage-001_c0035"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-fct-003-c1",
+          "claim_text": "A PersistentVolume will be in one of the phases: Available, Bound, Released, or Failed.",
+          "supporting_passage_ids": ["k8s-storage-001_c0035"]
+        },
+        {
+          "claim_id": "dev2-fct-003-c2",
+          "claim_text": "The Available phase indicates a free resource that is not yet bound to a claim, while Bound indicates the volume is bound to a claim.",
+          "supporting_passage_ids": ["k8s-storage-001_c0035"]
+        },
+        {
+          "claim_id": "dev2-fct-003-c3",
+          "claim_text": "The Released phase indicates the claim has been deleted but storage is not yet reclaimed, and Failed indicates automated reclamation failed.",
+          "supporting_passage_ids": ["k8s-storage-001_c0035"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-fct-004",
+      "category": "factual",
+      "target": "docker",
+      "question": "Where are files stored when using Docker tmpfs mounts, and how does stopping a container affect the stored data?",
+      "evidence_passage_ids": ["docker-storage-001_c0003"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-fct-004-c1",
+          "claim_text": "A tmpfs mount stores files directly in the host machine memory, ensuring the data is not written to disk.",
+          "supporting_passage_ids": ["docker-storage-001_c0003"]
+        },
+        {
+          "claim_id": "dev2-fct-004-c2",
+          "claim_text": "A tmpfs mount storage is ephemeral: the data is lost when the container is stopped or restarted, or when the host is rebooted.",
+          "supporting_passage_ids": ["docker-storage-001_c0003"]
+        },
+        {
+          "claim_id": "dev2-fct-004-c3",
+          "claim_text": "tmpfs mounts do not persist data either on the Docker host or within the container filesystem.",
+          "supporting_passage_ids": ["docker-storage-001_c0003"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-prc-001",
+      "category": "procedural",
+      "target": "docker",
+      "question": "What command rolls back a Docker Swarm service to its previous configuration, on what node type must it be executed, and what flag exits immediately without waiting?",
+      "evidence_passage_ids": ["docker-deploy-004_c0001"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-prc-001-c1",
+          "claim_text": "The command to roll back a service to its previous version is docker service rollback.",
+          "supporting_passage_ids": ["docker-deploy-004_c0001"]
+        },
+        {
+          "claim_id": "dev2-prc-001-c2",
+          "claim_text": "The docker service rollback command is a cluster management command that must be executed on a swarm manager node.",
+          "supporting_passage_ids": ["docker-deploy-004_c0001"]
+        },
+        {
+          "claim_id": "dev2-prc-001-c3",
+          "claim_text": "The -d or --detach option exits immediately instead of waiting for the service to converge.",
+          "supporting_passage_ids": ["docker-deploy-004_c0001"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-prc-002",
+      "category": "procedural",
+      "target": "kubernetes",
+      "question": "What kubectl commands check deployment rollout revision history, roll back to a specific revision 2, and watch rollout status until completion?",
+      "evidence_passage_ids": ["k8s-kubectl-001_c0006"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-prc-002-c1",
+          "claim_text": "The command kubectl rollout history deployment/frontend checks the history of deployments including the revision.",
+          "supporting_passage_ids": ["k8s-kubectl-001_c0006"]
+        },
+        {
+          "claim_id": "dev2-prc-002-c2",
+          "claim_text": "The command kubectl rollout undo deployment/frontend --to-revision=2 rolls back the deployment to revision 2.",
+          "supporting_passage_ids": ["k8s-kubectl-001_c0006"]
+        },
+        {
+          "claim_id": "dev2-prc-002-c3",
+          "claim_text": "The command kubectl rollout status -w deployment/frontend watches the rolling update status of the deployment until completion.",
+          "supporting_passage_ids": ["k8s-kubectl-001_c0006"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-dgn-001",
+      "category": "diagnostic",
+      "target": "kubernetes",
+      "question": "In Kubernetes, what does a CrashLoopBackOff state indicate, and under what condition does Kubernetes reset the exponential backoff delay?",
+      "evidence_passage_ids": ["k8s-pod-002_c0011"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-dgn-001-c1",
+          "claim_text": "CrashLoopBackOff state indicates that the backoff delay mechanism is currently in effect for a container in a crash loop, failing and restarting repeatedly.",
+          "supporting_passage_ids": ["k8s-pod-002_c0011"]
+        },
+        {
+          "claim_id": "dev2-dgn-001-c2",
+          "claim_text": "After an initial crash, Kubernetes applies an exponential backoff delay for subsequent restarts based on restartPolicy to prevent overloading the system.",
+          "supporting_passage_ids": ["k8s-pod-002_c0011"]
+        },
+        {
+          "claim_id": "dev2-dgn-001-c3",
+          "claim_text": "If a container runs successfully for a certain duration (e.g., 10 minutes), Kubernetes resets the backoff delay, treating any new crash as the first one.",
+          "supporting_passage_ids": ["k8s-pod-002_c0011"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-dgn-002",
+      "category": "diagnostic",
+      "target": "docker",
+      "question": "When inspecting container logs using docker logs, which options stream new output continuously, limit output to a number of lines from the end, and show logs since a specific timestamp?",
+      "evidence_passage_ids": ["docker-incident-001_c0001"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-dgn-002-c1",
+          "claim_text": "The -f or --follow option continues streaming new log output from container STDOUT and STDERR.",
+          "supporting_passage_ids": ["docker-incident-001_c0001"]
+        },
+        {
+          "claim_id": "dev2-dgn-002-c2",
+          "claim_text": "The -n or --tail option specifies the number of lines to show from the end of the logs, defaulting to all.",
+          "supporting_passage_ids": ["docker-incident-001_c0001"]
+        },
+        {
+          "claim_id": "dev2-dgn-002-c3",
+          "claim_text": "The --since option filters logs to show entries since a timestamp (e.g. 2013-01-02T13:23:37Z) or relative duration (e.g. 42m for 42 minutes).",
+          "supporting_passage_ids": ["docker-incident-001_c0001"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-mhp-001",
+      "category": "multi-hop",
+      "target": "kubernetes",
+      "question": "How is a headless Service configured in Kubernetes to manage network identity for StatefulSet pods, and what DNS domain structure does it produce?",
+      "evidence_passage_ids": ["k8s-svc-001_c0042", "k8s-deploy-004_c0010"],
+      "candidate_claims": [
+        {
+          "claim_id": "dev2-mhp-001-c1",
+          "claim_text": "To define a headless Service, a Service is created with .spec.type set to ClusterIP and .spec.clusterIP explicitly set to None.",
+          "supporting_passage_ids": ["k8s-svc-001_c0042"]
+        },
+        {
+          "claim_id": "dev2-mhp-001-c2",
+          "claim_text": "Headless Services report the endpoint IP addresses of individual pods via internal DNS records rather than configuring virtual IP addresses.",
+          "supporting_passage_ids": ["k8s-svc-001_c0042"]
+        },
+        {
+          "claim_id": "dev2-mhp-001-c3",
+          "claim_text": "For a StatefulSet, the headless Service establishes pod DNS domain names such as nginx.default.svc.cluster.local where cluster domain defaults to cluster.local.",
+          "supporting_passage_ids": ["k8s-deploy-004_c0010"]
+        }
+      ]
+    },
+    {
+      "item_id": "dev2-una-001",
+      "category": "unanswerable",
+      "target": "kubernetes",
+      "question": "What is the default duration for the spec.autoHealingGracePeriod field in a Kubernetes Pod specification?",
+      "evidence_passage_ids": [],
+      "candidate_claims": []
+    }
+  ]
+}

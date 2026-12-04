@@ -1,0 +1,98 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\input{generated/macros.tex}
+
+\title{Curated Knowledge vs.\ Retrieval: A Measurement Study of OKF, RAG, and Hybrid Grounding for DevOps Assistants}
+
+\author{
+  \IEEEauthorblockN{Saurabh, Abhash, and Mannat}
+  \IEEEauthorblockA{Empirical Software Engineering Study (Pre-Registered Protocol v2.6)}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Software-engineering assistants increasingly rely on either retrieval-augmented generation (RAG) over raw documentation chunks or compiled markdown knowledge bundles such as the Operational Knowledge Format (OKF). Using a pre-registered empirical design over \NTestItems{} frozen Kubernetes and Docker test items (\NAnswerable{} answerable, \NUnanswerable{} unanswerable) and 40 typed documentation change events (120 probes), we compare six knowledge-access arms across two open-weight 3B model families (Llama~3.2~3B and Qwen~2.5~3B) judged by Mistral~7B. Contrary to the hypothesis that compiled OKF navigation improves accuracy or freshness, effort-matched enriched RAG (\textbf{Arm A+}) significantly outperforms OKF-only navigation (\textbf{Arm B}) on static claim recall (\LlamaAPlusVsBDelta{}~pp on Llama, \QwenAPlusVsBDelta{}~pp on Qwen; both $p_{\text{Holm}} < 10^{-6}$) and hybrid OKF vector retrieval (\textbf{Arm C}), while also exhibiting significantly lower post-change stale-answer rates under immediate refresh (\RQTwoLlamaDelta{}~pp on Llama, $p=\RQTwoLlamaP{}$; \RQTwoQwenDelta{}~pp on Qwen, $p=\RQTwoQwenP{}$). Arm~B further suffers from substantially higher over-refusal on answerable queries (\LlamaOverRefB{}\% vs.\ \LlamaOverRefAPlus{}\% on Llama; \QwenOverRefB{}\% vs.\ \QwenOverRefAPlus{}\% on Qwen) and incurs \RQFourSetupB{} setup tokens plus \RQFourChangeB{} tokens per change event. Both arms exhibit severe ``zombie knowledge'' persistence on deleted documentation (\RQFiveBZombieAPlus{}\% and \RQFiveBZombieB{}\% event-level failure). A blinded human audit of 27 sampled outputs validates our secondary LLM judge (\GTwelveLLMAgreePct{}\% agreement vs.\ \GTwelveMockAgreePct{}\% for lexical overlap) and reveals retrieval misses, over-refusals, and hallucinations as the dominant failure modes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Retrieval-Augmented Generation, Compiled Knowledge, Documentation Freshness, DevOps Assistants, Empirical Software Engineering
+\end{IEEEkeywords}
+
+\section{Introduction}
+Documentation-grounded DevOps assistants must answer operational queries accurately while adapting to frequent upstream changes in container and orchestration tooling. Recent work has explored both dynamic RAG freshness \cite{stalebench2025,hoh2025,fresco2026,versionrag2025} and curated or compiled knowledge stores \cite{agenkc2026,trainkb2026,writebackrag2026}. However, the trade-offs among static answer quality (RQ1), update propagation under typed changes (RQ2), compilation fidelity (RQ3), maintenance token economics (RQ4), and selective abstention or ``zombie knowledge'' after deletion (RQ5) have not been jointly measured under matched budgets and a pre-registered statistical plan.
+
+\section{Experimental Design}
+We evaluate six arms on a frozen corpus of 39 Kubernetes and Docker documents (1,008 chunks) and 39 compiled OKF v0.1 concept files:
+\begin{itemize}
+    \item \textbf{A0 (Closed-Book):} Zero retrieved evidence; measures parametric memorization floor.
+    \item \textbf{A (Vanilla RAG):} TF-IDF cosine retrieval over raw chunks ($k=4$, budget $1024$ tokens).
+    \item \textbf{A+ (Enriched RAG):} TF-IDF retrieval over chunks enriched with title, summary, and keyphrases ($k=6$, budget $2048$ tokens, tuned on \texttt{dev\_set.json}).
+    \item \textbf{B (OKF Navigation):} Symbolic traversal of \texttt{index.md} into \texttt{.okf.md} concept files without vector embeddings.
+    \item \textbf{B-plain (Plain Markdown Ablation):} Filename-overlap navigation without OKF frontmatter schemas.
+    \item \textbf{C (Hybrid OKF):} Vector retrieval directly over compiled OKF concept bodies.
+\end{itemize}
+All generation uses greedy decoding ($\text{temperature}=0.0$, $\text{seed}=42$) on \texttt{llama3.2:3b} and \texttt{qwen2.5:3b}, evaluated by \texttt{mistral:7b} (\texttt{LLMJudge}).
+
+\section{Results}
+
+\subsection{RQ1: Static Quality and Memorization Floor}
+Table~\ref{tab:rq1_static} and Fig.~\ref{fig:rq1} summarize static performance across all \NTestItems{} frozen items. Closed-book \textbf{A0} achieves \LlamaAZeroRec{}\% (Llama) and \QwenAZeroRec{}\% (Qwen), well below the 50\% contamination threshold. Table~\ref{tab:rq1_stats} reports the four pre-registered Holm-corrected McNemar contrasts ($n=94$): \textbf{A+} significantly outperforms \textbf{B} and \textbf{C} across both model families, while \textbf{A} vs.\ \textbf{A+} meets $\pm 10\text{ pp}$ equivalence on Qwen.
+
+\input{generated/table_rq1_static.tex}
+\input{generated/table_rq1_stats.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{generated/fig_rq1_claim_recall.pdf}
+    \caption{RQ1 static claim recall across all six experimental arms ($n=94$ answerable items).}
+    \label{fig:rq1}
+\end{figure}
+
+\subsection{RQ2 \& RQ5b: Freshness and Zombie Knowledge}
+Across $K=40$ typed change events (6 Add, 6 Modify, 15 Delete, 6 Contradict, 7 Version; 120 probes) under immediate refresh (Table~\ref{tab:rq2_freshness}, Fig.~\ref{fig:rq2}), \textbf{Arm A+} achieves significantly lower stale-answer rates than \textbf{Arm B} on both Llama (\RQTwoLlamaDelta{}~pp, $p=\RQTwoLlamaP{}$) and Qwen (\RQTwoQwenDelta{}~pp, $p=\RQTwoQwenP{}$). However, on the $n=15$ deletion events (RQ5b), \emph{both} arms fail to abstain consistently, exhibiting event-level zombie-knowledge rates of \RQFiveBZombieAPlus{}\% (A+) and \RQFiveBZombieB{}\% (B).
+
+\input{generated/table_rq2_freshness.tex}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{generated/fig_rq2_staleness.pdf}
+    \caption{RQ2 post-change stale-answer rates for Arm A+ vs.\ Arm B ($K=40$ events).}
+    \label{fig:rq2}
+\end{figure}
+
+\subsection{RQ3, RQ4, and RQ5a/RQ5c}
+Heuristic screening of \RQThreeTotalClaims{} extracted OKF claims flagged \RQThreeFlagged{} potential fidelity discrepancies; a 40-claim stratified human audit worksheet is exported and pending manual scoring. Under RQ4 token accounting (Fig.~\ref{fig:rq4}), OKF arms incur \RQFourSetupB{} setup tokens and \RQFourChangeB{} tokens per change event versus zero indexing-LLM tokens for TF-IDF RAG. On answerable queries (RQ5c), Arm~B over-refuses significantly more often than Arm~A+ on both Llama (\LlamaOverRefB{}\% vs.\ \LlamaOverRefAPlus{}\%) and Qwen (\QwenOverRefB{}\% vs.\ \QwenOverRefAPlus{}\%).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{generated/fig_rq4_breakeven.pdf}
+    \caption{RQ4 total token cost across query volume $Q$ at $N=40$ change events.}
+    \label{fig:rq4}
+\end{figure}
+
+\subsection{Gate G12 Blinded Human Review}
+Table~\ref{tab:g12_audit} summarizes the blinded Round~2 human audit ($n=27$). Human verdicts agreed with \texttt{LLMJudge} (\texttt{mistral:7b}) on \GTwelveLLMAgree{}/12 (\GTwelveLLMAgreePct{}\%) divergent items versus \GTwelveMockAgree{}/12 (\GTwelveMockAgreePct{}\%) for lexical overlap.
+
+\input{generated/table_g12_audit.tex}
+
+\section{Threats to Validity and Protocol Deviations}
+We transparently disclose all deviations recorded in \texttt{docs/deviations.md}:
+\begin{itemize}
+    \item \textbf{DEV-011 (Inter-Rater Reliability):} No independent human volunteer was available for Round~2 Tier~1 double annotation; $\kappa$ is therefore reported as not assessed rather than passing.
+    \item \textbf{DEV-012 (Benchmark Exclusion):} Item \texttt{test-mhp-016} was excluded prior to freezing due to an invalid Kubernetes Deployment selector-narrowing premise, leaving \NTestItems{} items (\NAnswerable{} $\ge 90$ power floor).
+    \item \textbf{DEV-013 / DEV-014 (G12 Redaction \& Round 2):} Echoed retriever header tags were minimally redacted and G12 was re-sampled ($seed=20261204$) to preserve strict blinding.
+    \item \textbf{Operational & Scope Notes:} One prediction (\texttt{test-pro-018}, Arm~C $\times$ Qwen) hit Ollama's token repeat limit and is scored as zero; RQ3 automated screening used heuristic lexical entailment pending human 40-claim scoring; retrieval used sublinear TF-IDF rather than dense neural embeddings.
+\end{itemize}
+
+\section{Conclusion}
+Under matched 3B open-weight models and DevOps documentation, effort-matched enriched RAG (\textbf{Arm A+}) outperforms symbolic OKF navigation (\textbf{Arm B}) and hybrid OKF (\textbf{Arm C}) on both static claim recall and post-change freshness, while avoiding OKF's compilation overhead and high over-refusal rate. Both paradigms remain vulnerable to zombie knowledge after documentation deletion, highlighting selective abstention on removed features as an open challenge.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

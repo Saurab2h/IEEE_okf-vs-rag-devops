@@ -1,0 +1,929 @@
+{
+  "gate": "RQ3",
+  "seed": 42,
+  "total_claims": 1961,
+  "total_flagged": 5,
+  "n_sample": 40,
+  "records": [
+    {
+      "audit_id": "FID-01",
+      "claim_id": "k8s-storage-001::c1811",
+      "concept_id": "k8s-storage-001",
+      "claim_text": "offer a variety of PersistentVolumes that differ in more ways than size and access",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-storage-001_c0000",
+          "text": "Persistent Volumes\n\nThis document describes persistent volumes in Kubernetes. Familiarity with\nvolumes, StorageClasses\nand VolumeAttributesClasses is suggested.\n\nIntroduction\n\nManaging storage is a distinct problem from managing compute instances.\nThe PersistentVolume subsystem provides an API for users and administrators\nthat abstracts details of how storage is provided from how it is consumed.\nT"
+        },
+        {
+          "passage_id": "k8s-storage-001_c0001",
+          "text": "A PersistentVolumeClaim (PVC) is a request for storage by a user. It is similar\nto a Pod. Pods consume node resources and PVCs consume PV resources. Pods can\nrequest specific levels of resources (CPU and Memory). Claims can request specific\nsize and access modes (e.g., they can be mounted ReadWriteOnce, ReadOnlyMany,\nReadWriteMany, or ReadWriteOncePod, see AccessModes).\n\nWhile PersistentVolumeClai"
+        },
+        {
+          "passage_id": "k8s-storage-001_c0002",
+          "text": "See the detailed walkthrough with working examples.\n\nLifecycle of a volume and claim\n\nPVs are resources in the cluster. PVCs are requests for those resources and also act\nas claim checks to the resource. The interaction between PVs and PVCs follows this lifecycle:\n\nProvisioning\n\nThere are two ways PVs may be provisioned: statically or dynamically.\n\nStatic\n\nA cluster administrator creates a number "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-02",
+      "claim_id": "k8s-rollback-004::c1753",
+      "concept_id": "k8s-rollback-004",
+      "claim_text": "If true, keep the managedFields when printing objects in JSON or YAML format.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-rollback-004_c0000",
+          "text": "kubectl rollout history\n\nView rollout history\n\nSynopsis\n\nView previous rollout revisions and configurations.\n\n```\nkubectl rollout history (TYPE NAME | TYPE/NAME) [flags]\n\n```\n\nExamples\n\n```\n  # View the rollout history of a deployment\n  kubectl rollout history deployment/abc\n  \n  # View the details of daemonset revision 3\n  kubectl rollout history daemonset/abc --revision=3\n\n```\n\nOptions\n\n--allow-"
+        },
+        {
+          "passage_id": "k8s-rollback-004_c0001",
+          "text": "help for history\n\n-k, --kustomize string\n\nProcess the kustomization directory. This flag can't be used together with -f or -R.\n\n-o, --output string\n\nOutput format. One of: (json, yaml, kyaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file).\n\n-R, --recursive\n\nProcess the directory used in -f, --filename recursively. Useful when you want to man"
+        },
+        {
+          "passage_id": "k8s-rollback-004_c0002",
+          "text": "--show-managed-fields\n\nIf true, keep the managedFields when printing objects in JSON or YAML format.\n\n--template string\n\nTemplate string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview].\n\nParent Options Inherited\n\n--as string\n\nUsername to impersonate for the operation. User could be"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-03",
+      "claim_id": "k8s-rollback-003::c1712",
+      "concept_id": "k8s-rollback-003",
+      "claim_text": "The name of the kubeconfig cluster to use",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-rollback-003_c0000",
+          "text": "kubectl rollout undo\n\nUndo a previous rollout\n\nSynopsis\n\nRoll back to a previous rollout.\n\n```\nkubectl rollout undo (TYPE NAME | TYPE/NAME) [flags]\n\n```\n\nExamples\n\n```\n  # Roll back to the previous deployment\n  kubectl rollout undo deployment/abc\n  \n  # Roll back to daemonset revision 3\n  kubectl rollout undo daemonset/abc --to-revision=3\n  \n  # Roll back to the previous deployment with dry-run\n  "
+        },
+        {
+          "passage_id": "k8s-rollback-003_c0001",
+          "text": "-f, --filename strings\n\nFilename, directory, or URL to files identifying the resource to get from a server.\n\n-h, --help\n\nhelp for undo\n\n-k, --kustomize string\n\nProcess the kustomization directory. This flag can't be used together with -f or -R.\n\n-o, --output string\n\nOutput format. One of: (json, yaml, kyaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, j"
+        },
+        {
+          "passage_id": "k8s-rollback-003_c0002",
+          "text": "--show-managed-fields\n\nIf true, keep the managedFields when printing objects in JSON or YAML format.\n\n--template string\n\nTemplate string or path to template file to use when -o=go-template, -o=go-template-file. The template format is golang templates [http://golang.org/pkg/text/template/#pkg-overview].\n\n--to-revision int\n\nThe revision to rollback to. Default to 0 (last revision).\n\nParent Options I"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-04",
+      "claim_id": "k8s-kubectl-001::c1190",
+      "concept_id": "k8s-kubectl-001",
+      "claim_text": "This page contains a list of commonly used kubectl commands and flags.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-kubectl-001_c0000",
+          "text": "kubectl Quick Reference\n\nThis page contains a list of commonly used kubectl commands and flags.\n\nNote:\nThese instructions are for Kubernetes v1.37. To check the version, use the kubectl version command.\n\nKubectl autocomplete\n\nBASH\n\n```\nsource <(kubectl completion bash) # set up autocomplete in bash into the current shell, bash-completion package should be installed first.\necho \"source <(kubectl co"
+        },
+        {
+          "passage_id": "k8s-kubectl-001_c0001",
+          "text": "FISH\n\nNote:\nRequires kubectl version 1.23 or above.\n\n```\necho 'kubectl completion fish | source' > ~/.config/fish/completions/kubectl.fish && source ~/.config/fish/completions/kubectl.fish\n\n```\n\nA note on --all-namespaces\n\nAppending --all-namespaces happens frequently enough that you should be aware of the shorthand for --all-namespaces:\n\nkubectl -A\n\nKubectl context and configuration\n\nSet which Ku"
+        },
+        {
+          "passage_id": "k8s-kubectl-001_c0002",
+          "text": "```\nkubectl config view # Show Merged kubeconfig settings.\n\n# use multiple kubeconfig files at the same time and view merged config\nKUBECONFIG=~/.kube/config:~/.kube/kubconfig2\n\nkubectl config view\n\n# Show merged kubeconfig settings and raw certificate data and exposed secrets\nkubectl config view --raw\n\n# get the password for the e2e user\nkubectl config view -o jsonpath='{.users[?(@.name == \"e2e\")"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-05",
+      "claim_id": "k8s-hpa-001::c0920",
+      "concept_id": "k8s-hpa-001",
+      "claim_text": "classDef pod fill:#9FC5E8,stroke:#1E1E1D,stroke-width:1px,color:#1E1E1D;",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-hpa-001_c0000",
+          "text": "Horizontal Pod Autoscaling\n\nIn Kubernetes, a HorizontalPodAutoscaler automatically updates a workload resource (such as\na Deployment or\nStatefulSet), with the\naim of automatically scaling capacity to match demand.\n\nHorizontal scaling means that the response to increased load is to deploy more\nPods.\nThis is different from vertical scaling, which for Kubernetes would mean\nassigning more resources (f"
+        },
+        {
+          "passage_id": "k8s-hpa-001_c0001",
+          "text": "Horizontal pod autoscaling does not apply to objects that can't be scaled (for example:\na DaemonSet.)\n\nThe HorizontalPodAutoscaler is implemented as a Kubernetes API resource and a\ncontroller.\nThe resource determines the behavior of the controller.\nThe horizontal pod autoscaling controller, running within the Kubernetes\ncontrol plane, periodically adjusts the\ndesired scale of its target (for examp"
+        },
+        {
+          "passage_id": "k8s-hpa-001_c0002",
+          "text": "There is walkthrough example of using\nhorizontal pod autoscaling.\n\nHow does a HorizontalPodAutoscaler work?\n\n```\n\ngraph BT\n\nhpa[HorizontalPodAutoscaler] --> scale[Scale]\n\nsubgraph rc[Deployment]\n    scale\nend\n\nscale -.-> pod1[Pod 1]\nscale -.-> pod2[Pod 2]\nscale -.-> pod3[Pod N]\n\nclassDef hpa fill:#D5A6BD,stroke:#1E1E1D,stroke-width:1px,color:#1E1E1D;\nclassDef rc fill:#F9CB9C,stroke:#1E1E1D,stroke-"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-06",
+      "claim_id": "docker-incident-002::c0322",
+      "concept_id": "docker-incident-002",
+      "claim_text": "scoped events are only seen on the node they take place on, and Swarm scoped",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-incident-002_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-incident-002_c0001",
+          "text": "Usagedocker system events [OPTIONS]\n\nAliases\n\nAn alias is a short or memorable alternative for a longer command.\n\ndocker events\n\nDescription\n\nUse docker events to get real-time events from the server. These events differ\nper Docker object type. Different event types have different scopes. Local\nscoped events are only seen on the node they take place on, and Swarm scoped\nevents are seen on all mana"
+        },
+        {
+          "passage_id": "docker-incident-002_c0002",
+          "text": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins report the following events:\n\nenable\n\ndisable\n\ninstall\n\nremove\n\nVolumes\n\nDocker volumes report the following events:\n\ncreate\n\ndestroy\n\nmount\n\nunmount\n\nNetworks\n\nDocker networks report the following events:\n\ncreate\n\nconnect\n\ndestroy\n\ndisconnect\n\nremove\n\nDaemons\n\nDocker daemons report the following events:\n\nreload\n\nServices\n"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-07",
+      "claim_id": "k8s-ns-001::c1354",
+      "concept_id": "k8s-ns-001",
+      "claim_text": "multiple namespaces such as Development, Staging and Production. If you want to reach",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-ns-001_c0000",
+          "text": "Namespaces\n\nIn Kubernetes, namespaces provide a mechanism for isolating groups of resources within a single cluster. Names of resources need to be unique within a namespace, but not across namespaces. Namespace-based scoping is applicable only for namespaced objects (e.g. Deployments, Services, etc.) and not for cluster-wide objects (e.g. StorageClass, Nodes, PersistentVolumes, etc.).\n\nWhen to Use"
+        },
+        {
+          "passage_id": "k8s-ns-001_c0001",
+          "text": "Namespaces are a way to divide cluster resources between multiple users (via resource quota).\n\nIt is not necessary to use multiple namespaces to separate slightly different\nresources, such as different versions of the same software: use\nlabels to distinguish\nresources within the same namespace.\n\nNote:\nFor a production cluster, consider not using the default namespace. Instead, make other namespace"
+        },
+        {
+          "passage_id": "k8s-ns-001_c0002",
+          "text": "kube-public\n\nThis namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\nkube-system\n\nThe namespace for objects created by the Kubernetes system.\n\nWorki"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-08",
+      "claim_id": "docker-incident-002::c0345",
+      "concept_id": "docker-incident-002",
+      "claim_text": "timestamps enter seconds[.nanoseconds], where seconds is the number of seconds",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-incident-002_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-incident-002_c0001",
+          "text": "Usagedocker system events [OPTIONS]\n\nAliases\n\nAn alias is a short or memorable alternative for a longer command.\n\ndocker events\n\nDescription\n\nUse docker events to get real-time events from the server. These events differ\nper Docker object type. Different event types have different scopes. Local\nscoped events are only seen on the node they take place on, and Swarm scoped\nevents are seen on all mana"
+        },
+        {
+          "passage_id": "docker-incident-002_c0002",
+          "text": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins report the following events:\n\nenable\n\ndisable\n\ninstall\n\nremove\n\nVolumes\n\nDocker volumes report the following events:\n\ncreate\n\ndestroy\n\nmount\n\nunmount\n\nNetworks\n\nDocker networks report the following events:\n\ncreate\n\nconnect\n\ndestroy\n\ndisconnect\n\nremove\n\nDaemons\n\nDocker daemons report the following events:\n\nreload\n\nServices\n"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-09",
+      "claim_id": "docker-deploy-003::c0157",
+      "concept_id": "docker-deploy-003",
+      "claim_text": "Force update even if no changes require it",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-deploy-003_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-deploy-003_c0001",
+          "text": "Normally, updating a service will only cause the service's tasks to be replaced with new ones if a change to the\nservice requires recreating the tasks for it to take effect. For example, only changing the\n--update-parallelism setting will not recreate the tasks, because the individual tasks are not affected by this\nsetting. However, the --force flag will cause the tasks to be recreated anyway. Thi"
+        },
+        {
+          "passage_id": "docker-deploy-003_c0002",
+          "text": "--config-rmAPI 1.30+\nRemove a configuration file\n\n--constraint-addAdd or update a placement constraint\n\n--constraint-rmRemove a constraint\n\n--container-label-addAdd or update a container label\n\n--container-label-rmRemove a container label by its key\n\n--credential-specAPI 1.29+\nCredential spec for managed service account (Windows only)\n\n-d, --detachAPI 1.29+\nExit immediately instead of waiting for "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-10",
+      "claim_id": "docker-storage-001::c0547",
+      "concept_id": "docker-storage-001",
+      "claim_text": "assets across containers running different images. Image mounts require the",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-storage-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-storage-001_c0001",
+          "text": "Daemon storage backends (containerd image store and\nstorage drivers): How the daemon stores image layers and container\nwritable layers on disk.\n\nThis page focuses on container data persistence. For information about how\nDocker stores images and container layers, see\ncontainerd image store or Storage drivers.\n\nContainer layer basics\n\nBy default all files created inside a container are stored on a w"
+        },
+        {
+          "passage_id": "docker-storage-001_c0002",
+          "text": "Volume mounts\n\nBind mounts\n\ntmpfs mounts\n\nImage mounts\n\nNamed pipes\n\nNo matter which type of mount you choose to use, the data looks the same from\nwithin the container. It is exposed as either a directory or an individual file\nin the container's filesystem.\n\nVolume mounts\n\nVolumes are persistent storage mechanisms managed by the Docker daemon. They\nretain data even after the containers using them "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-11",
+      "claim_id": "k8s-svc-001::c1898",
+      "concept_id": "k8s-svc-001",
+      "claim_text": "mechanisms to find the target it wants to connect to.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-svc-001_c0000",
+          "text": "Service\n\nExpose an application running in your cluster behind a single outward-facing endpoint, even when the workload is split across multiple backends.\n\nIn Kubernetes, a Service is a method for exposing a network application that is running as one or more\nPods in your cluster.\n\nA key aim of Services in Kubernetes is that you don't need to modify your existing\napplication to use an unfamiliar ser"
+        },
+        {
+          "passage_id": "k8s-svc-001_c0001",
+          "text": "If you use a Deployment to run your app,\nthat Deployment can create and destroy Pods dynamically. From one moment to the next,\nyou don't know how many of those Pods are working and healthy; you might not even know\nwhat those healthy Pods are named.\nKubernetes Pods are created and destroyed\nto match the desired state of your cluster. Pods are ephemeral resources (you should not\nexpect that an indiv"
+        },
+        {
+          "passage_id": "k8s-svc-001_c0002",
+          "text": "Enter Services.\n\nServices in Kubernetes\n\nThe Service API, part of Kubernetes, is an abstraction to help you expose groups of\nPods over a network. Each Service object defines a logical set of endpoints (usually\nthese endpoints are Pods) along with a policy about how to make those pods accessible.\n\nFor example, consider a stateless image-processing backend which is running with\n3 replicas. Those rep"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-12",
+      "claim_id": "k8s-rollback-001::c1623",
+      "concept_id": "k8s-rollback-001",
+      "claim_text": "NAME               READY   UP-TO-DATE   AVAILABLE   AGE",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0000",
+          "text": "Deployments\n\nA Deployment manages a set of Pods to run an application workload, usually one that doesn't maintain state.\n\nA Deployment provides declarative updates for Pods and\nReplicaSets.\n\nYou describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate. You can define Deployments to create new ReplicaSets, or to remov"
+        },
+        {
+          "passage_id": "k8s-rollback-001_c0001",
+          "text": "Declare the new state of the Pods by updating the PodTemplateSpec of the Deployment. A new ReplicaSet is created, and the Deployment gradually scales it up while scaling down the old ReplicaSet, ensuring Pods are replaced at a controlled rate. Each new ReplicaSet updates the revision of the Deployment.\n\nRollback to an earlier Deployment revision if the current state of the Deployment is not stable"
+        },
+        {
+          "passage_id": "k8s-rollback-001_c0002",
+          "text": "The following is an example of a Deployment. It creates a ReplicaSet to bring up three nginx Pods:\n\ncontrollers/nginx-deployment.yaml\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: nginx-deployment\n  labels:\n    app: nginx\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: nginx\n  template:\n    metadata:\n      labels:\n        app: nginx\n    spec:\n      containers:\n      - nam"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-13",
+      "claim_id": "docker-incident-003::c0367",
+      "concept_id": "docker-incident-003",
+      "claim_text": "Docker Troubleshooting Guide operational reference and configuration parameters.",
+      "auditor_flag": 1,
+      "source_evidence": [
+        {
+          "passage_id": "docker-incident-003_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-incident-003_c0001",
+          "text": "Daemon\n\nUnable to connect to the Docker daemon\n\n```\nCannot connect to the Docker daemon. Is 'docker daemon' running on this host?\n```\n\nThis error may indicate:\n\nThe Docker daemon isn't running on your system. Start the daemon and try\nrunning the command again.\n\nYour Docker client is attempting to connect to a Docker daemon on a different\nhost, and that host is unreachable.\n\nCheck whether Docker is"
+        },
+        {
+          "passage_id": "docker-incident-003_c0002",
+          "text": "To see which host your client is connecting to, check the value of the\nDOCKER_HOST variable in your environment.\n\n```\n$ env | grep DOCKER_HOST\n\n```\n\nIf this command returns a value, the Docker client is set to connect to a Docker\ndaemon running on that host. If it's unset, the Docker client is set to connect\nto the Docker daemon running on the local host. If it's set in error, use the\nfollowing co"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-14",
+      "claim_id": "docker-deploy-003::c0154",
+      "concept_id": "docker-deploy-003",
+      "claim_text": "env-addAdd or update an environment variable",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-deploy-003_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-deploy-003_c0001",
+          "text": "Normally, updating a service will only cause the service's tasks to be replaced with new ones if a change to the\nservice requires recreating the tasks for it to take effect. For example, only changing the\n--update-parallelism setting will not recreate the tasks, because the individual tasks are not affected by this\nsetting. However, the --force flag will cause the tasks to be recreated anyway. Thi"
+        },
+        {
+          "passage_id": "docker-deploy-003_c0002",
+          "text": "--config-rmAPI 1.30+\nRemove a configuration file\n\n--constraint-addAdd or update a placement constraint\n\n--constraint-rmRemove a constraint\n\n--container-label-addAdd or update a container label\n\n--container-label-rmRemove a container label by its key\n\n--credential-specAPI 1.29+\nCredential spec for managed service account (Windows only)\n\n-d, --detachAPI 1.29+\nExit immediately instead of waiting for "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-15",
+      "claim_id": "docker-storage-001::c0525",
+      "concept_id": "docker-storage-001",
+      "claim_text": "result in the volume or its data breaking in unexpected ways.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-storage-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-storage-001_c0001",
+          "text": "Daemon storage backends (containerd image store and\nstorage drivers): How the daemon stores image layers and container\nwritable layers on disk.\n\nThis page focuses on container data persistence. For information about how\nDocker stores images and container layers, see\ncontainerd image store or Storage drivers.\n\nContainer layer basics\n\nBy default all files created inside a container are stored on a w"
+        },
+        {
+          "passage_id": "docker-storage-001_c0002",
+          "text": "Volume mounts\n\nBind mounts\n\ntmpfs mounts\n\nImage mounts\n\nNamed pipes\n\nNo matter which type of mount you choose to use, the data looks the same from\nwithin the container. It is exposed as either a directory or an individual file\nin the container's filesystem.\n\nVolume mounts\n\nVolumes are persistent storage mechanisms managed by the Docker daemon. They\nretain data even after the containers using them "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-16",
+      "claim_id": "docker-deploy-004::c0197",
+      "concept_id": "docker-deploy-004",
+      "claim_text": "Use the docker service rollback command to roll back to the previous version",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-deploy-004_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-deploy-004_c0001",
+          "text": "Swarm\nThis command works with the Swarm orchestrator.\n\nDescription\n\nRoll back a specified service to its previous version from the swarm.\n\nNote\n\nThis is a cluster management command, and must be executed on a swarm\nmanager node. To learn about managers and workers, refer to the\nSwarm mode section in the\ndocumentation.\n\nOptions\n\nOptionDefaultDescription\n\n-d, --detachAPI 1.29+\nExit immediately inste"
+        },
+        {
+          "passage_id": "docker-deploy-004_c0002",
+          "text": "Create a service with a single replica:\n\n```\n$ docker service create --name my-service -p 8080:80 nginx:alpine\n\n```\n\nConfirm that the service is running with a single replica:\n\n```\n$ docker service ls\n\nID                  NAME                MODE                REPLICAS            IMAGE               PORTS\nxbw728mf6q0d        my-service          replicated          1/1                 nginx:alpine"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-17",
+      "claim_id": "docker-compose-002::c0043",
+      "concept_id": "docker-compose-002",
+      "claim_text": "The Compose Specification on Docker Docs is the Docker Compose implementation. If you wish to implement your own version of the Compose Specification, see the Compose Specification repository.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-compose-002_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-compose-002_c0001",
+          "text": "Legacy versions 2.x and 3.x of the Compose file format were merged into the Compose Specification. It is implemented in versions 1.27.0 and above (also known as Compose v2) of the Docker Compose CLI.\n\nThe Compose Specification on Docker Docs is the Docker Compose implementation. If you wish to implement your own version of the Compose Specification, see the Compose Specification repository.\n\nUse t"
+        },
+        {
+          "passage_id": "docker-compose-002_c0002",
+          "text": "Find all networks attributes for Compose.\n\nVolumes top-level element\n\nExplore all volumes attributes for Compose.\n\nConfigs top-level element\n\nFind out about configs in Compose.\n\nSecrets top-level element\n\nLearn about secrets in Compose.\n\nAsk a question about Docker\n\nAsk Docker"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-18",
+      "claim_id": "k8s-deploy-005::c0848",
+      "concept_id": "k8s-deploy-005",
+      "claim_text": "Kubernetes DaemonSet operational reference and configuration parameters.",
+      "auditor_flag": 1,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-deploy-005_c0000",
+          "text": "DaemonSet\n\nA DaemonSet defines Pods that provide node-local facilities. These might be fundamental to the operation of your cluster, such as a networking helper tool, or be part of an add-on.\n\nA DaemonSet ensures that all (or some) Nodes run a copy of a Pod. As nodes are added to the\ncluster, Pods are added to them. As nodes are removed from the cluster, those Pods are garbage\ncollected. Deleting "
+        },
+        {
+          "passage_id": "k8s-deploy-005_c0001",
+          "text": "Writing a DaemonSet Spec\n\nCreate a DaemonSet\n\nYou can describe a DaemonSet in a YAML file. For example, the daemonset.yaml file below\ndescribes a DaemonSet that runs the fluentd-elasticsearch Docker image:\n\ncontrollers/daemonset.yaml"
+        },
+        {
+          "passage_id": "k8s-deploy-005_c0002",
+          "text": "controllers/daemonset.yaml\n\n```\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: fluentd-elasticsearch\n  namespace: kube-system\n  labels:\n    k8s-app: fluentd-logging\nspec:\n  selector:\n    matchLabels:\n      name: fluentd-elasticsearch\n  template:\n    metadata:\n      labels:\n        name: fluentd-elasticsearch\n    spec:\n      tolerations:\n      # these tolerations are to have the daemonset ru"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-19",
+      "claim_id": "docker-deploy-002::c0098",
+      "concept_id": "docker-deploy-002",
+      "claim_text": "This is a cluster management command, and must be executed on a swarm",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-deploy-002_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-deploy-002_c0001",
+          "text": "Swarm\nThis command works with the Swarm orchestrator.\n\nDescription\n\nCreate and update a stack from a compose file on the swarm.\n\nNote\n\nThis is a cluster management command, and must be executed on a swarm\nmanager node. To learn about managers and workers, refer to the\nSwarm mode section in the\ndocumentation.\n\nOptions\n\nOptionDefaultDescription\n\n-c, --compose-fileAPI 1.25+\nPath to a Compose file, or"
+        },
+        {
+          "passage_id": "docker-deploy-002_c0002",
+          "text": "Examples\n\nCompose file (--compose-file)\n\nThe deploy command supports Compose file version 3.0 and above.\n\n```\n$ docker stack deploy --compose-file docker-compose.yml vossibility\n\nIgnoring unsupported options: links\n\nCreating network vossibility_vossibility\nCreating network vossibility_default\nCreating service vossibility_nsqd\nCreating service vossibility_logstash\nCreating service vossibility_elast"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-20",
+      "claim_id": "k8s-storage-001::c1820",
+      "concept_id": "k8s-storage-001",
+      "claim_text": "real storage, which is available for use by cluster users. They exist in the",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-storage-001_c0000",
+          "text": "Persistent Volumes\n\nThis document describes persistent volumes in Kubernetes. Familiarity with\nvolumes, StorageClasses\nand VolumeAttributesClasses is suggested.\n\nIntroduction\n\nManaging storage is a distinct problem from managing compute instances.\nThe PersistentVolume subsystem provides an API for users and administrators\nthat abstracts details of how storage is provided from how it is consumed.\nT"
+        },
+        {
+          "passage_id": "k8s-storage-001_c0001",
+          "text": "A PersistentVolumeClaim (PVC) is a request for storage by a user. It is similar\nto a Pod. Pods consume node resources and PVCs consume PV resources. Pods can\nrequest specific levels of resources (CPU and Memory). Claims can request specific\nsize and access modes (e.g., they can be mounted ReadWriteOnce, ReadOnlyMany,\nReadWriteMany, or ReadWriteOncePod, see AccessModes).\n\nWhile PersistentVolumeClai"
+        },
+        {
+          "passage_id": "k8s-storage-001_c0002",
+          "text": "See the detailed walkthrough with working examples.\n\nLifecycle of a volume and claim\n\nPVs are resources in the cluster. PVCs are requests for those resources and also act\nas claim checks to the resource. The interaction between PVs and PVCs follows this lifecycle:\n\nProvisioning\n\nThere are two ways PVs may be provisioned: statically or dynamically.\n\nStatic\n\nA cluster administrator creates a number "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-21",
+      "claim_id": "k8s-rbac-001::c1540",
+      "concept_id": "k8s-rbac-001",
+      "claim_text": "RoleBinding and ClusterRoleBinding. You can describe or amend the RBAC",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-rbac-001_c0000",
+          "text": "Using RBAC Authorization\n\nRole-based access control (RBAC) is a method of regulating access to computer or\nnetwork resources based on the roles of individual users within your organization.\n\nRBAC authorization uses the rbac.authorization.k8s.io\nAPI group to drive authorization\ndecisions, allowing you to dynamically configure policies through the Kubernetes API.\n\nTo enable RBAC, start the API serve"
+        },
+        {
+          "passage_id": "k8s-rbac-001_c0001",
+          "text": "```\nkube-apiserver --authorization-mode=...,RBAC --other-options --more-options\n\n```\n\nAPI objects\n\nThe RBAC API declares four kinds of Kubernetes object: Role, ClusterRole,\nRoleBinding and ClusterRoleBinding. You can describe or amend the RBAC\nobjects\nusing tools such as kubectl, just like any other Kubernetes object.\n\nCaution:\nThese objects, by design, impose access restrictions. If you are makin"
+        },
+        {
+          "passage_id": "k8s-rbac-001_c0002",
+          "text": "A Role always sets permissions within a particular namespace;\nwhen you create a Role, you have to specify the namespace it belongs in.\n\nClusterRole, by contrast, is a non-namespaced resource. The resources have different names (Role\nand ClusterRole) because a Kubernetes object always has to be either namespaced or not namespaced;\nit can't be both.\n\nClusterRoles have several uses. You can use a Clu"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-22",
+      "claim_id": "k8s-deploy-003::c0789",
+      "concept_id": "k8s-deploy-003",
+      "claim_text": "you require custom update orchestration or don't require updates at all.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-deploy-003_c0000",
+          "text": "ReplicaSet\n\nA ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time. Usually, you define a Deployment and let that Deployment manage ReplicaSets automatically.\n\nA ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time. As such, it is often\nused to guarantee the availability of a specified number of identical Pods.\n\nHow a Repl"
+        },
+        {
+          "passage_id": "k8s-deploy-003_c0001",
+          "text": "A ReplicaSet is linked to its Pods via the Pods' metadata.ownerReferences\nfield, which specifies what resource the current object is owned by. All Pods acquired by a ReplicaSet have their owning\nReplicaSet's identifying information within their ownerReferences field. It's through this link that the ReplicaSet\nknows of the state of the Pods it is maintaining and plans accordingly.\n\nA ReplicaSet ide"
+        },
+        {
+          "passage_id": "k8s-deploy-003_c0002",
+          "text": "When to use a ReplicaSet\n\nA ReplicaSet ensures that a specified number of pod replicas are running at any given\ntime. However, a Deployment is a higher-level concept that manages ReplicaSets and\nprovides declarative updates to Pods along with a lot of other useful features.\nTherefore, we recommend using Deployments instead of directly using ReplicaSets, unless\nyou require custom update orchestrati"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-23",
+      "claim_id": "k8s-deploy-002::c0714",
+      "concept_id": "k8s-deploy-002",
+      "claim_text": "Kubernetes Rolling Update Strategy operational reference and configuration parameters.",
+      "auditor_flag": 1,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-deploy-002_c0000",
+          "text": "Performing a Rolling Update\n\nObjectives\n\nPerform a rolling update using kubectl.\n\nBefore you begin\n\nThe shell commands in this tutorial use POSIX shell syntax, which is supported by\nthe default shells on most Linux and macOS systems (for example, bash, zsh, or sh).\nWindows users must use a POSIX-compatible shell such as\nWindows Subsystem for Linux (WSL)\nor Git Bash to run the commands as written.\n"
+        },
+        {
+          "passage_id": "k8s-deploy-002_c0001",
+          "text": "Rolling updates allow Deployments' update to take place with zero downtime by\nincrementally updating Pods instances with new ones.\n\nUsers expect applications to be available all the time, and developers are expected\nto deploy new versions of them several times a day. In Kubernetes this is done with\nrolling updates. A rolling update allows a Deployment update to take place with\nzero downtime. It do"
+        },
+        {
+          "passage_id": "k8s-deploy-002_c0002",
+          "text": "In the previous module we scaled our application to run multiple instances. This\nis a requirement for performing updates without affecting application availability.\nBy default, the maximum number of Pods that can be unavailable during the update\nand the maximum number of new Pods that can be created, is one. Both options can\nbe configured to either numbers or percentages (of Pods). In Kubernetes, "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-24",
+      "claim_id": "docker-health-001::c0216",
+      "concept_id": "docker-health-001",
+      "claim_text": "better answer quality, start a new thread.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-health-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-health-001_c0001",
+          "text": "InstructionDescription\n\nADDAdd local or remote files and directories.\n\nARGUse build-time variables.\n\nCMDSpecify default commands.\n\nCOPYCopy files and directories.\n\nENTRYPOINTSpecify default executable.\n\nENVSet environment variables.\n\nEXPOSEDescribe which ports your application is listening on.\n\nFROMCreate a new build stage from a base image.\n\nHEALTHCHECKCheck a container's health on startup.\n\nLABE"
+        },
+        {
+          "passage_id": "docker-health-001_c0002",
+          "text": "The instruction is not case-sensitive. However, convention is for them to\nbe UPPERCASE to distinguish them from arguments more easily.\n\nDocker runs instructions in a Dockerfile in order. A Dockerfile must\nbegin with a FROM instruction. This may be after parser\ndirectives, comments, and globally scoped\nARGs. The FROM instruction specifies the base\nimage from which you are\nbuilding. FROM may only be"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-25",
+      "claim_id": "k8s-deploy-003::c0796",
+      "concept_id": "k8s-deploy-003",
+      "claim_text": "You can then get the current ReplicaSets deployed:",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-deploy-003_c0000",
+          "text": "ReplicaSet\n\nA ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time. Usually, you define a Deployment and let that Deployment manage ReplicaSets automatically.\n\nA ReplicaSet's purpose is to maintain a stable set of replica Pods running at any given time. As such, it is often\nused to guarantee the availability of a specified number of identical Pods.\n\nHow a Repl"
+        },
+        {
+          "passage_id": "k8s-deploy-003_c0001",
+          "text": "A ReplicaSet is linked to its Pods via the Pods' metadata.ownerReferences\nfield, which specifies what resource the current object is owned by. All Pods acquired by a ReplicaSet have their owning\nReplicaSet's identifying information within their ownerReferences field. It's through this link that the ReplicaSet\nknows of the state of the Pods it is maintaining and plans accordingly.\n\nA ReplicaSet ide"
+        },
+        {
+          "passage_id": "k8s-deploy-003_c0002",
+          "text": "When to use a ReplicaSet\n\nA ReplicaSet ensures that a specified number of pod replicas are running at any given\ntime. However, a Deployment is a higher-level concept that manages ReplicaSets and\nprovides declarative updates to Pods along with a lot of other useful features.\nTherefore, we recommend using Deployments instead of directly using ReplicaSets, unless\nyou require custom update orchestrati"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-26",
+      "claim_id": "docker-incident-001::c0298",
+      "concept_id": "docker-incident-001",
+      "claim_text": "a given date. You can specify the date as an RFC 3339 date, a UNIX",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-incident-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-incident-001_c0001",
+          "text": "For more information about selecting and configuring logging drivers, refer to\nConfigure logging drivers.\n\nOptions\n\nOptionDefaultDescription\n\n--detailsShow extra details provided to logs\n\n-f, --followFollow log output\n\n--sinceShow logs since timestamp (e.g. 2013-01-02T13:23:37Z) or relative (e.g. 42m for 42 minutes)\n\n-n, --tailallNumber of lines to show from the end of the logs\n\n-t, --timestampsSh"
+        },
+        {
+          "passage_id": "docker-incident-001_c0002",
+          "text": "Retrieve logs with timestamps (-t, --timestamps)\n\nThe docker logs --timestamps command will add an RFC3339Nano timestamp\n, for example 2014-09-16T06:17:46.000000000Z, to each\nlog entry. To ensure that the timestamps are aligned the\nnano-second part of the timestamp will be padded with zero when necessary.\n\nRetrieve logs with additional attributes (--details)\n\nThe docker logs --details command will"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-27",
+      "claim_id": "docker-incident-003::c0404",
+      "concept_id": "docker-incident-003",
+      "claim_text": "with flags, you may need to adjust your flags or the daemon.json to remove the",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-incident-003_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-incident-003_c0001",
+          "text": "Daemon\n\nUnable to connect to the Docker daemon\n\n```\nCannot connect to the Docker daemon. Is 'docker daemon' running on this host?\n```\n\nThis error may indicate:\n\nThe Docker daemon isn't running on your system. Start the daemon and try\nrunning the command again.\n\nYour Docker client is attempting to connect to a Docker daemon on a different\nhost, and that host is unreachable.\n\nCheck whether Docker is"
+        },
+        {
+          "passage_id": "docker-incident-003_c0002",
+          "text": "To see which host your client is connecting to, check the value of the\nDOCKER_HOST variable in your environment.\n\n```\n$ env | grep DOCKER_HOST\n\n```\n\nIf this command returns a value, the Docker client is set to connect to a Docker\ndaemon running on that host. If it's unset, the Docker client is set to connect\nto the Docker daemon running on the local host. If it's set in error, use the\nfollowing co"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-28",
+      "claim_id": "k8s-rollback-001::c1622",
+      "concept_id": "k8s-rollback-001",
+      "claim_text": "nginx-deployment   0/3     0            0           1s",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-rollback-001_c0000",
+          "text": "Deployments\n\nA Deployment manages a set of Pods to run an application workload, usually one that doesn't maintain state.\n\nA Deployment provides declarative updates for Pods and\nReplicaSets.\n\nYou describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate. You can define Deployments to create new ReplicaSets, or to remov"
+        },
+        {
+          "passage_id": "k8s-rollback-001_c0001",
+          "text": "Declare the new state of the Pods by updating the PodTemplateSpec of the Deployment. A new ReplicaSet is created, and the Deployment gradually scales it up while scaling down the old ReplicaSet, ensuring Pods are replaced at a controlled rate. Each new ReplicaSet updates the revision of the Deployment.\n\nRollback to an earlier Deployment revision if the current state of the Deployment is not stable"
+        },
+        {
+          "passage_id": "k8s-rollback-001_c0002",
+          "text": "The following is an example of a Deployment. It creates a ReplicaSet to bring up three nginx Pods:\n\ncontrollers/nginx-deployment.yaml\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: nginx-deployment\n  labels:\n    app: nginx\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: nginx\n  template:\n    metadata:\n      labels:\n        app: nginx\n    spec:\n      containers:\n      - nam"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-29",
+      "claim_id": "k8s-ns-001::c1351",
+      "concept_id": "k8s-ns-001",
+      "claim_text": "This entry is of the form <service-name>.<namespace-name>.svc.cluster.local, which means",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-ns-001_c0000",
+          "text": "Namespaces\n\nIn Kubernetes, namespaces provide a mechanism for isolating groups of resources within a single cluster. Names of resources need to be unique within a namespace, but not across namespaces. Namespace-based scoping is applicable only for namespaced objects (e.g. Deployments, Services, etc.) and not for cluster-wide objects (e.g. StorageClass, Nodes, PersistentVolumes, etc.).\n\nWhen to Use"
+        },
+        {
+          "passage_id": "k8s-ns-001_c0001",
+          "text": "Namespaces are a way to divide cluster resources between multiple users (via resource quota).\n\nIt is not necessary to use multiple namespaces to separate slightly different\nresources, such as different versions of the same software: use\nlabels to distinguish\nresources within the same namespace.\n\nNote:\nFor a production cluster, consider not using the default namespace. Instead, make other namespace"
+        },
+        {
+          "passage_id": "k8s-ns-001_c0002",
+          "text": "kube-public\n\nThis namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\nkube-system\n\nThe namespace for objects created by the Kubernetes system.\n\nWorki"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-30",
+      "claim_id": "docker-storage-001::c0496",
+      "concept_id": "docker-storage-001",
+      "claim_text": "Docker Storage Overview operational reference and configuration parameters.",
+      "auditor_flag": 1,
+      "source_evidence": [
+        {
+          "passage_id": "docker-storage-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-storage-001_c0001",
+          "text": "Daemon storage backends (containerd image store and\nstorage drivers): How the daemon stores image layers and container\nwritable layers on disk.\n\nThis page focuses on container data persistence. For information about how\nDocker stores images and container layers, see\ncontainerd image store or Storage drivers.\n\nContainer layer basics\n\nBy default all files created inside a container are stored on a w"
+        },
+        {
+          "passage_id": "docker-storage-001_c0002",
+          "text": "Volume mounts\n\nBind mounts\n\ntmpfs mounts\n\nImage mounts\n\nNamed pipes\n\nNo matter which type of mount you choose to use, the data looks the same from\nwithin the container. It is exposed as either a directory or an individual file\nin the container's filesystem.\n\nVolume mounts\n\nVolumes are persistent storage mechanisms managed by the Docker daemon. They\nretain data even after the containers using them "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-31",
+      "claim_id": "k8s-incident-004::c1079",
+      "concept_id": "k8s-incident-004",
+      "claim_text": "Kubernetes Debug Pods and ReplicationControllers operational reference and configuration parameters.",
+      "auditor_flag": 1,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-incident-004_c0000",
+          "text": "Debug Pods\n\nThis guide is to help users debug applications that are deployed into Kubernetes\nand not behaving correctly. This is not a guide for people who want to debug their cluster.\nFor that you should check out this guide.\n\nDiagnosing the problem\n\nThe first step in troubleshooting is triage. What is the problem?\nIs it your Pods, your Replication Controller or your Service?\n\nDebugging Pods\n\nDeb"
+        },
+        {
+          "passage_id": "k8s-incident-004_c0001",
+          "text": "Continue debugging depending on the state of the pods.\n\nMy pod stays pending\n\nIf a Pod is stuck in Pending it means that it can not be scheduled onto a node.\nGenerally this is because there are insufficient resources of one type or another\nthat prevent scheduling. Look at the output of the kubectl describe ... command above.\nThere should be messages from the scheduler about why it can not schedule"
+        },
+        {
+          "passage_id": "k8s-incident-004_c0002",
+          "text": "You are using hostPort: When you bind a Pod to a hostPort there are a\nlimited number of places that pod can be scheduled. In most cases, hostPort\nis unnecessary, try using a Service object to expose your Pod. If you do require\nhostPort then you can only schedule as many Pods as there are nodes in your Kubernetes cluster.\n\nMy pod stays waiting\n\nIf a Pod is stuck in the Waiting state, then it has be"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-32",
+      "claim_id": "docker-network-001::c0493",
+      "concept_id": "docker-network-001",
+      "claim_text": "network, packets are sent to that network. Otherwise, packets are sent to",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-network-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-network-001_c0001",
+          "text": "Container networking refers to the ability for containers to connect to and\ncommunicate with each other, and with non-Docker network services.\n\nContainers have networking enabled by default, and they can make outgoing\nconnections. A container has no information about what kind of network it's\nattached to, or whether its network peers are also Docker containers. A\ncontainer only sees a network inte"
+        },
+        {
+          "passage_id": "docker-network-001_c0002",
+          "text": "Containers attached to the default bridge have access to network services\noutside the Docker host. They use \"masquerading\" which means, if the\nDocker host has Internet access, no additional configuration is needed\nfor the container to have Internet access.\n\nFor example, to run a container on the default bridge network, and have\nit ping an Internet host:\n\n```\n$ docker run --rm -ti busybox ping -c1 "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-33",
+      "claim_id": "docker-incident-002::c0359",
+      "concept_id": "docker-incident-002",
+      "claim_text": "label (label=<key> or label=<key>=<value>)",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-incident-002_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-incident-002_c0001",
+          "text": "Usagedocker system events [OPTIONS]\n\nAliases\n\nAn alias is a short or memorable alternative for a longer command.\n\ndocker events\n\nDescription\n\nUse docker events to get real-time events from the server. These events differ\nper Docker object type. Different event types have different scopes. Local\nscoped events are only seen on the node they take place on, and Swarm scoped\nevents are seen on all mana"
+        },
+        {
+          "passage_id": "docker-incident-002_c0002",
+          "text": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins report the following events:\n\nenable\n\ndisable\n\ninstall\n\nremove\n\nVolumes\n\nDocker volumes report the following events:\n\ncreate\n\ndestroy\n\nmount\n\nunmount\n\nNetworks\n\nDocker networks report the following events:\n\ncreate\n\nconnect\n\ndestroy\n\ndisconnect\n\nremove\n\nDaemons\n\nDocker daemons report the following events:\n\nreload\n\nServices\n"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-34",
+      "claim_id": "k8s-rollback-002::c1681",
+      "concept_id": "k8s-rollback-002",
+      "claim_text": "kubectl rollout resume - Resume a paused resource",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-rollback-002_c0000",
+          "text": "kubectl rollout\n\nManage the rollout of a resource\n\nSynopsis\n\nManage the rollout of one or many resources.\n\nValid resource types include:\n\ndeployments\n\ndaemonsets\n\nstatefulsets\n\n```\nkubectl rollout SUBCOMMAND\n\n```\n\nExamples\n\n```\n  # Rollback to the previous deployment\n  kubectl rollout undo deployment/abc\n  \n  # Check the rollout status of a daemonset\n  kubectl rollout status daemonset/foo\n  \n  # R"
+        },
+        {
+          "passage_id": "k8s-rollback-002_c0001",
+          "text": "--as-uid string\n\nUID to impersonate for the operation.\n\n--as-user-extra strings\n\nUser extras to impersonate for the operation, this flag can be repeated to specify multiple values for the same key.\n\n--cache-dir string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"$HOME/.kube/cache\"\n\nDefault cache directory\n\n--certificate-authority string\n\nPath to a cert file for the certificate authority\n\n--client-certificate string\n\nPath to a c"
+        },
+        {
+          "passage_id": "k8s-rollback-002_c0002",
+          "text": "--kubeconfig string\n\nPath to the kubeconfig file to use for CLI requests.\n\n--kuberc string\n\nPath to the kuberc file to use for preferences. This can be disabled by exporting KUBECTL_KUBERC=false feature gate or turning off the feature KUBERC=off.\n\n--match-server-version\n\nRequire server version to match client version\n\n-n, --namespace string\n\nIf present, the namespace scope for this CLI request\n\n--"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-35",
+      "claim_id": "k8s-storage-001::c1796",
+      "concept_id": "k8s-storage-001",
+      "claim_text": "To do this, we introduce two new API resources: PersistentVolume and PersistentVolumeClaim.",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-storage-001_c0000",
+          "text": "Persistent Volumes\n\nThis document describes persistent volumes in Kubernetes. Familiarity with\nvolumes, StorageClasses\nand VolumeAttributesClasses is suggested.\n\nIntroduction\n\nManaging storage is a distinct problem from managing compute instances.\nThe PersistentVolume subsystem provides an API for users and administrators\nthat abstracts details of how storage is provided from how it is consumed.\nT"
+        },
+        {
+          "passage_id": "k8s-storage-001_c0001",
+          "text": "A PersistentVolumeClaim (PVC) is a request for storage by a user. It is similar\nto a Pod. Pods consume node resources and PVCs consume PV resources. Pods can\nrequest specific levels of resources (CPU and Memory). Claims can request specific\nsize and access modes (e.g., they can be mounted ReadWriteOnce, ReadOnlyMany,\nReadWriteMany, or ReadWriteOncePod, see AccessModes).\n\nWhile PersistentVolumeClai"
+        },
+        {
+          "passage_id": "k8s-storage-001_c0002",
+          "text": "See the detailed walkthrough with working examples.\n\nLifecycle of a volume and claim\n\nPVs are resources in the cluster. PVCs are requests for those resources and also act\nas claim checks to the resource. The interaction between PVs and PVCs follows this lifecycle:\n\nProvisioning\n\nThere are two ways PVs may be provisioned: statically or dynamically.\n\nStatic\n\nA cluster administrator creates a number "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-36",
+      "claim_id": "k8s-ns-001::c1362",
+      "concept_id": "k8s-ns-001",
+      "claim_text": "required, you could additionally configure third-party security controls, such",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-ns-001_c0000",
+          "text": "Namespaces\n\nIn Kubernetes, namespaces provide a mechanism for isolating groups of resources within a single cluster. Names of resources need to be unique within a namespace, but not across namespaces. Namespace-based scoping is applicable only for namespaced objects (e.g. Deployments, Services, etc.) and not for cluster-wide objects (e.g. StorageClass, Nodes, PersistentVolumes, etc.).\n\nWhen to Use"
+        },
+        {
+          "passage_id": "k8s-ns-001_c0001",
+          "text": "Namespaces are a way to divide cluster resources between multiple users (via resource quota).\n\nIt is not necessary to use multiple namespaces to separate slightly different\nresources, such as different versions of the same software: use\nlabels to distinguish\nresources within the same namespace.\n\nNote:\nFor a production cluster, consider not using the default namespace. Instead, make other namespace"
+        },
+        {
+          "passage_id": "k8s-ns-001_c0002",
+          "text": "kube-public\n\nThis namespace is readable by all clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\nkube-system\n\nThe namespace for objects created by the Kubernetes system.\n\nWorki"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-37",
+      "claim_id": "k8s-config-002::c0613",
+      "concept_id": "k8s-config-002",
+      "claim_text": "Kubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-config-002_c0000",
+          "text": "Secrets\n\nA Secret is an object that contains a small amount of sensitive data such as\na password, a token, or a key. Such information might otherwise be put in a\nPod specification or in a\ncontainer image. Using a\nSecret means that you don't need to include confidential data in your\napplication code.\n\nBecause Secrets can be created independently of the Pods that use them, there\nis less risk of the "
+        },
+        {
+          "passage_id": "k8s-config-002_c0001",
+          "text": "Secrets are similar to ConfigMaps\nbut are specifically intended to hold confidential data.\n\nCaution:\n\nKubernetes Secrets are, by default, stored unencrypted in the API server's underlying data store\n(etcd). Anyone with API access can retrieve or modify a Secret, and so can anyone with access to etcd.\nAdditionally, anyone who is authorized to create a Pod in a namespace can use that access to read\n"
+        },
+        {
+          "passage_id": "k8s-config-002_c0002",
+          "text": "See Information security for Secrets for more details.\n\nUses for Secrets\n\nYou can use Secrets for purposes such as the following:\n\nSet environment variables for a container.\n\nProvide credentials such as SSH keys or passwords to Pods.\n\nAllow the kubelet to pull container images from private registries.\n\nThe Kubernetes control plane also uses Secrets; for example,\nbootstrap token Secrets are a mecha"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-38",
+      "claim_id": "k8s-deploy-001::c0696",
+      "concept_id": "k8s-deploy-001",
+      "claim_text": "Create the Deployment by running the following command:",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "k8s-deploy-001_c0000",
+          "text": "Deployments\n\nA Deployment manages a set of Pods to run an application workload, usually one that doesn't maintain state.\n\nA Deployment provides declarative updates for Pods and\nReplicaSets.\n\nYou describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate. You can define Deployments to create new ReplicaSets, or to remov"
+        },
+        {
+          "passage_id": "k8s-deploy-001_c0001",
+          "text": "Declare the new state of the Pods by updating the PodTemplateSpec of the Deployment. A new ReplicaSet is created, and the Deployment gradually scales it up while scaling down the old ReplicaSet, ensuring Pods are replaced at a controlled rate. Each new ReplicaSet updates the revision of the Deployment.\n\nRollback to an earlier Deployment revision if the current state of the Deployment is not stable"
+        },
+        {
+          "passage_id": "k8s-deploy-001_c0002",
+          "text": "The following is an example of a Deployment. It creates a ReplicaSet to bring up three nginx Pods:\n\ncontrollers/nginx-deployment.yaml\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: nginx-deployment\n  labels:\n    app: nginx\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: nginx\n  template:\n    metadata:\n      labels:\n        app: nginx\n    spec:\n      containers:\n      - nam"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-39",
+      "claim_id": "docker-deploy-002::c0092",
+      "concept_id": "docker-deploy-002",
+      "claim_text": "Usagedocker stack deploy [OPTIONS] STACK",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-deploy-002_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-deploy-002_c0001",
+          "text": "Swarm\nThis command works with the Swarm orchestrator.\n\nDescription\n\nCreate and update a stack from a compose file on the swarm.\n\nNote\n\nThis is a cluster management command, and must be executed on a swarm\nmanager node. To learn about managers and workers, refer to the\nSwarm mode section in the\ndocumentation.\n\nOptions\n\nOptionDefaultDescription\n\n-c, --compose-fileAPI 1.25+\nPath to a Compose file, or"
+        },
+        {
+          "passage_id": "docker-deploy-002_c0002",
+          "text": "Examples\n\nCompose file (--compose-file)\n\nThe deploy command supports Compose file version 3.0 and above.\n\n```\n$ docker stack deploy --compose-file docker-compose.yml vossibility\n\nIgnoring unsupported options: links\n\nCreating network vossibility_vossibility\nCreating network vossibility_default\nCreating service vossibility_nsqd\nCreating service vossibility_logstash\nCreating service vossibility_elast"
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    },
+    {
+      "audit_id": "FID-40",
+      "claim_id": "docker-storage-001::c0540",
+      "concept_id": "docker-storage-001",
+      "claim_text": "credentials, or reducing disk I/O. Use tmpfs mounts only when the data does not",
+      "auditor_flag": 0,
+      "source_evidence": [
+        {
+          "passage_id": "docker-storage-001_c0000",
+          "text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the ma"
+        },
+        {
+          "passage_id": "docker-storage-001_c0001",
+          "text": "Daemon storage backends (containerd image store and\nstorage drivers): How the daemon stores image layers and container\nwritable layers on disk.\n\nThis page focuses on container data persistence. For information about how\nDocker stores images and container layers, see\ncontainerd image store or Storage drivers.\n\nContainer layer basics\n\nBy default all files created inside a container are stored on a w"
+        },
+        {
+          "passage_id": "docker-storage-001_c0002",
+          "text": "Volume mounts\n\nBind mounts\n\ntmpfs mounts\n\nImage mounts\n\nNamed pipes\n\nNo matter which type of mount you choose to use, the data looks the same from\nwithin the container. It is exposed as either a directory or an individual file\nin the container's filesystem.\n\nVolume mounts\n\nVolumes are persistent storage mechanisms managed by the Docker daemon. They\nretain data even after the containers using them "
+        }
+      ],
+      "human_error_verdict": "",
+      "notes": ""
+    }
+  ]
+}

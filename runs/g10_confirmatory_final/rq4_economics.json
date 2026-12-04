@@ -1,0 +1,459 @@
+{
+  "gate": "RQ4",
+  "mean_t_query": {
+    "A0": 252.2,
+    "A": 1113.25,
+    "A+": 1915.9,
+    "B": 818.75,
+    "B_plain": 607.2,
+    "C": 834.3
+  },
+  "t_setup": {
+    "A": 0.0,
+    "A+": 0.0,
+    "B": 58809.0,
+    "B_plain": 58809.0,
+    "C": 58809.0
+  },
+  "t_change": {
+    "A": 0.0,
+    "A+": 0.0,
+    "B": 1760.25,
+    "B_plain": 600.0,
+    "C": 1760.25
+  },
+  "breakeven_grid": [
+    {
+      "N_changes": 0,
+      "Q_queries": 50,
+      "total_tokens": {
+        "A": 55662.5,
+        "A+": 95795.0,
+        "B": 99746.5,
+        "B_plain": 89169.0,
+        "C": 100524.0
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 0,
+      "Q_queries": 100,
+      "total_tokens": {
+        "A": 111325.0,
+        "A+": 191590.0,
+        "B": 140684.0,
+        "B_plain": 119529.0,
+        "C": 142239.0
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 0,
+      "Q_queries": 250,
+      "total_tokens": {
+        "A": 278312.5,
+        "A+": 478975.0,
+        "B": 263496.5,
+        "B_plain": 210609.0,
+        "C": 267384.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 0,
+      "Q_queries": 500,
+      "total_tokens": {
+        "A": 556625.0,
+        "A+": 957950.0,
+        "B": 468184.0,
+        "B_plain": 362409.0,
+        "C": 475959.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 0,
+      "Q_queries": 1000,
+      "total_tokens": {
+        "A": 1113250.0,
+        "A+": 1915900.0,
+        "B": 877559.0,
+        "B_plain": 666009.0,
+        "C": 893109.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 0,
+      "Q_queries": 5000,
+      "total_tokens": {
+        "A": 5566250.0,
+        "A+": 9579500.0,
+        "B": 4152559.0,
+        "B_plain": 3094809.0,
+        "C": 4230309.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 10,
+      "Q_queries": 50,
+      "total_tokens": {
+        "A": 55662.5,
+        "A+": 95795.0,
+        "B": 117349.0,
+        "B_plain": 95169.0,
+        "C": 118126.5
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 10,
+      "Q_queries": 100,
+      "total_tokens": {
+        "A": 111325.0,
+        "A+": 191590.0,
+        "B": 158286.5,
+        "B_plain": 125529.0,
+        "C": 159841.5
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 10,
+      "Q_queries": 250,
+      "total_tokens": {
+        "A": 278312.5,
+        "A+": 478975.0,
+        "B": 281099.0,
+        "B_plain": 216609.0,
+        "C": 284986.5
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 10,
+      "Q_queries": 500,
+      "total_tokens": {
+        "A": 556625.0,
+        "A+": 957950.0,
+        "B": 485786.5,
+        "B_plain": 368409.0,
+        "C": 493561.5
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 10,
+      "Q_queries": 1000,
+      "total_tokens": {
+        "A": 1113250.0,
+        "A+": 1915900.0,
+        "B": 895161.5,
+        "B_plain": 672009.0,
+        "C": 910711.5
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 10,
+      "Q_queries": 5000,
+      "total_tokens": {
+        "A": 5566250.0,
+        "A+": 9579500.0,
+        "B": 4170161.5,
+        "B_plain": 3100809.0,
+        "C": 4247911.5
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 25,
+      "Q_queries": 50,
+      "total_tokens": {
+        "A": 55662.5,
+        "A+": 95795.0,
+        "B": 143752.8,
+        "B_plain": 104169.0,
+        "C": 144530.2
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 25,
+      "Q_queries": 100,
+      "total_tokens": {
+        "A": 111325.0,
+        "A+": 191590.0,
+        "B": 184690.2,
+        "B_plain": 134529.0,
+        "C": 186245.2
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 25,
+      "Q_queries": 250,
+      "total_tokens": {
+        "A": 278312.5,
+        "A+": 478975.0,
+        "B": 307502.8,
+        "B_plain": 225609.0,
+        "C": 311390.2
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 25,
+      "Q_queries": 500,
+      "total_tokens": {
+        "A": 556625.0,
+        "A+": 957950.0,
+        "B": 512190.2,
+        "B_plain": 377409.0,
+        "C": 519965.2
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 25,
+      "Q_queries": 1000,
+      "total_tokens": {
+        "A": 1113250.0,
+        "A+": 1915900.0,
+        "B": 921565.2,
+        "B_plain": 681009.0,
+        "C": 937115.2
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 25,
+      "Q_queries": 5000,
+      "total_tokens": {
+        "A": 5566250.0,
+        "A+": 9579500.0,
+        "B": 4196565.2,
+        "B_plain": 3109809.0,
+        "C": 4274315.2
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 40,
+      "Q_queries": 50,
+      "total_tokens": {
+        "A": 55662.5,
+        "A+": 95795.0,
+        "B": 170156.5,
+        "B_plain": 113169.0,
+        "C": 170934.0
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 40,
+      "Q_queries": 100,
+      "total_tokens": {
+        "A": 111325.0,
+        "A+": 191590.0,
+        "B": 211094.0,
+        "B_plain": 143529.0,
+        "C": 212649.0
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 40,
+      "Q_queries": 250,
+      "total_tokens": {
+        "A": 278312.5,
+        "A+": 478975.0,
+        "B": 333906.5,
+        "B_plain": 234609.0,
+        "C": 337794.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 40,
+      "Q_queries": 500,
+      "total_tokens": {
+        "A": 556625.0,
+        "A+": 957950.0,
+        "B": 538594.0,
+        "B_plain": 386409.0,
+        "C": 546369.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 40,
+      "Q_queries": 1000,
+      "total_tokens": {
+        "A": 1113250.0,
+        "A+": 1915900.0,
+        "B": 947969.0,
+        "B_plain": 690009.0,
+        "C": 963519.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 40,
+      "Q_queries": 5000,
+      "total_tokens": {
+        "A": 5566250.0,
+        "A+": 9579500.0,
+        "B": 4222969.0,
+        "B_plain": 3118809.0,
+        "C": 4300719.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 100,
+      "Q_queries": 50,
+      "total_tokens": {
+        "A": 55662.5,
+        "A+": 95795.0,
+        "B": 275771.5,
+        "B_plain": 149169.0,
+        "C": 276549.0
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 100,
+      "Q_queries": 100,
+      "total_tokens": {
+        "A": 111325.0,
+        "A+": 191590.0,
+        "B": 316709.0,
+        "B_plain": 179529.0,
+        "C": 318264.0
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 100,
+      "Q_queries": 250,
+      "total_tokens": {
+        "A": 278312.5,
+        "A+": 478975.0,
+        "B": 439521.5,
+        "B_plain": 270609.0,
+        "C": 443409.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 100,
+      "Q_queries": 500,
+      "total_tokens": {
+        "A": 556625.0,
+        "A+": 957950.0,
+        "B": 644209.0,
+        "B_plain": 422409.0,
+        "C": 651984.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 100,
+      "Q_queries": 1000,
+      "total_tokens": {
+        "A": 1113250.0,
+        "A+": 1915900.0,
+        "B": 1053584.0,
+        "B_plain": 726009.0,
+        "C": 1069134.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 100,
+      "Q_queries": 5000,
+      "total_tokens": {
+        "A": 5566250.0,
+        "A+": 9579500.0,
+        "B": 4328584.0,
+        "B_plain": 3154809.0,
+        "C": 4406334.0
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 250,
+      "Q_queries": 50,
+      "total_tokens": {
+        "A": 55662.5,
+        "A+": 95795.0,
+        "B": 539809.0,
+        "B_plain": 239169.0,
+        "C": 540586.5
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 250,
+      "Q_queries": 100,
+      "total_tokens": {
+        "A": 111325.0,
+        "A+": 191590.0,
+        "B": 580746.5,
+        "B_plain": 269529.0,
+        "C": 582301.5
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 250,
+      "Q_queries": 250,
+      "total_tokens": {
+        "A": 278312.5,
+        "A+": 478975.0,
+        "B": 703559.0,
+        "B_plain": 360609.0,
+        "C": 707446.5
+      },
+      "lowest_token_arm": "A"
+    },
+    {
+      "N_changes": 250,
+      "Q_queries": 500,
+      "total_tokens": {
+        "A": 556625.0,
+        "A+": 957950.0,
+        "B": 908246.5,
+        "B_plain": 512409.0,
+        "C": 916021.5
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 250,
+      "Q_queries": 1000,
+      "total_tokens": {
+        "A": 1113250.0,
+        "A+": 1915900.0,
+        "B": 1317621.5,
+        "B_plain": 816009.0,
+        "C": 1333171.5
+      },
+      "lowest_token_arm": "B_plain"
+    },
+    {
+      "N_changes": 250,
+      "Q_queries": 5000,
+      "total_tokens": {
+        "A": 5566250.0,
+        "A+": 9579500.0,
+        "B": 4592621.5,
+        "B_plain": 3244809.0,
+        "C": 4670371.5
+      },
+      "lowest_token_arm": "B_plain"
+    }
+  ]
+}

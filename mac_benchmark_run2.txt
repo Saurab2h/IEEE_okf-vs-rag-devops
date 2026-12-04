@@ -1,0 +1,18 @@
+/Users/saurabhpandey576/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+======================================================================
+IEEE Project — G1.5 Inference Benchmark
+Ollama endpoint: http://localhost:11434
+======================================================================
+
+Model                  | Digest          | tok/s    | Latency(s)  | Available
+---------------------------------------------------------------------------
+llama3.2:3b            | UNAVAILABLE     | 37.5     | 3.413       | ✓
+qwen2.5:3b             | UNAVAILABLE     | 40.0     | 3.199       | ✓
+llama3.1:8b            | UNAVAILABLE     | 17.7     | 7.233       | ✓
+qwen2.5:7b             | UNAVAILABLE     | 15.9     | 4.025       | ✓
+mistral:7b             | UNAVAILABLE     | 19.4     | 6.609       | ✓
+
+✓ Results saved to runs/calibration/inference_benchmark.json
+
+Paste this output into docs/gates/G1.5_compute_calibration.md before sealing the gate.

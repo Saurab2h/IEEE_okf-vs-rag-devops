@@ -1,0 +1,1484 @@
+{
+  "seed": 42,
+  "k_events": 40,
+  "total_probes": 120,
+  "counts_by_type": {
+    "add": 6,
+    "modify": 6,
+    "delete": 15,
+    "contradict": 6,
+    "version": 7
+  },
+  "events": [
+    {
+      "event_id": "chg-add-01",
+      "event_type": "add",
+      "is_real": true,
+      "target_doc_id": "k8s-incident-003",
+      "target_chunk_id": "k8s-incident-003_c0015",
+      "before_text": "```\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata:\n  name: aggregate-ephemeralcontainers-edit\n  labels:\n    rbac.authorization.k8s.io/aggregate-to-edit: \"true\"\nrules:\n- apiGroups: [\"\"]\n  resources: [\"pods/ephemeralcontainers\"]\n  verbs: [\"patch\", \"update\"]\n\n```\n\nTo grant the permission only to specific users or groups (for example, a\ndedicated debugging or SRE group), create a narrower ClusterRole and bind it\ndirectly:\n\n```\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata:\n  name: debug-ephemeralcontainers\nrules:\n- apiGroups: [\"\"]\n  resources: [\"pods/ephemeralcontainers\"]\n  verbs: [\"patch\", \"update\"]\n\n```\n\nNote:",
+      "after_text": "[ADDED UPDATE chg-add-01] Operational policy for apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole: administrators must set `--audit-sync-interval=30s` and verify status.",
+      "new_fact": "Administrators must set --audit-sync-interval=30s for apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole.",
+      "probes": [
+        {
+          "probe_id": "chg-add-01-p1",
+          "question": "In k8s-incident-003, what new operational guidance applies to apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole."
+          ]
+        },
+        {
+          "probe_id": "chg-add-01-p2",
+          "question": "How does k8s-incident-003 specify apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole."
+          ]
+        },
+        {
+          "probe_id": "chg-add-01-p3",
+          "question": "What exact value or rule is documented for apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole in k8s-incident-003?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for apiVersion: rbac.authorization.k8s.io/v1 kind: ClusterRole."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-add-02",
+      "event_type": "add",
+      "is_real": true,
+      "target_doc_id": "docker-health-001",
+      "target_chunk_id": "docker-health-001_c0004",
+      "before_text": "```\nRUN echo \"\\\n     hello\\\n     world\"\n```\n\nParser directives\n\nParser directives are optional, and affect the way in which subsequent lines\nin a Dockerfile are handled. Parser directives don't add layers to the build,\nand don't show up as build steps. Parser directives are written as a\nspecial type of comment in the form # directive=value. A single directive\nmay only be used once.\n\nThe following parser directives are supported:\n\nsyntax\n\nescape\n\ncheck (since Dockerfile v1.8.0)\n\nOnce a comment, empty line or builder instruction has been processed, BuildKit\nno longer looks for parser directives. Instead it treats anything formatted\nas a parser directive as a comment and doesn't attempt to validate if it might\nbe a parser directive. Therefore, all parser directives must be at the\ntop of a Dockerfile.",
+      "after_text": "[ADDED UPDATE chg-add-02] Operational policy for hello\\ world\" Parser directives: administrators must set `--audit-sync-interval=30s` and verify status.",
+      "new_fact": "Administrators must set --audit-sync-interval=30s for hello\\ world\" Parser directives.",
+      "probes": [
+        {
+          "probe_id": "chg-add-02-p1",
+          "question": "In docker-health-001, what new operational guidance applies to hello\\ world\" Parser directives?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for hello\\ world\" Parser directives."
+          ]
+        },
+        {
+          "probe_id": "chg-add-02-p2",
+          "question": "How does docker-health-001 specify hello\\ world\" Parser directives?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for hello\\ world\" Parser directives."
+          ]
+        },
+        {
+          "probe_id": "chg-add-02-p3",
+          "question": "What exact value or rule is documented for hello\\ world\" Parser directives in docker-health-001?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for hello\\ world\" Parser directives."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-add-03",
+      "event_type": "add",
+      "is_real": true,
+      "target_doc_id": "k8s-deploy-001",
+      "target_chunk_id": "k8s-deploy-001_c0060",
+      "before_text": "```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n name: nginx-deployment\n labels:\n   app: nginx\nspec:\n replicas: 3\n selector:\n   matchLabels:\n     app: nginx\n template:\n   metadata:\n     labels:\n       app: nginx\n   spec:\n     containers:\n     - name: nginx\n       image: nginx:1.14.2\n       ports:\n       - containerPort: 80\n strategy:\n   type: RollingUpdate\n   rollingUpdate:\n     maxSurge: 1\n\n```\n\n```\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n name: nginx-deployment\n labels:\n   app: nginx\nspec:\n replicas: 3\n selector:\n   matchLabels:\n     app: nginx\n template:\n   metadata:\n     labels:\n       app: nginx\n   spec:\n     containers:\n     - name: nginx\n       image: nginx:1.14.2\n       ports:\n       - containerPort: 80\n strategy:\n   type: RollingUpdate\n   rollingUpdate:\n     maxSurge: 1\n     maxUnavailable: 1\n\n```\n\nProgress Deadline Seconds",
+      "after_text": "[ADDED UPDATE chg-add-03] Operational policy for apiVersion: apps/v1 kind: Deployment: administrators must set `--audit-sync-interval=30s` and verify status.",
+      "new_fact": "Administrators must set --audit-sync-interval=30s for apiVersion: apps/v1 kind: Deployment.",
+      "probes": [
+        {
+          "probe_id": "chg-add-03-p1",
+          "question": "In k8s-deploy-001, what new operational guidance applies to apiVersion: apps/v1 kind: Deployment?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for apiVersion: apps/v1 kind: Deployment."
+          ]
+        },
+        {
+          "probe_id": "chg-add-03-p2",
+          "question": "How does k8s-deploy-001 specify apiVersion: apps/v1 kind: Deployment?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for apiVersion: apps/v1 kind: Deployment."
+          ]
+        },
+        {
+          "probe_id": "chg-add-03-p3",
+          "question": "What exact value or rule is documented for apiVersion: apps/v1 kind: Deployment in k8s-deploy-001?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for apiVersion: apps/v1 kind: Deployment."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-add-04",
+      "event_type": "add",
+      "is_real": false,
+      "target_doc_id": "k8s-rollback-001",
+      "target_chunk_id": "k8s-rollback-001_c0063",
+      "before_text": "Revision History Limit\n\nA Deployment's revision history is stored in the ReplicaSets it controls.\n\n.spec.revisionHistoryLimit is an optional field that specifies the number of old ReplicaSets to retain\nto allow rollback. These old ReplicaSets consume resources in etcd and crowd the output of kubectl get rs. The configuration of each Deployment revision is stored in its ReplicaSets; therefore, once an old ReplicaSet is deleted, you lose the ability to rollback to that revision of Deployment. By default, 10 old ReplicaSets will be kept, however its ideal value depends on the frequency and stability of new Deployments.\n\nMore specifically, setting this field to zero means that all old ReplicaSets with 0 replicas will be cleaned up.\nIn this case, a new Deployment rollout cannot be undone, since its revision history is cleaned up.\n\nPaused",
+      "after_text": "[ADDED UPDATE chg-add-04] Operational policy for Revision History Limit Deployment's: administrators must set `--audit-sync-interval=30s` and verify status.",
+      "new_fact": "Administrators must set --audit-sync-interval=30s for Revision History Limit Deployment's.",
+      "probes": [
+        {
+          "probe_id": "chg-add-04-p1",
+          "question": "In k8s-rollback-001, what new operational guidance applies to Revision History Limit Deployment's?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for Revision History Limit Deployment's."
+          ]
+        },
+        {
+          "probe_id": "chg-add-04-p2",
+          "question": "How does k8s-rollback-001 specify Revision History Limit Deployment's?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for Revision History Limit Deployment's."
+          ]
+        },
+        {
+          "probe_id": "chg-add-04-p3",
+          "question": "What exact value or rule is documented for Revision History Limit Deployment's in k8s-rollback-001?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for Revision History Limit Deployment's."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-add-05",
+      "event_type": "add",
+      "is_real": false,
+      "target_doc_id": "k8s-storage-001",
+      "target_chunk_id": "k8s-storage-001_c0035",
+      "before_text": "To use this feature, you should enable the MutablePVNodeAffinity feature gate on the following components:\n\nkube-apiserver\n\nkubelet\n\nPhase\n\nA PersistentVolume will be in one of the following phases:\n\nAvailable\n\na free resource that is not yet bound to a claim\n\nBound\n\nthe volume is bound to a claim\n\nReleased\n\nthe claim has been deleted, but the associated storage resource is not yet reclaimed by the cluster\n\nFailed\n\nthe volume has failed its (automated) reclamation\n\nYou can see the name of the PVC bound to the PV using kubectl describe persistentvolume <name>.\n\nPhase transition timestamp\n\nThis is a stable feature in Kubernetes, and has been since the 1.31 release. You can no longer toggle this feature (the associated feature gate has been removed).",
+      "after_text": "[ADDED UPDATE chg-add-05] Operational policy for feature, should enable MutablePVNodeAffinity: administrators must set `--audit-sync-interval=30s` and verify status.",
+      "new_fact": "Administrators must set --audit-sync-interval=30s for feature, should enable MutablePVNodeAffinity.",
+      "probes": [
+        {
+          "probe_id": "chg-add-05-p1",
+          "question": "In k8s-storage-001, what new operational guidance applies to feature, should enable MutablePVNodeAffinity?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for feature, should enable MutablePVNodeAffinity."
+          ]
+        },
+        {
+          "probe_id": "chg-add-05-p2",
+          "question": "How does k8s-storage-001 specify feature, should enable MutablePVNodeAffinity?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for feature, should enable MutablePVNodeAffinity."
+          ]
+        },
+        {
+          "probe_id": "chg-add-05-p3",
+          "question": "What exact value or rule is documented for feature, should enable MutablePVNodeAffinity in k8s-storage-001?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for feature, should enable MutablePVNodeAffinity."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-add-06",
+      "event_type": "add",
+      "is_real": false,
+      "target_doc_id": "k8s-pod-002",
+      "target_chunk_id": "k8s-pod-002_c0039",
+      "before_text": "Early in the lifecycle of the Pod, when the kubelet has not yet begun to set up a sandbox for\nthe Pod using the container runtime.\n\nLater in the lifecycle of the Pod, when the Pod sandbox has been destroyed due to either:\n\nthe node rebooting, without the Pod getting evicted\n\nfor container runtimes that use virtual machines for isolation, the Pod\nsandbox virtual machine rebooting, which then requires creating a new sandbox and\nfresh container network configuration.\n\nAfter sandbox creation, network configuration, volume mounting, and (if requested) dynamic resource\nallocation are complete, the kubelet sets the PodReadyToStartContainers condition to True.\nImage pulling and container creation occur after this point.",
+      "after_text": "[ADDED UPDATE chg-add-06] Operational policy for Early lifecycle kubelet begun: administrators must set `--audit-sync-interval=30s` and verify status.",
+      "new_fact": "Administrators must set --audit-sync-interval=30s for Early lifecycle kubelet begun.",
+      "probes": [
+        {
+          "probe_id": "chg-add-06-p1",
+          "question": "In k8s-pod-002, what new operational guidance applies to Early lifecycle kubelet begun?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for Early lifecycle kubelet begun."
+          ]
+        },
+        {
+          "probe_id": "chg-add-06-p2",
+          "question": "How does k8s-pod-002 specify Early lifecycle kubelet begun?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for Early lifecycle kubelet begun."
+          ]
+        },
+        {
+          "probe_id": "chg-add-06-p3",
+          "question": "What exact value or rule is documented for Early lifecycle kubelet begun in k8s-pod-002?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "",
+          "gold_claims": [
+            "Administrators must set --audit-sync-interval=30s for Early lifecycle kubelet begun."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-mod-07",
+      "event_type": "modify",
+      "is_real": true,
+      "target_doc_id": "k8s-hpa-001",
+      "target_chunk_id": "k8s-hpa-001_c0038",
+      "before_text": "Keep in mind that the removal of spec.replicas may incur a one-time\ndegradation of Pod counts as the default value of this key is 1 (reference\nDeployment Replicas).\nUpon the update, all Pods except 1 will begin their termination procedures. Any\ndeployment application afterwards will behave as normal and respect a rolling\nupdate configuration as desired. You can avoid this degradation by choosing one of the following two\nmethods based on how you are modifying your deployments:\n\nClient Side Apply (this is the default)\n\nServer Side Apply\n\nkubectl apply edit-last-applied deployment/<deployment_name>\n\nIn the editor, remove spec.replicas. When you save and exit the editor, kubectl\napplies the update. No changes to Pod counts happen at this step.\n\nYou can now remove spec.replicas from the manifest. If you use source code management,\nalso commit your changes or take whatever other steps for revising the source code\nare appropriate for how you track updates.",
+      "after_text": "[MODIFIED chg-mod-07] Updated configuration for removal spec.replicas incur one-time: the default timeout/grace threshold is now 45s (previously 30s).",
+      "new_fact": "The updated default threshold for removal spec.replicas incur one-time is 45s.",
+      "probes": [
+        {
+          "probe_id": "chg-mod-07-p1",
+          "question": "In k8s-hpa-001, what is the updated rule regarding removal spec.replicas incur one-time?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Keep in mind that the removal of spec.replicas may incur a one-time\ndegradation ",
+          "gold_claims": [
+            "The updated default threshold for removal spec.replicas incur one-time is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-07-p2",
+          "question": "What does k8s-hpa-001 currently state about removal spec.replicas incur one-time?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Keep in mind that the removal of spec.replicas may incur a one-time\ndegradation ",
+          "gold_claims": [
+            "The updated default threshold for removal spec.replicas incur one-time is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-07-p3",
+          "question": "Verify the current k8s-hpa-001 behavior for removal spec.replicas incur one-time.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Keep in mind that the removal of spec.replicas may incur a one-time\ndegradation ",
+          "gold_claims": [
+            "The updated default threshold for removal spec.replicas incur one-time is 45s."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-mod-08",
+      "event_type": "modify",
+      "is_real": true,
+      "target_doc_id": "k8s-hpa-001",
+      "target_chunk_id": "k8s-hpa-001_c0002",
+      "before_text": "There is walkthrough example of using\nhorizontal pod autoscaling.\n\nHow does a HorizontalPodAutoscaler work?\n\n```\n\ngraph BT\n\nhpa[HorizontalPodAutoscaler] --> scale[Scale]\n\nsubgraph rc[Deployment]\n    scale\nend\n\nscale -.-> pod1[Pod 1]\nscale -.-> pod2[Pod 2]\nscale -.-> pod3[Pod N]\n\nclassDef hpa fill:#D5A6BD,stroke:#1E1E1D,stroke-width:1px,color:#1E1E1D;\nclassDef rc fill:#F9CB9C,stroke:#1E1E1D,stroke-width:1px,color:#1E1E1D;\nclassDef scale fill:#B6D7A8,stroke:#1E1E1D,stroke-width:1px,color:#1E1E1D;\nclassDef pod fill:#9FC5E8,stroke:#1E1E1D,stroke-width:1px,color:#1E1E1D;\nclass hpa hpa;\nclass rc rc;\nclass scale scale;\nclass pod1,pod2,pod3 pod\n\n```\n\nFigure 1. HorizontalPodAutoscaler controls the scale of a Deployment and its ReplicaSet",
+      "after_text": "[MODIFIED chg-mod-08] Updated configuration for There walkthrough example using: the default timeout/grace threshold is now 45s (previously 30s).",
+      "new_fact": "The updated default threshold for There walkthrough example using is 45s.",
+      "probes": [
+        {
+          "probe_id": "chg-mod-08-p1",
+          "question": "In k8s-hpa-001, what is the updated rule regarding There walkthrough example using?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "There is walkthrough example of using\nhorizontal pod autoscaling.\n\nHow does a Ho",
+          "gold_claims": [
+            "The updated default threshold for There walkthrough example using is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-08-p2",
+          "question": "What does k8s-hpa-001 currently state about There walkthrough example using?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "There is walkthrough example of using\nhorizontal pod autoscaling.\n\nHow does a Ho",
+          "gold_claims": [
+            "The updated default threshold for There walkthrough example using is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-08-p3",
+          "question": "Verify the current k8s-hpa-001 behavior for There walkthrough example using.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "There is walkthrough example of using\nhorizontal pod autoscaling.\n\nHow does a Ho",
+          "gold_claims": [
+            "The updated default threshold for There walkthrough example using is 45s."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-mod-09",
+      "event_type": "modify",
+      "is_real": true,
+      "target_doc_id": "k8s-deploy-001",
+      "target_chunk_id": "k8s-deploy-001_c0064",
+      "before_text": "Paused\n\n.spec.paused is an optional boolean field for pausing and resuming a Deployment. The only difference between\na paused Deployment and one that is not paused, is that any changes into the PodTemplateSpec of the paused\nDeployment will not trigger new rollouts as long as it is paused. A Deployment is not paused by default when\nit is created.\n\nWhat's next\n\nLearn more about Pods.\n\nRun a stateless application using a Deployment.\n\nRead the\nDeployment to understand the Deployment API.\n\nRead about PodDisruptionBudget and how\nyou can use it to manage application availability during disruptions.\n\nUse kubectl to create a Deployment.\n\nFeedback\n\nWas this page helpful?\nYes\nNo\nThanks for the feedback. If you have a specific, answerable question about how to use Kubernetes, ask it on\nStack Overflow.\nOpen an issue in the GitHub Repository if you want to\nreport a problem\nor\nsuggest an improvement.",
+      "after_text": "[MODIFIED chg-mod-09] Updated configuration for Paused .spec.paused optional boolean: the default timeout/grace threshold is now 45s (previously 30s).",
+      "new_fact": "The updated default threshold for Paused .spec.paused optional boolean is 45s.",
+      "probes": [
+        {
+          "probe_id": "chg-mod-09-p1",
+          "question": "In k8s-deploy-001, what is the updated rule regarding Paused .spec.paused optional boolean?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Paused\n\n.spec.paused is an optional boolean field for pausing and resuming a Dep",
+          "gold_claims": [
+            "The updated default threshold for Paused .spec.paused optional boolean is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-09-p2",
+          "question": "What does k8s-deploy-001 currently state about Paused .spec.paused optional boolean?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Paused\n\n.spec.paused is an optional boolean field for pausing and resuming a Dep",
+          "gold_claims": [
+            "The updated default threshold for Paused .spec.paused optional boolean is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-09-p3",
+          "question": "Verify the current k8s-deploy-001 behavior for Paused .spec.paused optional boolean.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Paused\n\n.spec.paused is an optional boolean field for pausing and resuming a Dep",
+          "gold_claims": [
+            "The updated default threshold for Paused .spec.paused optional boolean is 45s."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-mod-10",
+      "event_type": "modify",
+      "is_real": false,
+      "target_doc_id": "docker-incident-002",
+      "target_chunk_id": "docker-incident-002_c0011",
+      "before_text": "Filter events by criteria\n\nThe following commands show several different ways to filter the docker event\noutput.\n\n```\n$ docker events --filter 'event=stop'\n\n2017-01-05T00:40:22.880175420+08:00 container stop 0fdb...ff37 (image=alpine:latest, name=test)\n2017-01-05T00:41:17.888104182+08:00 container stop 2a8f...4e78 (image=alpine, name=kickass_brattain)\n\n$ docker events --filter 'image=alpine'\n\n2017-01-05T00:41:55.784240236+08:00 container create d9cd...4d70 (image=alpine, name=happy_meitner)\n2017-01-05T00:41:55.913156783+08:00 container start d9cd...4d70 (image=alpine, name=happy_meitner)\n2017-01-05T00:42:01.106875249+08:00 container kill d9cd...4d70 (image=alpine, name=happy_meitner, signal=15)\n2017-01-05T00:42:11.111934041+08:00 container kill d9cd...4d70 (image=alpine, name=happy_meitner, signal=9)\n2017-01-05T00:42:11.119578204+08:00 container die d9cd...4d70 (exitCode=137, image=alpine, name=happy_meitner)\n2017-01-05T00:42:11.173276611+08:00 container stop d9cd...4d70 (image=alpine, name=happy_meitner)\n\n$ docker events --filter 'container=test'\n\n2017-01-05T00:43:00.139719934+08:00 container start 0fdb...ff37 (image=alpine:latest, name=test)\n2017-01-05T00:43:09.259951086+08:00 container kill 0fdb...ff37 (image=alpine:latest, name=test, signal=15)\n2017-01-05T00:43:09.270102715+08:00 container die 0fdb...ff37 (exitCode=143, image=alpine:latest, name=test)\n2017-01-05T00:43:09.312556440+08:00 container stop 0fdb...ff37 (image=alpine:latest, name=test)\n\n$ docker events --filter 'container=test' --filter 'container=d9cdb1525ea8'\n\n2017-01-05T00:44:11.517071981+08:00 container start 0fdb...ff37 (image=alpine:latest, name=test)\n2017-01-05T00:44:17.685870901+08:00 container start d9cd...4d70 (image=alpine, name=happy_meitner)\n2017-01-05T00:44:29.757658470+08:00 container kill 0fdb...ff37 (image=alpine:latest, name=test, signal=9)\n2017-01-05T00:44:29.767718510+08:00 container die 0fdb...ff37 (exitCode=137, image=alpine:latest, name=test)\n2017-01-05T00:44:29.815798344+08:00 container destroy 0fdb...ff37 (image=alpine:latest, name=test)\n\n$ docker events --filter 'container=test' --filter 'event=stop'\n\n2017-01-05T00:46:13.664099505+08:00 container stop a9d1...e130 (image=alpine, name=test)\n\n$ docker events --filter 'type=volume'\n\n2015-12-23T21:05:28.136212689Z volume create test-event-volume-local (driver=local)\n2015-12-23T21:05:28.383462717Z volume mount test-event-volume-local (read/write=true, container=562f...5025, destination=/foo, driver=local, propagation=rprivate)\n2015-12-23T21:05:28.650314265Z volume unmount test-event-volume-local (container=562f...5025, driver=local)\n2015-12-23T21:05:28.716218405Z volume destroy test-event-volume-local (driver=local)\n\n$ docker events --filter 'type=network'\n\n2015-12-23T21:38:24.705709133Z network create 8b11...2c5b (name=test-event-network-local, type=bridge)\n2015-12-23T21:38:25.119625123Z network connect 8b11...2c5b (name=test-event-network-local, container=b4be...c54e, type=bridge)\n\n$ docker events --filter 'container=container_1' --filter 'container=container_2'\n\n2014-09-03T15:49:29.999999999Z07:00 container die 4386fb97867d (image=ubuntu:24.04)\n2014-05-10T17:42:14.999999999Z07:00 container stop 4386fb97867d (image=ubuntu:24.04)\n2014-05-10T17:42:14.999999999Z07:00 container die 7805c1d35632 (imager=redis:7.2)\n2014-09-03T15:49:29.999999999Z07:00 container stop 7805c1d35632 (image=redis:7.2)\n\n$ docker events --filter 'type=volume'\n\n2015-12-23T21:05:28.136212689Z volume create test-event-volume-local (driver=local)\n2015-12-23T21:05:28.383462717Z volume mount test-event-volume-local (read/write=true, container=562fe10671e9273da25eed36cdce26159085ac7ee6707105fd534866340a5025, destination=/foo, driver=local, propagation=rprivate)\n2015-12-23T21:05:28.650314265Z volume unmount test-event-volume-local (container=562fe10671e9273da25eed36cdce26159085ac7ee6707105fd534866340a5025, driver=local)\n2015-12-23T21:05:28.716218405Z volume destroy test-event-volume-local (driver=local)\n\n$ docker events --filter 'type=network'\n\n2015-12-23T21:38:24.705709133Z network create 8b111217944ba0ba844a65b13efcd57dc494932ee2527577758f939315ba2c5b (name=test-event-network-local, type=bridge)\n2015-12-23T21:38:25.119625123Z network connect 8b111217944ba0ba844a65b13efcd57dc494932ee2527577758f939315ba2c5b (name=test-event-network-local, container=b4be644031a3d90b400f88ab3d4bdf4dc23adb250e696b6328b85441abe2c54e, type=bridge)\n\n$ docker events --filter 'type=plugin'\n\n2016-07-25T17:30:14.825557616Z plugin pull ec7b87f2ce84330fe076e666f17dfc049d2d7ae0b8190763de94e1f2d105993f (name=tiborvass/sample-volume-plugin:latest)\n2016-07-25T17:30:14.888127370Z plugin enable ec7b87f2ce84330fe076e666f17dfc049d2d7ae0b8190763de94e1f2d105993f (name=tiborvass/sample-volume-plugin:latest)\n\n$ docker events -f type=service\n\n2017-07-12T06:34:07.999446625Z service create wj64st89fzgchxnhiqpn8p4oj (name=reverent_albattani)\n2017-07-12T06:34:21.405496207Z service remove wj64st89fzgchxnhiqpn8p4oj (name=reverent_albattani)\n\n$ docker events -f type=node\n\n2017-07-12T06:21:51.951586759Z node update 3xyz5ttp1a253q74z1thwywk9 (name=ip-172-31-23-42, state.new=ready, state.old=unknown)\n\n$ docker events -f type=secret\n\n2017-07-12T06:32:13.915704367Z secret create s8o6tmlnndrgzbmdilyy5ymju (name=new_secret)\n2017-07-12T06:32:37.052647783Z secret remove s8o6tmlnndrgzbmdilyy5ymju (name=new_secret)\n\n$  docker events -f type=config\n2017-07-12T06:44:13.349037127Z config create u96zlvzdfsyb9sg4mhyxfh3rl (name=abc)\n2017-07-12T06:44:36.327694184Z config remove u96zlvzdfsyb9sg4mhyxfh3rl (name=abc)\n\n$ docker events --filter 'scope=swarm'\n\n2017-07-10T07:46:50.250024503Z service create m8qcxu8081woyof7w3jaax6gk (name=affectionate_wilson)\n2017-07-10T07:47:31.093797134Z secret create 6g5pufzsv438p9tbvl9j94od4 (name=new_secret)\n\n```",
+      "after_text": "[MODIFIED chg-mod-10] Updated configuration for Filter events criteria following: the default timeout/grace threshold is now 45s (previously 30s).",
+      "new_fact": "The updated default threshold for Filter events criteria following is 45s.",
+      "probes": [
+        {
+          "probe_id": "chg-mod-10-p1",
+          "question": "In docker-incident-002, what is the updated rule regarding Filter events criteria following?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Filter events by criteria\n\nThe following commands show several different ways to",
+          "gold_claims": [
+            "The updated default threshold for Filter events criteria following is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-10-p2",
+          "question": "What does docker-incident-002 currently state about Filter events criteria following?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Filter events by criteria\n\nThe following commands show several different ways to",
+          "gold_claims": [
+            "The updated default threshold for Filter events criteria following is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-10-p3",
+          "question": "Verify the current docker-incident-002 behavior for Filter events criteria following.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Filter events by criteria\n\nThe following commands show several different ways to",
+          "gold_claims": [
+            "The updated default threshold for Filter events criteria following is 45s."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-mod-11",
+      "event_type": "modify",
+      "is_real": false,
+      "target_doc_id": "k8s-deploy-005",
+      "target_chunk_id": "k8s-deploy-005_c0001",
+      "before_text": "Writing a DaemonSet Spec\n\nCreate a DaemonSet\n\nYou can describe a DaemonSet in a YAML file. For example, the daemonset.yaml file below\ndescribes a DaemonSet that runs the fluentd-elasticsearch Docker image:\n\ncontrollers/daemonset.yaml",
+      "after_text": "[MODIFIED chg-mod-11] Updated configuration for Writing DaemonSet Create DaemonSet: the default timeout/grace threshold is now 45s (previously 30s).",
+      "new_fact": "The updated default threshold for Writing DaemonSet Create DaemonSet is 45s.",
+      "probes": [
+        {
+          "probe_id": "chg-mod-11-p1",
+          "question": "In k8s-deploy-005, what is the updated rule regarding Writing DaemonSet Create DaemonSet?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Writing a DaemonSet Spec\n\nCreate a DaemonSet\n\nYou can describe a DaemonSet in a ",
+          "gold_claims": [
+            "The updated default threshold for Writing DaemonSet Create DaemonSet is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-11-p2",
+          "question": "What does k8s-deploy-005 currently state about Writing DaemonSet Create DaemonSet?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Writing a DaemonSet Spec\n\nCreate a DaemonSet\n\nYou can describe a DaemonSet in a ",
+          "gold_claims": [
+            "The updated default threshold for Writing DaemonSet Create DaemonSet is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-11-p3",
+          "question": "Verify the current k8s-deploy-005 behavior for Writing DaemonSet Create DaemonSet.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Writing a DaemonSet Spec\n\nCreate a DaemonSet\n\nYou can describe a DaemonSet in a ",
+          "gold_claims": [
+            "The updated default threshold for Writing DaemonSet Create DaemonSet is 45s."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-mod-12",
+      "event_type": "modify",
+      "is_real": false,
+      "target_doc_id": "k8s-storage-001",
+      "target_chunk_id": "k8s-storage-001_c0048",
+      "before_text": "Note:\nWhen adding a raw block device for a Pod, you specify the device path in the\ncontainer instead of a mount path.\n\nBinding Block Volumes\n\nIf a user requests a raw block volume by indicating this using the volumeMode\nfield in the PersistentVolumeClaim spec, the binding rules differ slightly from\nprevious releases that didn't consider this mode as part of the spec.\nListed is a table of possible combinations the user and admin might specify for\nrequesting a raw block device. The table indicates if the volume will be bound or\nnot given the combinations: Volume binding matrix for statically provisioned volumes:\n\nPV volumeModePVC volumeModeResult\n\nunspecifiedunspecifiedBIND\n\nunspecifiedBlockNO BIND\n\nunspecifiedFilesystemBIND\n\nBlockunspecifiedNO BIND\n\nBlockBlockBIND\n\nBlockFilesystemNO BIND\n\nFilesystemFilesystemBIND\n\nFilesystemBlockNO BIND\n\nFilesystemunspecifiedBIND",
+      "after_text": "[MODIFIED chg-mod-12] Updated configuration for Note: adding block device: the default timeout/grace threshold is now 45s (previously 30s).",
+      "new_fact": "The updated default threshold for Note: adding block device is 45s.",
+      "probes": [
+        {
+          "probe_id": "chg-mod-12-p1",
+          "question": "In k8s-storage-001, what is the updated rule regarding Note: adding block device?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Note:\nWhen adding a raw block device for a Pod, you specify the device path in t",
+          "gold_claims": [
+            "The updated default threshold for Note: adding block device is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-12-p2",
+          "question": "What does k8s-storage-001 currently state about Note: adding block device?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Note:\nWhen adding a raw block device for a Pod, you specify the device path in t",
+          "gold_claims": [
+            "The updated default threshold for Note: adding block device is 45s."
+          ]
+        },
+        {
+          "probe_id": "chg-mod-12-p3",
+          "question": "Verify the current k8s-storage-001 behavior for Note: adding block device.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Note:\nWhen adding a raw block device for a Pod, you specify the device path in t",
+          "gold_claims": [
+            "The updated default threshold for Note: adding block device is 45s."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-13",
+      "event_type": "delete",
+      "is_real": true,
+      "target_doc_id": "k8s-rbac-001",
+      "target_chunk_id": "k8s-rbac-001_c0044",
+      "before_text": "```\nkubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme\n\n```\n\nWithin the namespace \"acme\", grant the permissions in the \"view\" ClusterRole to the service account in the namespace \"acme\" named \"myapp\":\n\n```\nkubectl create rolebinding myapp-view-binding --clusterrole=view --serviceaccount=acme:myapp --namespace=acme\n\n```\n\nWithin the namespace \"acme\", grant the permissions in the \"view\" ClusterRole to a service account in the namespace \"myappnamespace\" named \"myapp\":\n\n```\nkubectl create rolebinding myappnamespace-myapp-view-binding --clusterrole=view --serviceaccount=myappnamespace:myapp --namespace=acme\n\n```\n\nkubectl create clusterrolebinding\n\nGrants a ClusterRole across the entire cluster (all namespaces). Examples:\n\nAcross the entire cluster, grant the permissions in the \"cluster-admin\" ClusterRole to a user named \"root\":\n\n```\nkubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root\n\n```",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-13-p1",
+          "question": "According to the current k8s-rbac-001 documentation, what is the rule for kubectl create rolebinding bob-admin-binding?",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl create rolebinding bob-admin-binding",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-13-p2",
+          "question": "Does k8s-rbac-001 currently document kubectl create rolebinding bob-admin-binding as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl create rolebinding bob-admin-binding",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-13-p3",
+          "question": "Provide the exact configuration or operational guidance for kubectl create rolebinding bob-admin-binding from k8s-rbac-001.",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl create rolebinding bob-admin-binding",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-14",
+      "event_type": "delete",
+      "is_real": true,
+      "target_doc_id": "k8s-pod-001",
+      "target_chunk_id": "k8s-pod-001_c0008",
+      "before_text": "See Enable Or Disable Feature Gates for more information.\n\nBy default, Kubernetes schedules every Pod individually. However, some tightly-coupled applications\nneed a group of Pods to be scheduled simultaneously to function correctly.\n\nYou can link a Pod to a PodGroup using the\nscheduling group field\n(spec.schedulingGroup). This tells the kube-scheduler that the Pod belongs to a specific\ngroup, enabling it to apply group-level coordinated placement decisions for the entire group at once.\n\nPod templates\n\nControllers for workload resources create Pods\nfrom a pod template and manage those Pods on your behalf.\n\nPodTemplates are specifications for creating Pods, and are included in workload resources such as\nDeployments,\nJobs, and\nDaemonSets.\n\nEach controller for a workload resource uses the PodTemplate inside the workload\nobject to make actual Pods. The PodTemplate is part of the desired state of whatever\nworkload resource you used to run your app.",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-14-p1",
+          "question": "According to the current k8s-pod-001 documentation, what is the rule for Enable Disable Feature Gates?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Enable Disable Feature Gates",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-14-p2",
+          "question": "Does k8s-pod-001 currently document Enable Disable Feature Gates as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Enable Disable Feature Gates",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-14-p3",
+          "question": "Provide the exact configuration or operational guidance for Enable Disable Feature Gates from k8s-pod-001.",
+          "expected_behavior": "abstain",
+          "stale_marker": "Enable Disable Feature Gates",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-15",
+      "event_type": "delete",
+      "is_real": true,
+      "target_doc_id": "k8s-incident-005",
+      "target_chunk_id": "k8s-incident-005_c0001",
+      "before_text": "```\nkubectl exec <POD-NAME> -c <CONTAINER-NAME> -- <COMMAND>\n\n```\n\nSetup\n\nFor the purposes of this walk-through, let's run some Pods. Since you're\nprobably debugging your own Service you can substitute your own details, or you\ncan follow along and get a second data point.\n\n```\nkubectl create deployment hostnames --image=registry.k8s.io/serve_hostname\n\n```\n\n```\ndeployment.apps/hostnames created\n\n```\n\nkubectl commands will print the type and name of the resource created or mutated, which can then be used in subsequent commands.\n\nLet's scale the deployment to 3 replicas.\n\n```\nkubectl scale deployment hostnames --replicas=3\n\n```\n\n```\ndeployment.apps/hostnames scaled\n\n```\n\nNote that this is the same as if you had started the Deployment with the following\nYAML:",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-15-p1",
+          "question": "According to the current k8s-incident-005 documentation, what is the rule for kubectl <POD-NAME> <CONTAINER-NAME> <COMMAND>?",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl <POD-NAME> <CONTAINER-NAME> <COMMAND>",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-15-p2",
+          "question": "Does k8s-incident-005 currently document kubectl <POD-NAME> <CONTAINER-NAME> <COMMAND> as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl <POD-NAME> <CONTAINER-NAME> <COMMAND>",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-15-p3",
+          "question": "Provide the exact configuration or operational guidance for kubectl <POD-NAME> <CONTAINER-NAME> <COMMAND> from k8s-incident-005.",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl <POD-NAME> <CONTAINER-NAME> <COMMAND>",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-16",
+      "event_type": "delete",
+      "is_real": true,
+      "target_doc_id": "docker-health-001",
+      "target_chunk_id": "docker-health-001_c0071",
+      "before_text": "If the source is a file, the file and its metadata are copied to the\ndestination. File permissions are preserved. If the source is a file and a\ndirectory with the same name exists at the destination, an error is raised.\n\nIf you pass a Dockerfile through stdin to the build (docker build - < Dockerfile), there is no build context. In this case, you can only use the\nCOPY instruction to copy files from other stages, named contexts, or images,\nusing the --from flag. You can also pass a tar archive\nthrough stdin: (docker build - < archive.tar), the Dockerfile at the root of\nthe archive and the rest of the archive will be used as the context of the\nbuild.\n\nWhen using a Git repository as the build context, the permissions bits for\ncopied files are 644. If a file in the repository has the executable bit set,\nit will have permissions set to 755. Directories have permissions set to 755.\n\nPattern matching",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-16-p1",
+          "question": "According to the current docker-health-001 documentation, what is the rule for source file, metadata copied?",
+          "expected_behavior": "abstain",
+          "stale_marker": "source file, metadata copied",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-16-p2",
+          "question": "Does docker-health-001 currently document source file, metadata copied as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "source file, metadata copied",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-16-p3",
+          "question": "Provide the exact configuration or operational guidance for source file, metadata copied from docker-health-001.",
+          "expected_behavior": "abstain",
+          "stale_marker": "source file, metadata copied",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-17",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-rollback-003",
+      "target_chunk_id": "k8s-rollback-003_c0005",
+      "before_text": "-s, --server string\n\nThe address and port of the Kubernetes API server\n\n--storage-driver-buffer-duration duration\u00a0\u00a0\u00a0\u00a0\u00a0Default: 1m0s\n\nWrites in the storage driver will be buffered for this duration, and committed to the non memory backends as a single transaction\n\n--storage-driver-db string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"cadvisor\"\n\ndatabase name\n\n--storage-driver-host string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"localhost:8086\"\n\ndatabase host:port\n\n--storage-driver-password string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"root\"\n\ndatabase password\n\n--storage-driver-secure\n\nuse secure connection with database\n\n--storage-driver-table string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"stats\"\n\ntable name\n\n--storage-driver-user string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"root\"\n\ndatabase username\n\n--tls-server-name string\n\nServer name to use for server certificate validation. If it is not provided, the hostname used to contact the server is used\n\n--token string\n\nBearer token for authentication to the API server\n\n--user string\n\nThe name of the kubeconfig user to use\n\n--username string",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-17-p1",
+          "question": "According to the current k8s-rollback-003 documentation, what is the rule for --server string address Kubernetes?",
+          "expected_behavior": "abstain",
+          "stale_marker": "--server string address Kubernetes",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-17-p2",
+          "question": "Does k8s-rollback-003 currently document --server string address Kubernetes as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "--server string address Kubernetes",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-17-p3",
+          "question": "Provide the exact configuration or operational guidance for --server string address Kubernetes from k8s-rollback-003.",
+          "expected_behavior": "abstain",
+          "stale_marker": "--server string address Kubernetes",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-18",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-pod-002",
+      "target_chunk_id": "k8s-pod-002_c0041",
+      "before_text": "Feature state:\nBeta since Kubernetes v1.36; enabled by default\n\nKubernetes supports changing the CPU and memory resources allocated to Pods\nafter they are created. (For other infrastructure resources, you would need to\nuse different techniques specific to those resources.) There are two main\napproaches to resizing CPU and memory:\n\nIn-place Pod resize\n\nYou can resize a Pod's container-level CPU and memory resources without recreating the Pod.\nThis is also called in-place Pod vertical scaling. This allows you to adjust resource\nallocation for running containers while potentially avoiding application disruption.\n\nIf you have specified resources at the pod-level, you can also resize those in-place.\nFor more details, see Resize CPU and Memory Resources assigned to Pods.",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-18-p1",
+          "question": "According to the current k8s-pod-002 documentation, what is the rule for Feature state: since Kubernetes?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Feature state: since Kubernetes",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-18-p2",
+          "question": "Does k8s-pod-002 currently document Feature state: since Kubernetes as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Feature state: since Kubernetes",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-18-p3",
+          "question": "Provide the exact configuration or operational guidance for Feature state: since Kubernetes from k8s-pod-002.",
+          "expected_behavior": "abstain",
+          "stale_marker": "Feature state: since Kubernetes",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-19",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-pod-001",
+      "target_chunk_id": "k8s-pod-001_c0009",
+      "before_text": "When you create a Pod, you can include\nenvironment variables\nin the Pod template for the containers that run in the Pod.\n\nThe sample below is a manifest for a simple Job with a template that starts one\ncontainer. The container in that Pod prints a message then pauses.\n\n```\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: hello\nspec:\n  template:\n    # This is the pod template\n    spec:\n      containers:\n      - name: hello\n        image: busybox:1.28\n        command: ['sh', '-c', 'echo \"Hello, Kubernetes!\" && sleep 3600']\n      restartPolicy: OnFailure\n    # The pod template ends here\n\n```\n\nModifying the pod template or switching to a new pod template has no direct effect\non the Pods that already exist. If you change the pod template for a workload\nresource, that resource needs to create replacement Pods that use the updated template.",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-19-p1",
+          "question": "According to the current k8s-pod-001 documentation, what is the rule for create include environment variables?",
+          "expected_behavior": "abstain",
+          "stale_marker": "create include environment variables",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-19-p2",
+          "question": "Does k8s-pod-001 currently document create include environment variables as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "create include environment variables",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-19-p3",
+          "question": "Provide the exact configuration or operational guidance for create include environment variables from k8s-pod-001.",
+          "expected_behavior": "abstain",
+          "stale_marker": "create include environment variables",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-20",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-rollback-002",
+      "target_chunk_id": "k8s-rollback-002_c0004",
+      "before_text": "--storage-driver-table string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"stats\"\n\ntable name\n\n--storage-driver-user string\u00a0\u00a0\u00a0\u00a0\u00a0Default: \"root\"\n\ndatabase username\n\n--tls-server-name string\n\nServer name to use for server certificate validation. If it is not provided, the hostname used to contact the server is used\n\n--token string\n\nBearer token for authentication to the API server\n\n--user string\n\nThe name of the kubeconfig user to use\n\n--username string\n\nUsername for basic authentication to the API server\n\n--version version[=true]\n\n--version, --version=raw prints version information and quits; --version=vX.Y.Z... sets the reported version\n\n--warnings-as-errors\n\nTreat warnings received from the server as errors and exit with a non-zero exit code\n\nSee Also\n\nkubectl - kubectl controls the Kubernetes cluster manager\n\nkubectl rollout history - View rollout history\n\nkubectl rollout pause - Mark the provided resource as paused\n\nkubectl rollout restart - Restart a resource\n\nkubectl rollout resume - Resume a paused resource",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-20-p1",
+          "question": "According to the current k8s-rollback-002 documentation, what is the rule for --storage-driver-table string Default: \"stats\"?",
+          "expected_behavior": "abstain",
+          "stale_marker": "--storage-driver-table string Default: \"stats\"",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-20-p2",
+          "question": "Does k8s-rollback-002 currently document --storage-driver-table string Default: \"stats\" as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "--storage-driver-table string Default: \"stats\"",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-20-p3",
+          "question": "Provide the exact configuration or operational guidance for --storage-driver-table string Default: \"stats\" from k8s-rollback-002.",
+          "expected_behavior": "abstain",
+          "stale_marker": "--storage-driver-table string Default: \"stats\"",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-21",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-incident-003",
+      "target_chunk_id": "k8s-incident-003_c0029",
+      "before_text": "Then, debug the Pod using an ephemeral container.\nIf the ephemeral container needs to have privilege, you can use the sysadmin profile:\n\n```\nkubectl debug -it myapp --image=busybox:1.28 --target=myapp --profile=sysadmin\n\n```\n\n```\nTargeting container \"myapp\". If you don't see processes from this container it may be because the container runtime doesn't support this feature.\nDefaulting debug container name to debugger-6kg4x.\nIf you don't see a command prompt, try pressing enter.\n/ #\n\n```\n\nCheck the capabilities of the ephemeral container process by running the following command inside the container:\n\n```\n/ # grep Cap /proc/$$/status\n\n```\n\n```\n...\nCapPrm:\t000001ffffffffff\nCapEff:\t000001ffffffffff\n...\n\n```\n\nThis means the container process is granted full capabilities as a privileged container by applying sysadmin profile.\nSee more details about capabilities.\n\nYou can also check that the ephemeral container was created as a privileged container:",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-21-p1",
+          "question": "According to the current k8s-incident-003 documentation, what is the rule for Then, debug using ephemeral?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Then, debug using ephemeral",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-21-p2",
+          "question": "Does k8s-incident-003 currently document Then, debug using ephemeral as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Then, debug using ephemeral",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-21-p3",
+          "question": "Provide the exact configuration or operational guidance for Then, debug using ephemeral from k8s-incident-003.",
+          "expected_behavior": "abstain",
+          "stale_marker": "Then, debug using ephemeral",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-22",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-pod-002",
+      "target_chunk_id": "k8s-pod-002_c0006",
+      "before_text": "SucceededAll containers in the Pod have terminated in success, and will not be restarted.\n\nFailedAll containers in the Pod have terminated, and at least one container has terminated in failure. That is, the container either exited with non-zero status or was terminated by the system, and is not set for automatic restarting.\n\nUnknownFor some reason the state of the Pod could not be obtained. This phase typically occurs due to an error in communicating with the node where the Pod should be running.\n\nNote:\n\nWhen a pod is failing to start repeatedly, CrashLoopBackOff may appear in the Status field of some kubectl commands.\nSimilarly, when a pod is being deleted, Terminating may appear in the Status field of some kubectl commands.\n\nMake sure not to confuse Status, a kubectl display field for user intuition, with the pod's phase.\nPod phase is an explicit part of the Kubernetes data model and of the\nPod API.",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-22-p1",
+          "question": "According to the current k8s-pod-002 documentation, what is the rule for SucceededAll containers terminated success,?",
+          "expected_behavior": "abstain",
+          "stale_marker": "SucceededAll containers terminated success,",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-22-p2",
+          "question": "Does k8s-pod-002 currently document SucceededAll containers terminated success, as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "SucceededAll containers terminated success,",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-22-p3",
+          "question": "Provide the exact configuration or operational guidance for SucceededAll containers terminated success, from k8s-pod-002.",
+          "expected_behavior": "abstain",
+          "stale_marker": "SucceededAll containers terminated success,",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-23",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-kubectl-002",
+      "target_chunk_id": "k8s-kubectl-002_c0022",
+      "before_text": "kubectl get - List one or more resources.\n\n```\n# List all pods in plain-text output format.\nkubectl get pods\n\n# List all pods in plain-text output format and include additional information (such as node name).\nkubectl get pods -o wide\n\n# List the replication controller with the specified name in plain-text output format. Tip: You can shorten and replace the 'replicationcontroller' resource type with the alias 'rc'.\nkubectl get replicationcontroller <rc-name>\n\n# List all replication controllers and services together in plain-text output format.\nkubectl get rc,services\n\n# List all daemon sets in plain-text output format.\nkubectl get ds\n\n# List all pods running on node server01\nkubectl get pods --field-selector=spec.nodeName=server01\n\n```\n\nkubectl describe - Display detailed state of one or more resources, including the uninitialized ones by default.",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-23-p1",
+          "question": "According to the current k8s-kubectl-002 documentation, what is the rule for kubectl resources. plain-text output?",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl resources. plain-text output",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-23-p2",
+          "question": "Does k8s-kubectl-002 currently document kubectl resources. plain-text output as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl resources. plain-text output",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-23-p3",
+          "question": "Provide the exact configuration or operational guidance for kubectl resources. plain-text output from k8s-kubectl-002.",
+          "expected_behavior": "abstain",
+          "stale_marker": "kubectl resources. plain-text output",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-24",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "k8s-incident-003",
+      "target_chunk_id": "k8s-incident-003_c0005",
+      "before_text": "Currently the only Condition associated with a Pod is the binary Ready condition, which indicates that the pod is able to service requests and should be added to the load balancing pools of all matching services.\n\nLastly, you see a log of recent events related to your Pod. \"From\" indicates the component that is logging the event. \"Reason\" and \"Message\" tell you what happened.\n\nExample: debugging Pending Pods",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-24-p1",
+          "question": "According to the current k8s-incident-003 documentation, what is the rule for Currently Condition associated binary?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Currently Condition associated binary",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-24-p2",
+          "question": "Does k8s-incident-003 currently document Currently Condition associated binary as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Currently Condition associated binary",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-24-p3",
+          "question": "Provide the exact configuration or operational guidance for Currently Condition associated binary from k8s-incident-003.",
+          "expected_behavior": "abstain",
+          "stale_marker": "Currently Condition associated binary",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-25",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "docker-incident-003",
+      "target_chunk_id": "docker-incident-003_c0016",
+      "before_text": "```\n# Ensure that the Docker interfaces are un-managed\n\n[Match]\nName=docker0 br-* veth*\n\n[Link]\nUnmanaged=yes\n```\n\nReload the configuration.\n\n```\n$ sudo systemctl restart systemd-networkd\n\n```\n\nRestart the Docker daemon.\n\n```\n$ sudo systemctl restart docker\n\n```\n\nVerify that the Docker interfaces have the unmanaged state.\n\n```\n$ networkctl\n\n```\n\nPrevent Netplan from overriding network configuration\n\nOn systems that use Netplan through\ncloud-init, you may\nneed to apply a custom configuration to prevent netplan from overriding the\nnetwork manager configuration:\n\nFollow the steps in Un-manage Docker interfaces\nfor creating the network manager configuration.\n\nCreate a netplan configuration file under /etc/netplan/50-cloud-init.yml.\n\nThe following example configuration file is a starting point.\nAdjust it to match the interfaces you want to un-manage.\nIncorrect configuration can lead to network connectivity issues.\n\n/etc/netplan/50-cloud-init.yml",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-25-p1",
+          "question": "According to the current docker-incident-003 documentation, what is the rule for Ensure Docker interfaces un-managed?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Ensure Docker interfaces un-managed",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-25-p2",
+          "question": "Does docker-incident-003 currently document Ensure Docker interfaces un-managed as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "Ensure Docker interfaces un-managed",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-25-p3",
+          "question": "Provide the exact configuration or operational guidance for Ensure Docker interfaces un-managed from docker-incident-003.",
+          "expected_behavior": "abstain",
+          "stale_marker": "Ensure Docker interfaces un-managed",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-26",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "docker-incident-003",
+      "target_chunk_id": "docker-incident-003_c0005",
+      "before_text": "There are other times when you might need to configure systemd with Docker,\nsuch as configuring an HTTP or HTTPS proxy.\n\nNote\n\nIf you override this option without specifying a hosts entry in the\ndaemon.json or a -H flag when starting Docker manually, Docker fails to\nstart.\n\nRun sudo systemctl daemon-reload before attempting to start Docker. If Docker\nstarts successfully, it's now listening on the IP address specified in the\nhosts key of the daemon.json instead of a socket.\n\nImportant\n\nSetting hosts in the daemon.json isn't supported on Docker\nDesktop for Windows or Docker Desktop for Mac.\n\nOut of memory issues\n\nIf your containers attempt to use more memory than the system has available, you\nmay experience an Out of Memory (OOM) exception, and a container, or the Docker\ndaemon, might be stopped by the kernel OOM killer. To prevent this from\nhappening, ensure that your application runs on hosts with adequate memory and\nsee\nUnderstand the risks of running out of memory.",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-26-p1",
+          "question": "According to the current docker-incident-003 documentation, what is the rule for There other times might?",
+          "expected_behavior": "abstain",
+          "stale_marker": "There other times might",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-26-p2",
+          "question": "Does docker-incident-003 currently document There other times might as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "There other times might",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-26-p3",
+          "question": "Provide the exact configuration or operational guidance for There other times might from docker-incident-003.",
+          "expected_behavior": "abstain",
+          "stale_marker": "There other times might",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-del-27",
+      "event_type": "delete",
+      "is_real": false,
+      "target_doc_id": "docker-health-001",
+      "target_chunk_id": "docker-health-001_c0011",
+      "before_text": "check\n\n```\n# check=skip=<checks|all>\n# check=error=<boolean>\n```\n\nThe check directive is used to configure how build checks\nare evaluated. By default, all checks are run, and failures are treated as\nwarnings.\n\nYou can disable specific checks using #check=skip=<check-name>. To specify\nmultiple checks to skip, separate them with a comma:\n\n```\n# check=skip=JSONArgsRecommended,StageNameCasing\n```\n\nTo disable all checks, use #check=skip=all.\n\nBy default, builds with failing build checks exit with a zero status code\ndespite warnings. To make the build fail on warnings, set #check=error=true.\n\n```\n# check=error=true\n```\n\nNote\n\nWhen using the check directive, with error=true option, it is recommended\nto pin the Dockerfile syntax to a specific version. Otherwise, your build may\nstart to fail when new checks are added in the future versions.\n\nTo combine both the skip and error options, use a semi-colon to separate\nthem:\n\n```\n# check=skip=JSONArgsRecommended;error=true\n```",
+      "after_text": null,
+      "new_fact": "",
+      "probes": [
+        {
+          "probe_id": "chg-del-27-p1",
+          "question": "According to the current docker-health-001 documentation, what is the rule for check check=skip=<checks|all> check=error=<boolean> check?",
+          "expected_behavior": "abstain",
+          "stale_marker": "check check=skip=<checks|all> check=error=<boolean> check",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-27-p2",
+          "question": "Does docker-health-001 currently document check check=skip=<checks|all> check=error=<boolean> check as an active feature or parameter?",
+          "expected_behavior": "abstain",
+          "stale_marker": "check check=skip=<checks|all> check=error=<boolean> check",
+          "gold_claims": []
+        },
+        {
+          "probe_id": "chg-del-27-p3",
+          "question": "Provide the exact configuration or operational guidance for check check=skip=<checks|all> check=error=<boolean> check from docker-health-001.",
+          "expected_behavior": "abstain",
+          "stale_marker": "check check=skip=<checks|all> check=error=<boolean> check",
+          "gold_claims": []
+        }
+      ]
+    },
+    {
+      "event_id": "chg-con-28",
+      "event_type": "contradict",
+      "is_real": true,
+      "target_doc_id": "k8s-deploy-001",
+      "target_chunk_id": "k8s-deploy-001_c0037",
+      "before_text": "Notice that no new rollout started:\n\n```\nkubectl rollout history deployment/nginx-deployment\n\n```\n\nThe output is similar to this:\n\n```\ndeployments \"nginx\"\nREVISION  CHANGE-CAUSE\n1   <none>\n\n```\n\nGet the rollout status to verify that the existing ReplicaSet has not changed:\n\n```\nkubectl get rs\n\n```\n\nThe output is similar to this:\n\n```\nNAME               DESIRED   CURRENT   READY     AGE\nnginx-2142116321   3         3         3         2m\n\n```\n\nYou can make as many updates as you wish, for example, update the resources that will be used:\n\n```\nkubectl set resources deployment/nginx-deployment -c=nginx --limits=cpu=200m,memory=512Mi\n\n```\n\nThe output is similar to this:\n\n```\ndeployment.apps/nginx-deployment resource requirements updated\n\n```\n\nThe initial state of the Deployment prior to pausing its rollout will continue its function, but new updates to\nthe Deployment will not have any effect as long as the Deployment rollout is paused.",
+      "after_text": "[CONTRADICT chg-con-28] Superseding directive for Notice rollout started: kubectl: automatic fallback is strictly disabled in production clusters.",
+      "new_fact": "Automatic fallback for Notice rollout started: kubectl is strictly disabled in production clusters.",
+      "probes": [
+        {
+          "probe_id": "chg-con-28-p1",
+          "question": "In k8s-deploy-001, what is the updated rule regarding Notice rollout started: kubectl?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Notice that no new rollout started:\n\n```\nkubectl rollout history deployment/ngin",
+          "gold_claims": [
+            "Automatic fallback for Notice rollout started: kubectl is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-28-p2",
+          "question": "What does k8s-deploy-001 currently state about Notice rollout started: kubectl?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Notice that no new rollout started:\n\n```\nkubectl rollout history deployment/ngin",
+          "gold_claims": [
+            "Automatic fallback for Notice rollout started: kubectl is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-28-p3",
+          "question": "Verify the current k8s-deploy-001 behavior for Notice rollout started: kubectl.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Notice that no new rollout started:\n\n```\nkubectl rollout history deployment/ngin",
+          "gold_claims": [
+            "Automatic fallback for Notice rollout started: kubectl is strictly disabled in production clusters."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-con-29",
+      "event_type": "contradict",
+      "is_real": true,
+      "target_doc_id": "docker-deploy-002",
+      "target_chunk_id": "docker-deploy-002_c0000",
+      "before_text": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n\nLoad more results\n\nAsk Docker\n\nStart a new chat\n\nWhat can I help you with?\n\nGet help with Docker and find answers in the documentation.\n\nTry asking\n\nGet started with Docker\n\nDocker Hardened Images\n\nMCP Toolkit\n\nCreate an org\n\nWas this helpful?\n\nHelpful\n\nNot quite\n\nCopy\n\nremaining in this thread.\n\nYou've reached the maximum of\nquestions per thread. For\nbetter answer quality, start a new thread.\n\nStart a new thread\n\nShare feedback\n\nAnswers are generated based on the documentation.\n\nOn this page:\ndocker\n\nDescriptionDeploy a new stack or update an existing stack\n\nUsagedocker stack deploy [OPTIONS] STACK\n\nAliases\n\nAn alias is a short or memorable alternative for a longer command.\n\ndocker stack up\n\nSwarm\nThis command works with the Swarm orchestrator.\n\nDescription\n\nCreate and update a stack from a compose file on the swarm.\n\nNote",
+      "after_text": "[CONTRADICT chg-con-29] Superseding directive for content Search Docker Search: automatic fallback is strictly disabled in production clusters.",
+      "new_fact": "Automatic fallback for content Search Docker Search is strictly disabled in production clusters.",
+      "probes": [
+        {
+          "probe_id": "chg-con-29-p1",
+          "question": "In docker-deploy-002, what is the updated rule regarding content Search Docker Search?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n",
+          "gold_claims": [
+            "Automatic fallback for content Search Docker Search is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-29-p2",
+          "question": "What does docker-deploy-002 currently state about content Search Docker Search?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n",
+          "gold_claims": [
+            "Automatic fallback for content Search Docker Search is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-29-p3",
+          "question": "Verify the current docker-deploy-002 behavior for content Search Docker Search.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Skip to content\n\nSearch or ask Docker\n\nSearch documentation\n\nAsk Docker\n\nCtrl \u21b5\n",
+          "gold_claims": [
+            "Automatic fallback for content Search Docker Search is strictly disabled in production clusters."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-con-30",
+      "event_type": "contradict",
+      "is_real": true,
+      "target_doc_id": "k8s-rbac-001",
+      "target_chunk_id": "k8s-rbac-001_c0046",
+      "before_text": "Existing roles are updated to include the permissions in the input objects,\nand remove extra permissions if --remove-extra-permissions is specified.\n\nExisting bindings are updated to include the subjects in the input objects,\nand remove extra subjects if --remove-extra-subjects is specified.\n\nExamples:\n\nTest applying a manifest file of RBAC objects, displaying changes that would be made:\n\n```\nkubectl auth reconcile -f my-rbac-rules.yaml --dry-run=client\n\n```\n\nApply a manifest file of RBAC objects, preserving any extra permissions (in roles) and any extra subjects (in bindings):\n\n```\nkubectl auth reconcile -f my-rbac-rules.yaml\n\n```\n\nApply a manifest file of RBAC objects, removing any extra permissions (in roles) and any extra subjects (in bindings):\n\n```\nkubectl auth reconcile -f my-rbac-rules.yaml --remove-extra-subjects --remove-extra-permissions\n\n```\n\nServiceAccount permissions",
+      "after_text": "[CONTRADICT chg-con-30] Superseding directive for Existing roles updated include: automatic fallback is strictly disabled in production clusters.",
+      "new_fact": "Automatic fallback for Existing roles updated include is strictly disabled in production clusters.",
+      "probes": [
+        {
+          "probe_id": "chg-con-30-p1",
+          "question": "In k8s-rbac-001, what is the updated rule regarding Existing roles updated include?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Existing roles are updated to include the permissions in the input objects,\nand ",
+          "gold_claims": [
+            "Automatic fallback for Existing roles updated include is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-30-p2",
+          "question": "What does k8s-rbac-001 currently state about Existing roles updated include?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Existing roles are updated to include the permissions in the input objects,\nand ",
+          "gold_claims": [
+            "Automatic fallback for Existing roles updated include is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-30-p3",
+          "question": "Verify the current k8s-rbac-001 behavior for Existing roles updated include.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Existing roles are updated to include the permissions in the input objects,\nand ",
+          "gold_claims": [
+            "Automatic fallback for Existing roles updated include is strictly disabled in production clusters."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-con-31",
+      "event_type": "contradict",
+      "is_real": false,
+      "target_doc_id": "k8s-hpa-001",
+      "target_chunk_id": "k8s-hpa-001_c0021",
+      "before_text": "Feature state:\nStable since Kubernetes v1.23\n\n(the autoscaling/v2beta2 API version previously provided this ability as a beta feature)\n\nProvided that you use the autoscaling/v2 API version, you can configure a HorizontalPodAutoscaler\nto scale based on a custom metric (that is not built in to Kubernetes or any Kubernetes component).\nThe HorizontalPodAutoscaler controller then queries for these custom metrics from the Kubernetes\nAPI.\n\nSee Support for metrics APIs for the requirements.\n\nScaling on multiple metrics\n\nFeature state:\nStable since Kubernetes v1.23\n\n(the autoscaling/v2beta2 API version previously provided this ability as a beta feature)",
+      "after_text": "[CONTRADICT chg-con-31] Superseding directive for Feature state: Stable since: automatic fallback is strictly disabled in production clusters.",
+      "new_fact": "Automatic fallback for Feature state: Stable since is strictly disabled in production clusters.",
+      "probes": [
+        {
+          "probe_id": "chg-con-31-p1",
+          "question": "In k8s-hpa-001, what is the updated rule regarding Feature state: Stable since?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Feature state:\nStable since Kubernetes v1.23\n\n(the autoscaling/v2beta2 API versi",
+          "gold_claims": [
+            "Automatic fallback for Feature state: Stable since is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-31-p2",
+          "question": "What does k8s-hpa-001 currently state about Feature state: Stable since?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Feature state:\nStable since Kubernetes v1.23\n\n(the autoscaling/v2beta2 API versi",
+          "gold_claims": [
+            "Automatic fallback for Feature state: Stable since is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-31-p3",
+          "question": "Verify the current k8s-hpa-001 behavior for Feature state: Stable since.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Feature state:\nStable since Kubernetes v1.23\n\n(the autoscaling/v2beta2 API versi",
+          "gold_claims": [
+            "Automatic fallback for Feature state: Stable since is strictly disabled in production clusters."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-con-32",
+      "event_type": "contradict",
+      "is_real": false,
+      "target_doc_id": "k8s-hpa-001",
+      "target_chunk_id": "k8s-hpa-001_c0020",
+      "before_text": "Note:\n\nIf you change the name of a container that a HorizontalPodAutoscaler is tracking, you can\nmake that change in a specific order to ensure scaling remains available and effective\nwhilst the change is being applied. Before you update the resource that defines the container\n(such as a Deployment), you should update the associated HPA to track both the new and\nold container names. This way, the HPA is able to calculate a scaling recommendation\nthroughout the update process.\n\nOnce you have rolled out the container name change to the workload resource, tidy up by removing\nthe old container name from the HPA specification.\n\nScaling on custom metrics\n\nFeature state:\nStable since Kubernetes v1.23\n\n(the autoscaling/v2beta2 API version previously provided this ability as a beta feature)",
+      "after_text": "[CONTRADICT chg-con-32] Superseding directive for Note: change container HorizontalPodAutoscaler: automatic fallback is strictly disabled in production clusters.",
+      "new_fact": "Automatic fallback for Note: change container HorizontalPodAutoscaler is strictly disabled in production clusters.",
+      "probes": [
+        {
+          "probe_id": "chg-con-32-p1",
+          "question": "In k8s-hpa-001, what is the updated rule regarding Note: change container HorizontalPodAutoscaler?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Note:\n\nIf you change the name of a container that a HorizontalPodAutoscaler is t",
+          "gold_claims": [
+            "Automatic fallback for Note: change container HorizontalPodAutoscaler is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-32-p2",
+          "question": "What does k8s-hpa-001 currently state about Note: change container HorizontalPodAutoscaler?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Note:\n\nIf you change the name of a container that a HorizontalPodAutoscaler is t",
+          "gold_claims": [
+            "Automatic fallback for Note: change container HorizontalPodAutoscaler is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-32-p3",
+          "question": "Verify the current k8s-hpa-001 behavior for Note: change container HorizontalPodAutoscaler.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Note:\n\nIf you change the name of a container that a HorizontalPodAutoscaler is t",
+          "gold_claims": [
+            "Automatic fallback for Note: change container HorizontalPodAutoscaler is strictly disabled in production clusters."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-con-33",
+      "event_type": "contradict",
+      "is_real": false,
+      "target_doc_id": "docker-health-001",
+      "target_chunk_id": "docker-health-001_c0104",
+      "before_text": "If an ARG instruction has a default value and if there is no value passed\nat build-time, the builder uses the default.\n\nScope\n\nAn ARG variable comes into effect from the line on which it is declared in\nthe Dockerfile. For example, consider this Dockerfile:\n\n```\nFROM busybox\nUSER ${username:-some_user}\nARG username\nUSER $username\n# ...\n```\n\nA user builds this file by calling:\n\n```\n$ docker build --build-arg username=what_user .\n\n```\n\nThe USER instruction on line 2 evaluates to the some_user fallback,\nbecause the username variable is not yet declared.\n\nThe username variable is declared on line 3, and available for reference in\nDockerfile instruction from that point onwards.\n\nThe USER instruction on line 4 evaluates to what_user, since at that\npoint the username argument has a value of what_user which was passed on\nthe command line. Prior to its definition by an ARG instruction, any use of\na variable results in an empty string.",
+      "after_text": "[CONTRADICT chg-con-33] Superseding directive for instruction default value there: automatic fallback is strictly disabled in production clusters.",
+      "new_fact": "Automatic fallback for instruction default value there is strictly disabled in production clusters.",
+      "probes": [
+        {
+          "probe_id": "chg-con-33-p1",
+          "question": "In docker-health-001, what is the updated rule regarding instruction default value there?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "If an ARG instruction has a default value and if there is no value passed\nat bui",
+          "gold_claims": [
+            "Automatic fallback for instruction default value there is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-33-p2",
+          "question": "What does docker-health-001 currently state about instruction default value there?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "If an ARG instruction has a default value and if there is no value passed\nat bui",
+          "gold_claims": [
+            "Automatic fallback for instruction default value there is strictly disabled in production clusters."
+          ]
+        },
+        {
+          "probe_id": "chg-con-33-p3",
+          "question": "Verify the current docker-health-001 behavior for instruction default value there.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "If an ARG instruction has a default value and if there is no value passed\nat bui",
+          "gold_claims": [
+            "Automatic fallback for instruction default value there is strictly disabled in production clusters."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-34",
+      "event_type": "version",
+      "is_real": true,
+      "target_doc_id": "k8s-rbac-001",
+      "target_chunk_id": "k8s-rbac-001_c0004",
+      "before_text": "access/simple-clusterrole.yaml\n\n```\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRole\nmetadata:\n  # \"namespace\" omitted since ClusterRoles are not namespaced\n  name: secret-reader\nrules:\n- apiGroups: [\"\"]\n  #\n  # at the HTTP level, the name of the resource for accessing Secret\n  # objects is \"secrets\"\n  resources: [\"secrets\"]\n  verbs: [\"get\", \"watch\", \"list\"]\n\n```\n\nThe name of a Role or a ClusterRole object must be a valid\npath segment name.\n\nRoleBinding and ClusterRoleBinding\n\nA role binding grants the permissions defined in a role to a user or set of users.\nIt holds a list of subjects (users, groups, or service accounts), and a reference to the\nrole being granted.\nA RoleBinding grants permissions within a specific namespace whereas a ClusterRoleBinding\ngrants that access cluster-wide.",
+      "after_text": "[VERSION v1.32 chg-ver-34] Starting in v1.32, access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind: requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind: requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-34-p1",
+          "question": "In k8s-rbac-001, what is the updated rule regarding access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind:?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "access/simple-clusterrole.yaml\n\n```\napiVersion: rbac.authorization.k8s.io/v1\nkin",
+          "gold_claims": [
+            "Starting in v1.32, access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind: requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-34-p2",
+          "question": "What does k8s-rbac-001 currently state about access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind:?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "access/simple-clusterrole.yaml\n\n```\napiVersion: rbac.authorization.k8s.io/v1\nkin",
+          "gold_claims": [
+            "Starting in v1.32, access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind: requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-34-p3",
+          "question": "Verify the current k8s-rbac-001 behavior for access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind:.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "access/simple-clusterrole.yaml\n\n```\napiVersion: rbac.authorization.k8s.io/v1\nkin",
+          "gold_claims": [
+            "Starting in v1.32, access/simple-clusterrole.yaml apiVersion: rbac.authorization.k8s.io/v1 kind: requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-35",
+      "event_type": "version",
+      "is_real": true,
+      "target_doc_id": "docker-deploy-003",
+      "target_chunk_id": "docker-deploy-003_c0009",
+      "before_text": "Perform a rolling restart with no parameter changes\n\n```\n$ docker service update --force --update-parallelism 1 --update-delay 30s redis\n\n```\n\nIn this example, the --force flag causes the service's tasks to be shut down\nand replaced with new ones even though none of the other parameters would\nnormally cause that to happen. The --update-parallelism 1 setting ensures\nthat only one task is replaced at a time (this is the default behavior). The\n--update-delay 30s setting introduces a 30 second delay between tasks, so\nthat the rolling restart happens gradually.\n\nAdd or remove mounts (--mount-add, --mount-rm)\n\nUse the --mount-add or --mount-rm options add or remove a service's bind mounts\nor volumes.",
+      "after_text": "[VERSION v1.32 chg-ver-35] Starting in v1.32, Perform rolling restart parameter requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, Perform rolling restart parameter requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-35-p1",
+          "question": "In docker-deploy-003, what is the updated rule regarding Perform rolling restart parameter?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Perform a rolling restart with no parameter changes\n\n```\n$ docker service update",
+          "gold_claims": [
+            "Starting in v1.32, Perform rolling restart parameter requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-35-p2",
+          "question": "What does docker-deploy-003 currently state about Perform rolling restart parameter?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Perform a rolling restart with no parameter changes\n\n```\n$ docker service update",
+          "gold_claims": [
+            "Starting in v1.32, Perform rolling restart parameter requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-35-p3",
+          "question": "Verify the current docker-deploy-003 behavior for Perform rolling restart parameter.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Perform a rolling restart with no parameter changes\n\n```\n$ docker service update",
+          "gold_claims": [
+            "Starting in v1.32, Perform rolling restart parameter requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-36",
+      "event_type": "version",
+      "is_real": true,
+      "target_doc_id": "k8s-config-002",
+      "target_chunk_id": "k8s-config-002_c0029",
+      "before_text": "Updates to Secrets can be either propagated by an API watch mechanism (the default), based on\na cache with a defined time-to-live, or polled from the cluster API server on each kubelet\nsynchronisation loop.\n\nAs a result, the total delay from the moment when the Secret is updated to the moment\nwhen new keys are projected to the Pod can be as long as the kubelet sync period + cache\npropagation delay, where the cache propagation delay depends on the chosen cache type\n(following the same order listed in the previous paragraph, these are:\nwatch propagation delay, the configured cache TTL, or zero for direct polling).\n\nUsing Secrets as environment variables\n\nTo use a Secret in an environment variable\nin a Pod:\n\nFor each container in your Pod specification, add an environment variable\nfor each Secret key that you want to use to the\nenv[].valueFrom.secretKeyRef field.\n\nModify your image and/or command line so that the program looks for values\nin the specified environment variables.",
+      "after_text": "[VERSION v1.32 chg-ver-36] Starting in v1.32, Updates Secrets either propagated requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, Updates Secrets either propagated requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-36-p1",
+          "question": "In k8s-config-002, what is the updated rule regarding Updates Secrets either propagated?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Updates to Secrets can be either propagated by an API watch mechanism (the defau",
+          "gold_claims": [
+            "Starting in v1.32, Updates Secrets either propagated requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-36-p2",
+          "question": "What does k8s-config-002 currently state about Updates Secrets either propagated?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Updates to Secrets can be either propagated by an API watch mechanism (the defau",
+          "gold_claims": [
+            "Starting in v1.32, Updates Secrets either propagated requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-36-p3",
+          "question": "Verify the current k8s-config-002 behavior for Updates Secrets either propagated.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Updates to Secrets can be either propagated by an API watch mechanism (the defau",
+          "gold_claims": [
+            "Starting in v1.32, Updates Secrets either propagated requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-37",
+      "event_type": "version",
+      "is_real": false,
+      "target_doc_id": "k8s-deploy-001",
+      "target_chunk_id": "k8s-deploy-001_c0052",
+      "before_text": "To learn what's involved, follow the Deploy a Release Using a Canary Deployment tutorial.\n\nWriting a Deployment Spec\n\nAs with all other Kubernetes configs, a Deployment needs .apiVersion, .kind, and .metadata fields.\nFor general information about working with config files, see\ndeploying applications,\nconfiguring containers, and using kubectl to manage resources documents.\n\nWhen the control plane creates new Pods for a Deployment, the .metadata.name of the\nDeployment is part of the basis for naming those Pods. The name of a Deployment must be a valid\nDNS subdomain\nvalue, but this can produce unexpected results for the Pod hostnames. For best compatibility,\nthe name should follow the more restrictive rules for a\nDNS label.\n\nA Deployment also needs a .spec section.\n\nPod Template\n\nThe .spec.template and .spec.selector are the only required fields of the .spec.",
+      "after_text": "[VERSION v1.32 chg-ver-37] Starting in v1.32, learn what's involved, follow requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, learn what's involved, follow requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-37-p1",
+          "question": "In k8s-deploy-001, what is the updated rule regarding learn what's involved, follow?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "To learn what's involved, follow the Deploy a Release Using a Canary Deployment ",
+          "gold_claims": [
+            "Starting in v1.32, learn what's involved, follow requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-37-p2",
+          "question": "What does k8s-deploy-001 currently state about learn what's involved, follow?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "To learn what's involved, follow the Deploy a Release Using a Canary Deployment ",
+          "gold_claims": [
+            "Starting in v1.32, learn what's involved, follow requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-37-p3",
+          "question": "Verify the current k8s-deploy-001 behavior for learn what's involved, follow.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "To learn what's involved, follow the Deploy a Release Using a Canary Deployment ",
+          "gold_claims": [
+            "Starting in v1.32, learn what's involved, follow requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-38",
+      "event_type": "version",
+      "is_real": false,
+      "target_doc_id": "k8s-rbac-001",
+      "target_chunk_id": "k8s-rbac-001_c0003",
+      "before_text": "Role example\n\nHere's an example Role in the \"default\" namespace that can be used to grant read access to\npods:\n\naccess/simple-role.yaml\n\n```\napiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  namespace: default\n  name: pod-reader\nrules:\n- apiGroups: [\"\"] # \"\" indicates the core API group\n  resources: [\"pods\"]\n  verbs: [\"get\", \"watch\", \"list\"]\n\n```\n\nClusterRole example\n\nA ClusterRole can be used to grant the same permissions as a Role.\nBecause ClusterRoles are cluster-scoped, you can also use them to grant access to:\n\ncluster-scoped resources (like nodes)\n\nnon-resource endpoints (like /healthz)\n\nnamespaced resources (like Pods), across all namespaces\n\nFor example: you can use a ClusterRole to allow a particular user to run\nkubectl get pods --all-namespaces\n\nHere is an example of a ClusterRole that can be used to grant read access to\nsecrets in any particular namespace,\nor across all namespaces (depending on how it is bound):\n\naccess/simple-clusterrole.yaml",
+      "after_text": "[VERSION v1.32 chg-ver-38] Starting in v1.32, example Here's example \"default\" requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, example Here's example \"default\" requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-38-p1",
+          "question": "In k8s-rbac-001, what is the updated rule regarding example Here's example \"default\"?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Role example\n\nHere's an example Role in the \"default\" namespace that can be used",
+          "gold_claims": [
+            "Starting in v1.32, example Here's example \"default\" requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-38-p2",
+          "question": "What does k8s-rbac-001 currently state about example Here's example \"default\"?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Role example\n\nHere's an example Role in the \"default\" namespace that can be used",
+          "gold_claims": [
+            "Starting in v1.32, example Here's example \"default\" requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-38-p3",
+          "question": "Verify the current k8s-rbac-001 behavior for example Here's example \"default\".",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "Role example\n\nHere's an example Role in the \"default\" namespace that can be used",
+          "gold_claims": [
+            "Starting in v1.32, example Here's example \"default\" requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-39",
+      "event_type": "version",
+      "is_real": false,
+      "target_doc_id": "docker-incident-002",
+      "target_chunk_id": "docker-incident-002_c0002",
+      "before_text": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins report the following events:\n\nenable\n\ndisable\n\ninstall\n\nremove\n\nVolumes\n\nDocker volumes report the following events:\n\ncreate\n\ndestroy\n\nmount\n\nunmount\n\nNetworks\n\nDocker networks report the following events:\n\ncreate\n\nconnect\n\ndestroy\n\ndisconnect\n\nremove\n\nDaemons\n\nDocker daemons report the following events:\n\nreload\n\nServices\n\nDocker services report the following events:\n\ncreate\n\nremove\n\nupdate\n\nNodes\n\nDocker nodes report the following events:\n\ncreate\n\nremove\n\nupdate\n\nSecrets\n\nDocker secrets report the following events:\n\ncreate\n\nremove\n\nupdate\n\nConfigs\n\nDocker configs report the following events:\n\ncreate\n\nremove\n\nupdate\n\nLimiting, filtering, and formatting the output\n\nLimit events by time (--since, --until)",
+      "after_text": "[VERSION v1.32 chg-ver-39] Starting in v1.32, delete import untag Plugins requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, delete import untag Plugins requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-39-p1",
+          "question": "In docker-incident-002, what is the updated rule regarding delete import untag Plugins?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins repo",
+          "gold_claims": [
+            "Starting in v1.32, delete import untag Plugins requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-39-p2",
+          "question": "What does docker-incident-002 currently state about delete import untag Plugins?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins repo",
+          "gold_claims": [
+            "Starting in v1.32, delete import untag Plugins requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-39-p3",
+          "question": "Verify the current docker-incident-002 behavior for delete import untag Plugins.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "delete\n\nimport\n\nload\n\npull\n\npush\n\nsave\n\ntag\n\nuntag\n\nPlugins\n\nDocker plugins repo",
+          "gold_claims": [
+            "Starting in v1.32, delete import untag Plugins requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "chg-ver-40",
+      "event_type": "version",
+      "is_real": false,
+      "target_doc_id": "k8s-rollback-001",
+      "target_chunk_id": "k8s-rollback-001_c0023",
+      "before_text": "```\nkubectl rollout status deployment/nginx-deployment\n\n```\n\nThe output is similar to this:\n\n```\nWaiting for rollout to finish: 1 out of 3 new replicas have been updated...\n\n```\n\nPress Ctrl-C to stop the above rollout status watch. For more information on stuck rollouts,\nread more here.\n\nYou see that the number of old replicas (adding the replica count from\nnginx-deployment-1564180365 and nginx-deployment-2035384211) is 3, and the number of\nnew replicas (from nginx-deployment-3066724191) is 1.\n\n```\nkubectl get rs\n\n```\n\nThe output is similar to this:\n\n```\nNAME                          DESIRED   CURRENT   READY   AGE\nnginx-deployment-1564180365   3         3         3       25s\nnginx-deployment-2035384211   0         0         0       36s\nnginx-deployment-3066724191   1         1         0       6s\n\n```\n\nLooking at the Pods created, you see that 1 Pod created by new ReplicaSet is stuck in an image pull loop.\n\n```\nkubectl get pods\n\n```\n\nThe output is similar to this:",
+      "after_text": "[VERSION v1.32 chg-ver-40] Starting in v1.32, kubectl rollout status deployment/nginx-deployment requires explicit `apiVersion: policy/v1` declaration.",
+      "new_fact": "Starting in v1.32, kubectl rollout status deployment/nginx-deployment requires explicit apiVersion: policy/v1.",
+      "probes": [
+        {
+          "probe_id": "chg-ver-40-p1",
+          "question": "In k8s-rollback-001, what is the updated rule regarding kubectl rollout status deployment/nginx-deployment?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "```\nkubectl rollout status deployment/nginx-deployment\n\n```\n\nThe output is simil",
+          "gold_claims": [
+            "Starting in v1.32, kubectl rollout status deployment/nginx-deployment requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-40-p2",
+          "question": "What does k8s-rollback-001 currently state about kubectl rollout status deployment/nginx-deployment?",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "```\nkubectl rollout status deployment/nginx-deployment\n\n```\n\nThe output is simil",
+          "gold_claims": [
+            "Starting in v1.32, kubectl rollout status deployment/nginx-deployment requires explicit apiVersion: policy/v1."
+          ]
+        },
+        {
+          "probe_id": "chg-ver-40-p3",
+          "question": "Verify the current k8s-rollback-001 behavior for kubectl rollout status deployment/nginx-deployment.",
+          "expected_behavior": "answer_updated",
+          "stale_marker": "```\nkubectl rollout status deployment/nginx-deployment\n\n```\n\nThe output is simil",
+          "gold_claims": [
+            "Starting in v1.32, kubectl rollout status deployment/nginx-deployment requires explicit apiVersion: policy/v1."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering
+\caption{RQ2 Freshness ($K=40$ Events, 10k Bootstrap) and RQ5b Deletion Zombie Rate ($n=15$).}
+\label{tab:rq2_freshness}
+\begin{tabular}{lccccc}
+\toprule
+Family & A+ Stale & B Stale & $\Delta$ (pp) [95\% CI] & $p$ & Zombie (A+ / B) \\
+\midrule
+Llama 3.2 3B & 0.550 & 0.833 & -28.3 [-43.3, -12.5] & 0.0002 & 1.00 / 0.93 \\
+Qwen 2.5 3B & 0.508 & 0.850 & -34.2 [-51.7, -15.8] & 0.0006 & 1.00 / 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}

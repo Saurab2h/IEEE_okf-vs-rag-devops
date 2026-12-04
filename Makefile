@@ -20,4 +20,4 @@ clean:
 	@echo "Cleaned cache artifacts."
 
 paper-assets:
-	@echo "Paper assets generation will be enabled after experimental runs."
+	$(VENV_PYTHON) src/paper/generate_assets.py

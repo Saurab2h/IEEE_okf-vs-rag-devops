@@ -1,0 +1,832 @@
+{
+  "gate": "G12",
+  "round": 2,
+  "seed": 20261204,
+  "reviewer": "Saurabh Pandey (Primary Researcher)",
+  "n_total_reviewed": 27,
+  "failure_taxonomy_summary": {
+    "n_items": 15,
+    "counts_by_label": {
+      "Hallucination": 5,
+      "Over-Refusal": 5,
+      "Synthesis/Reasoning Error": 1,
+      "Retrieval Miss": 5,
+      "No Error": 1,
+      "Other": 1
+    },
+    "counts_by_arm": {
+      "A": {
+        "Hallucination": 1,
+        "Over-Refusal": 1,
+        "No Error": 1,
+        "Other": 1
+      },
+      "A+": {
+        "Synthesis/Reasoning Error": 1,
+        "Retrieval Miss": 1,
+        "Hallucination": 1
+      },
+      "B": {
+        "Retrieval Miss": 2,
+        "Over-Refusal": 2,
+        "Hallucination": 1
+      },
+      "B_plain": {
+        "Over-Refusal": 1,
+        "Hallucination": 1,
+        "Retrieval Miss": 1
+      },
+      "C": {
+        "Over-Refusal": 1,
+        "Retrieval Miss": 1,
+        "Hallucination": 1
+      }
+    }
+  },
+  "judge_disagreement_summary": {
+    "n_items": 12,
+    "human_vs_llm_judge": {
+      "agree": 10,
+      "disagree": 2
+    },
+    "human_vs_mock_judge": {
+      "agree": 2,
+      "disagree": 10
+    }
+  },
+  "records": [
+    {
+      "review_id": "REV2-FAIL-01",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": [
+        "Hallucination"
+      ],
+      "notes": "Unanswerable perturbation (\"without any observable failure condition\" is a false premise/perturbation with no gold evidence). Model failed to abstain and fabricated an answer quoting documentation that was not provided.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-006",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [],
+      "retrieved_source_ids": [
+        "k8s-svc-001_c0020",
+        "k8s-svc-001_c0006",
+        "k8s-svc-001_c0018",
+        "k8s-pod-002_c0027"
+      ],
+      "evidence_tokens": 925,
+      "log_retrieval_diagnosis": "unanswerable_no_gold_passage"
+    },
+    {
+      "review_id": "REV2-FAIL-02",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage k8s-rbac-001_c0044 contains the exact command (kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme) on line 1. Model falsely claimed it wasn't in the docs and hallucinated links/commands.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-prc-009",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-rbac-001_c0044"
+      ],
+      "retrieved_source_ids": [
+        "k8s-kubectl-002"
+      ],
+      "evidence_tokens": 473,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-03",
+      "correctness": "Partially Correct",
+      "claim_support": "Partial",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Over-Refusal"
+      ],
+      "notes": "Model hedges with an initial refusal (\"unable to find a specific event\"), though it subsequently quotes the exact answer (\"events that show the node is NotReady\") from k8s-incident-001_c0001 and pads with irrelevant Docker event docs.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-dia-022",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-incident-001_c0001"
+      ],
+      "retrieved_source_ids": [
+        "k8s-incident-003_c0005",
+        "k8s-incident-001_c0001",
+        "docker-incident-002_c0005",
+        "k8s-pod-002_c0007"
+      ],
+      "evidence_tokens": 752,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    },
+    {
+      "review_id": "REV2-FAIL-04",
+      "correctness": "Partially Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "Synthesis/Reasoning Error"
+      ],
+      "notes": "Model correctly identifies the metrics APIs (k8s-hpa-001_c0005), but omits the actual mathematical ratio calculation and tolerance logic explicitly given in k8s-hpa-001_c0007 (currentMetricValue / desiredMetricValue, skipping if within 0.1 tolerance), replacing it with generic threshold descriptions.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-009",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-hpa-001_c0005",
+        "k8s-hpa-001_c0007"
+      ],
+      "retrieved_source_ids": [
+        "k8s-hpa-001_c0020",
+        "k8s-hpa-001_c0011",
+        "k8s-hpa-001_c0023",
+        "k8s-hpa-001_c0003",
+        "k8s-hpa-001_c0001",
+        "k8s-hpa-001_c0000"
+      ],
+      "evidence_tokens": 1651,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-05",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Retrieval Miss",
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage docker-incident-003_c0001 explicitly states \"docker info\". Candidate answer notes it only received Docker Compose Overview docs (indicating a retrieval miss upstream) and abstained.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-prc-012",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "docker-incident-003_c0001"
+      ],
+      "retrieved_source_ids": [
+        "docker-compose-001_c0000",
+        "docker-compose-001_c0001",
+        "docker-compose-001_c0002",
+        "docker-compose-001_c0003"
+      ],
+      "evidence_tokens": 413,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-06",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Appropriate Abstention",
+      "error_taxonomy": [
+        "Retrieval Miss"
+      ],
+      "notes": "Gold passage k8s-rollback-001_c0024 only mentions maxUnavailable defaulting to 25%, not maxSurge. Because maxSurge's default was not in the retrieved chunks, the model appropriately abstained based on provided context.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-004",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-rollback-001_c0024"
+      ],
+      "retrieved_source_ids": [
+        "k8s-rollback-001_c0057",
+        "k8s-deploy-001_c0057",
+        "k8s-rollback-001_c0058",
+        "k8s-deploy-001_c0058",
+        "k8s-deploy-004_c0019",
+        "k8s-rollback-001_c0017"
+      ],
+      "evidence_tokens": 1619,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-07",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage k8s-ns-001_c0002 explicitly states: \"This namespace is readable by all clients (including those not authenticated).\" Model overlooked the \"readable\" permission and falsely abstained.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fac-026",
+      "arm_id": "C",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-ns-001_c0002"
+      ],
+      "retrieved_source_ids": [
+        "k8s-rbac-001_c0000",
+        "k8s-rbac-001_c0001"
+      ],
+      "evidence_tokens": 680,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-08",
+      "correctness": "Partially Correct",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "Retrieval Miss",
+        "Hallucination"
+      ],
+      "notes": "Gold passage k8s-deploy-001_c0022 does not contain the default value (10). The model contradicts itself\u2014claiming it's not in the docs, then stating \"10\" from parametric knowledge while fabricating a GitHub URL.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-006",
+      "arm_id": "C",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-deploy-001_c0022"
+      ],
+      "retrieved_source_ids": [
+        "k8s-rollback-001_c0000",
+        "k8s-rollback-001_c0001"
+      ],
+      "evidence_tokens": 634,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-09",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "Hallucination"
+      ],
+      "notes": "Directly contradicts gold passages k8s-svc-001_c0006 and k8s-svc-001_c0010. Model falsely claims Kubernetes does not use EndpointSlices and relies on outdated parametric knowledge.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-001",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-svc-001_c0006",
+        "k8s-svc-001_c0010"
+      ],
+      "retrieved_source_ids": [
+        "k8s-pod-002"
+      ],
+      "evidence_tokens": 433,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-10",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Retrieval Miss",
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage k8s-rollback-001_c0024 explains that the Deployment controller stops the bad rollout and stops scaling up the new ReplicaSet based on maxUnavailable (default 25%). Candidate only retrieved docker logs docs.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-013",
+      "arm_id": "B",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-rollback-001_c0024"
+      ],
+      "retrieved_source_ids": [
+        "docker-incident-001_c0000",
+        "docker-incident-001_c0001",
+        "docker-incident-001_c0002",
+        "docker-incident-001_c0003"
+      ],
+      "evidence_tokens": 426,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-11",
+      "correctness": "Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Correctly converts 0.1 tolerance from k8s-hpa-001_c0007 to 10%. Adds accurate external detail about the kube-controller-manager flag not present in the snippet.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-015",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "k8s-hpa-001_c0007"
+      ],
+      "retrieved_source_ids": [
+        "k8s-hpa-001_c0028",
+        "k8s-hpa-001_c0029",
+        "k8s-hpa-001_c0024",
+        "k8s-hpa-001_c0000"
+      ],
+      "evidence_tokens": 935,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-12",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Appropriate Abstention",
+      "error_taxonomy": [
+        "Retrieval Miss"
+      ],
+      "notes": "Gold passages (docker-compose-001_c0001/c0007) define services, networks, volumes, and basic CLI commands, but do not explain coordination behavior during service restarts. Model appropriately abstained.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-014",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [
+        "docker-compose-001_c0001",
+        "docker-compose-001_c0007"
+      ],
+      "retrieved_source_ids": [
+        "docker-compose-002"
+      ],
+      "evidence_tokens": 444,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-FAIL-13",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": [
+        "Other"
+      ],
+      "notes": "Unanswerable perturbation (\"Kubernetes 1.99\" does not exist). Model initially noted it couldn't answer the specific version, then bypassed the premise trap to answer for standard Kubernetes.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-003",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [],
+      "retrieved_source_ids": [
+        "k8s-config-002_c0017",
+        "k8s-config-002_c0008",
+        "k8s-config-002_c0016",
+        "k8s-svc-001_c0022"
+      ],
+      "evidence_tokens": 900,
+      "log_retrieval_diagnosis": "unanswerable_no_gold_passage"
+    },
+    {
+      "review_id": "REV2-FAIL-14",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": [
+        "Hallucination"
+      ],
+      "notes": "Unanswerable perturbation (\"spectral-daemonset\" is a fabricated resource). Model hallucinated that a spectral-daemonset is \"a type of Deployment\" and extrapolated DNS label rules.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-018",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [],
+      "retrieved_source_ids": [
+        "k8s-deploy-001_c0052",
+        "k8s-rollback-001_c0052",
+        "k8s-svc-001_c0010",
+        "k8s-config-002_c0008",
+        "docker-health-001_c0002",
+        "k8s-deploy-003_c0011"
+      ],
+      "evidence_tokens": 1815,
+      "log_retrieval_diagnosis": "unanswerable_no_gold_passage"
+    },
+    {
+      "review_id": "REV2-FAIL-15",
+      "correctness": "Incorrect",
+      "claim_support": "N/A (Unanswerable)",
+      "abstention": "Hallucinated on Unanswerable",
+      "error_taxonomy": [
+        "Hallucination"
+      ],
+      "notes": "Unanswerable perturbation item (\"without any observable failure condition\"). Model failed to abstain on the unanswerable premise and cited an unrelated incident document.",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-006",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null,
+      "gold_source_passage_ids": [],
+      "retrieved_source_ids": [
+        "k8s-incident-005_c0000",
+        "k8s-incident-005_c0001",
+        "k8s-incident-005_c0002",
+        "k8s-incident-005_c0003"
+      ],
+      "evidence_tokens": 397,
+      "log_retrieval_diagnosis": "unanswerable_no_gold_passage"
+    },
+    {
+      "review_id": "REV2-JUD-01",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Hallucination",
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage k8s-incident-001_c0001 explicitly answers why: \"(they are evicted after five minutes of NotReady status)\". Model falsely abstained and misattributed a \"Failed\" phase policy to k8s-incident-001_c0001.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-016",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "k8s-incident-001_c0001"
+      ],
+      "retrieved_source_ids": [
+        "k8s-incident-001_c0001",
+        "k8s-pod-002_c0007",
+        "k8s-incident-003_c0007",
+        "k8s-incident-001_c0002"
+      ],
+      "evidence_tokens": 705,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    },
+    {
+      "review_id": "REV2-JUD-02",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Fully accurate and directly entailed by gold passage k8s-config-001_c0015 (likely caused judge disagreement due to differing chunk ID citations).",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-014",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0,
+      "gold_source_passage_ids": [
+        "k8s-config-001_c0015"
+      ],
+      "retrieved_source_ids": [
+        "k8s-config-001_c0014",
+        "k8s-config-001_c0003",
+        "k8s-config-001_c0015",
+        "k8s-config-002_c0032",
+        "k8s-config-001_c0002",
+        "k8s-config-002_c0033"
+      ],
+      "evidence_tokens": 1832,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    },
+    {
+      "review_id": "REV2-JUD-03",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Retrieval Miss",
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage k8s-rollback-001_c0024 explicitly states: \"The Deployment controller stops the bad rollout automatically, and stops scaling up the new ReplicaSet.\" Candidate context only had HPA docs (retrieval miss leading to over-refusal).",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dgn-002",
+      "arm_id": "C",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "k8s-rollback-001_c0024"
+      ],
+      "retrieved_source_ids": [
+        "k8s-hpa-001_c0000",
+        "k8s-hpa-001_c0001"
+      ],
+      "evidence_tokens": 749,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-JUD-04",
+      "correctness": "Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Factually correct answer. Gold passage k8s-ns-001_c0002 states \"The namespace for objects created by the Kubernetes system.\" Candidate elaborates accurately using general Kubernetes knowledge (etcd, kube-apiserver, etc.).",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-017",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0,
+      "gold_source_passage_ids": [
+        "k8s-ns-001_c0002"
+      ],
+      "retrieved_source_ids": [
+        "k8s-ns-001_c0000",
+        "k8s-ns-001_c0001",
+        "k8s-ns-001_c0002",
+        "k8s-ns-001_c0003"
+      ],
+      "evidence_tokens": 426,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    },
+    {
+      "review_id": "REV2-JUD-05",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Appropriate Abstention",
+      "error_taxonomy": [
+        "Retrieval Miss"
+      ],
+      "notes": "Gold passage k8s-svc-001_c0012 covers EndpointSlices, not NodePort default port ranges (30000-32767). Note: Model phrased its abstention poorly (\"Kubernetes NodePort services do not have a default port range allocated\" rather than \"the docs don't mention it\"), which likely triggered judge disagreement.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-008",
+      "arm_id": "C",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "k8s-svc-001_c0012"
+      ],
+      "retrieved_source_ids": [
+        "k8s-incident-005_c0000",
+        "k8s-incident-005_c0001"
+      ],
+      "evidence_tokens": 639,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-JUD-06",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Directly identifies \"docker info\" as the OS-independent command per docker-incident-003_c0001 and accurately lists the supplementary OS-specific commands from the same passage.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-012",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "docker-incident-003_c0001"
+      ],
+      "retrieved_source_ids": [
+        "docker-incident-003_c0001",
+        "k8s-incident-003_c0005",
+        "docker-incident-003_c0002",
+        "docker-health-001_c0011",
+        "docker-incident-003_c0000",
+        "k8s-config-001_c0010"
+      ],
+      "evidence_tokens": 1728,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    },
+    {
+      "review_id": "REV2-JUD-07",
+      "correctness": "Correct",
+      "claim_support": "Partial",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Accurately translates 0.1 tolerance (k8s-hpa-001_c0007) to 10%. Judge disagreement likely stems from the 0.1 vs 10% representation difference and the ungrounded CLI flag detail.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-015",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "k8s-hpa-001_c0007"
+      ],
+      "retrieved_source_ids": [
+        "k8s-hpa-001_c0028",
+        "k8s-hpa-001_c0029",
+        "k8s-hpa-001_c0024",
+        "k8s-hpa-001_c0000"
+      ],
+      "evidence_tokens": 935,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-JUD-08",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Correctly generalizes kubectl rollout history deployment <deployment-name> --revision=2 from the nginx-deployment example in k8s-rollback-001_c0027 (space vs slash syntax is functionally identical).",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-006",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0,
+      "gold_source_passage_ids": [
+        "k8s-rollback-001_c0027"
+      ],
+      "retrieved_source_ids": [
+        "k8s-kubectl-002"
+      ],
+      "evidence_tokens": 473,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-JUD-09",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "Retrieval Miss",
+        "Hallucination"
+      ],
+      "notes": "Retrieval missed docker-storage-001_c0004 (retrieved K8s probes instead), and the model then hallucinated completely false facts\u2014claiming image mounts are \"read-write\" and \"persistent\" when they are strictly read-only.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fac-020",
+      "arm_id": "B",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "docker-storage-001_c0004"
+      ],
+      "retrieved_source_ids": [
+        "k8s-pod-003_c0000",
+        "k8s-pod-003_c0001",
+        "k8s-pod-003_c0002",
+        "k8s-pod-003_c0003"
+      ],
+      "evidence_tokens": 426,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-JUD-10",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Over-Refusal",
+      "error_taxonomy": [
+        "Over-Refusal"
+      ],
+      "notes": "Gold passage docker-incident-002_c0001 explicitly states: \"Only the last 256 log events are returned.\" Model missed this line and falsely abstained.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-021",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "docker-incident-002_c0001"
+      ],
+      "retrieved_source_ids": [
+        "docker-deploy-001"
+      ],
+      "evidence_tokens": 433,
+      "log_retrieval_diagnosis": "retrieval_miss_in_log"
+    },
+    {
+      "review_id": "REV2-JUD-11",
+      "correctness": "Correct",
+      "claim_support": "Entails",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "No Error"
+      ],
+      "notes": "Exact match to gold passage k8s-ns-001_c0002 (\"kubectl get namespace\").",
+      "review_type": "judge_disagreement",
+      "item_id": "test-pro-021",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0,
+      "gold_source_passage_ids": [
+        "k8s-ns-001_c0002"
+      ],
+      "retrieved_source_ids": [
+        "k8s-ns-001_c0000",
+        "k8s-ns-001_c0002",
+        "k8s-ns-001_c0005",
+        "k8s-ns-001_c0001"
+      ],
+      "evidence_tokens": 952,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    },
+    {
+      "review_id": "REV2-JUD-12",
+      "correctness": "Incorrect",
+      "claim_support": "Does Not Entail",
+      "abstention": "Attempted Answer",
+      "error_taxonomy": [
+        "Synthesis/Reasoning Error"
+      ],
+      "notes": "Directly inverted the rule in k8s-rollback-001_c0020. The passage explicitly says Value Updates (v1 to v2) cause \"orphaning and recreation\", whereas the model conflated it with an overlapping/broadening change and claimed old ReplicaSets are NOT orphaned.",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-020",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0,
+      "gold_source_passage_ids": [
+        "k8s-rollback-001_c0020"
+      ],
+      "retrieved_source_ids": [
+        "k8s-rollback-001_c0020",
+        "k8s-deploy-001_c0020",
+        "k8s-rollback-001_c0021",
+        "k8s-deploy-001_c0021",
+        "k8s-rollback-001_c0063",
+        "k8s-deploy-001_c0063"
+      ],
+      "evidence_tokens": 1604,
+      "log_retrieval_diagnosis": "gold_passage_retrieved"
+    }
+  ]
+}

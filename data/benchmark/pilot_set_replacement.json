@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "version": "1.0-replacement-pilot-recovery",
+    "description": "10-item replacement independent human timing pilot for Gate G3, prepared under DEV-007 recovery plan. Strictly zero overlap with prior practice pilots, 100% deterministic verbatim extraction.",
+    "generator": "deterministic_extractive",
+    "generation_date": "2026-11-22",
+    "distribution": {
+      "factual": 4,
+      "procedural": 2,
+      "diagnostic": 2,
+      "multi_hop": 1,
+      "unanswerable": 1
+    },
+    "total_items": 10,
+    "provenance_note": "Zero AI generation of verdicts or corrections. Candidate claims extracted verbatim from cited chunks. 0 chunk overlap with Pilot 1 and Pilot 2. Unanswerable item verified with 0 corpus occurrences across 1,008 chunks."
+  },
+  "items": [
+    {
+      "item_id": "dev3-fct-001",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "In Kubernetes, what are the effects of marking a ConfigMap as immutable by setting immutable: true, and how does it affect kube-apiserver performance and updates?",
+      "evidence_passage_ids": [
+        "k8s-config-001_c0015"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-fct-001-c1",
+          "claim_text": "Setting the immutable field to true in a ConfigMap protects from accidental updates that could cause applications outages.",
+          "supporting_passage_ids": [
+            "k8s-config-001_c0015"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-001-c2",
+          "claim_text": "Marking a ConfigMap as immutable improves performance of the cluster by significantly reducing load on kube-apiserver through closing watches.",
+          "supporting_passage_ids": [
+            "k8s-config-001_c0015"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-001-c3",
+          "claim_text": "Once a ConfigMap is marked as immutable, it is not possible to revert this change nor to mutate the contents of the data or binaryData field.",
+          "supporting_passage_ids": [
+            "k8s-config-001_c0015"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-fct-002",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "In Kubernetes HorizontalPodAutoscaler, how does the control plane evaluate scaling decisions when the metric ratio is close to 1.0, and what is the default tolerance?",
+      "evidence_passage_ids": [
+        "k8s-hpa-001_c0007"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-fct-002-c1",
+          "claim_text": "The control plane skips any scaling action if the ratio is sufficiently close to 1.0 within a configurable tolerance.",
+          "supporting_passage_ids": [
+            "k8s-hpa-001_c0007"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-002-c2",
+          "claim_text": "The configurable tolerance for HorizontalPodAutoscaler scaling actions defaults to 0.1.",
+          "supporting_passage_ids": [
+            "k8s-hpa-001_c0007"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-002-c3",
+          "claim_text": "When targetAverageValue or targetAverageUtilization is specified, currentMetricValue is computed by taking the average across all Pods in the scale target.",
+          "supporting_passage_ids": [
+            "k8s-hpa-001_c0007"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-fct-003",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "What permissions are granted by the default cluster-admin and admin ClusterRoles in Kubernetes when bound in a namespace or across a cluster?",
+      "evidence_passage_ids": [
+        "k8s-rbac-001_c0030"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-fct-003-c1",
+          "claim_text": "The default ClusterRole cluster-admin allows super-user access to perform any action on any resource across all namespaces or within a namespace.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0030"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-003-c2",
+          "claim_text": "When used in a RoleBinding, the admin ClusterRole allows read/write access to most resources in a namespace including creating roles and role bindings.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0030"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-003-c3",
+          "claim_text": "The admin ClusterRole does not allow write access to resource quota or to the namespace itself.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0030"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-fct-004",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "In Kubernetes, what are the specific purposes of the kube-public and kube-system namespaces, and why should users avoid the kube- prefix for new namespaces?",
+      "evidence_passage_ids": [
+        "k8s-ns-001_c0002"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-fct-004-c1",
+          "claim_text": "The kube-public namespace is readable by all clients including those not authenticated, and is mostly reserved for cluster usage.",
+          "supporting_passage_ids": [
+            "k8s-ns-001_c0002"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-004-c2",
+          "claim_text": "The kube-system namespace is reserved for objects created by the Kubernetes system.",
+          "supporting_passage_ids": [
+            "k8s-ns-001_c0002"
+          ]
+        },
+        {
+          "claim_id": "dev3-fct-004-c3",
+          "claim_text": "Users should avoid creating namespaces with the prefix kube- because it is reserved for Kubernetes system namespaces.",
+          "supporting_passage_ids": [
+            "k8s-ns-001_c0002"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-prc-001",
+      "category": "procedural",
+      "target": "kubernetes",
+      "question": "What kubectl commands grant permissions in the admin ClusterRole to user bob within namespace acme, and grant cluster-admin across the entire cluster to user root?",
+      "evidence_passage_ids": [
+        "k8s-rbac-001_c0044"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-prc-001-c1",
+          "claim_text": "The command kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme grants the admin ClusterRole to bob in namespace acme.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0044"
+          ]
+        },
+        {
+          "claim_id": "dev3-prc-001-c2",
+          "claim_text": "The command kubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root grants cluster-admin permissions across the entire cluster to root.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0044"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-prc-002",
+      "category": "procedural",
+      "target": "docker",
+      "question": "In Docker Compose, what commands start services, stop and remove running services, view log output, and list services with current status?",
+      "evidence_passage_ids": [
+        "docker-compose-001_c0007"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-prc-002-c1",
+          "claim_text": "The command docker compose up starts application services.",
+          "supporting_passage_ids": [
+            "docker-compose-001_c0007"
+          ]
+        },
+        {
+          "claim_id": "dev3-prc-002-c2",
+          "claim_text": "The command docker compose down stops and removes the running services.",
+          "supporting_passage_ids": [
+            "docker-compose-001_c0007"
+          ]
+        },
+        {
+          "claim_id": "dev3-prc-002-c3",
+          "claim_text": "The command docker compose logs views logs of running containers, and docker compose ps lists services along with their current status.",
+          "supporting_passage_ids": [
+            "docker-compose-001_c0007"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-dgn-001",
+      "category": "diagnostic",
+      "target": "kubernetes",
+      "question": "When troubleshooting cluster issues, what command dumps cluster state, what node status indicates an unreachable node, and after what duration of this status are pods evicted?",
+      "evidence_passage_ids": [
+        "k8s-incident-001_c0001",
+        "k8s-incident-001_c0002"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-dgn-001-c1",
+          "claim_text": "The command kubectl cluster-info dump dumps current cluster state to stdout.",
+          "supporting_passage_ids": [
+            "k8s-incident-001_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev3-dgn-001-c2",
+          "claim_text": "A down or unreachable node displays events that show the node is NotReady.",
+          "supporting_passage_ids": [
+            "k8s-incident-001_c0001",
+            "k8s-incident-001_c0002"
+          ]
+        },
+        {
+          "claim_id": "dev3-dgn-001-c3",
+          "claim_text": "Pods are no longer running on a down node because they are evicted after five minutes of NotReady status.",
+          "supporting_passage_ids": [
+            "k8s-incident-001_c0001"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-dgn-002",
+      "category": "diagnostic",
+      "target": "kubernetes",
+      "question": "In Kubernetes application troubleshooting, what does it mean when a Pod is stuck in Pending, and what resource conditions cause this state?",
+      "evidence_passage_ids": [
+        "k8s-incident-004_c0001"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-dgn-002-c1",
+          "claim_text": "If a Pod is stuck in Pending it means that it can not be scheduled onto a node.",
+          "supporting_passage_ids": [
+            "k8s-incident-004_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev3-dgn-002-c2",
+          "claim_text": "A Pod remains stuck in Pending generally because there are insufficient resources preventing scheduling, such as exhausted supply of CPU or Memory.",
+          "supporting_passage_ids": [
+            "k8s-incident-004_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev3-dgn-002-c3",
+          "claim_text": "There should be messages from the scheduler about why it can not schedule your pod.",
+          "supporting_passage_ids": [
+            "k8s-incident-004_c0001"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-mhp-001",
+      "category": "multi-hop",
+      "target": "kubernetes",
+      "question": "In Kubernetes RBAC, how are permissions scoped within a namespace using Role, and how does a RoleBinding connect subjects to either a Role or a ClusterRole within that namespace?",
+      "evidence_passage_ids": [
+        "k8s-rbac-001_c0001",
+        "k8s-rbac-001_c0006"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev3-mhp-001-c1",
+          "claim_text": "An RBAC Role contains rules representing a set of permissions that are purely additive with no deny rules, always setting permissions within a particular namespace.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev3-mhp-001-c2",
+          "claim_text": "A RoleBinding grants permissions to subjects (such as kind: User name: jane) and specifies a roleRef to a Role or ClusterRole.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0006"
+          ]
+        },
+        {
+          "claim_id": "dev3-mhp-001-c3",
+          "claim_text": "A RoleBinding can reference a ClusterRole to grant permissions defined in that ClusterRole to resources inside the RoleBinding namespace.",
+          "supporting_passage_ids": [
+            "k8s-rbac-001_c0006"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev3-una-001",
+      "category": "unanswerable",
+      "target": "kubernetes",
+      "question": "What is the default duration for the spec.quantumEncryptionKeyRef field in a Kubernetes Secret specification?",
+      "evidence_passage_ids": [],
+      "candidate_claims": []
+    }
+  ]
+}

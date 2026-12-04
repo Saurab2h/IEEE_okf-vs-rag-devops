@@ -1,0 +1,128 @@
+{
+  "n_pairs": 10,
+  "n_agree": 7,
+  "n_disagree": 3,
+  "p_o": 0.7,
+  "cohen_kappa": 0.0,
+  "gwet_ac1": 0.5973,
+  "gate_G3_pass": false,
+  "discordant_items": [
+    {
+      "item_id": "test-pro-020",
+      "rater1": "NON_APPROVE",
+      "rater2": "APPROVE"
+    },
+    {
+      "item_id": "test-pro-027",
+      "rater1": "NON_APPROVE",
+      "rater2": "APPROVE"
+    },
+    {
+      "item_id": "test-dia-020",
+      "rater1": "NON_APPROVE",
+      "rater2": "APPROVE"
+    }
+  ],
+  "skipped_items": [
+    {
+      "item_id": "test-fac-019",
+      "reason": "('APPROVE', 'SCHEMA(ConfirmU)')"
+    },
+    {
+      "item_id": "test-fac-024",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-fac-026",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-dia-017",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-dia-018",
+      "reason": "('NON_APPROVE', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-dia-022",
+      "reason": "('APPROVE', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-mhp-011",
+      "reason": "('APPROVE', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-mhp-013",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-mhp-014",
+      "reason": "('APPROVE', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-una-011",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-una-013",
+      "reason": "('SCHEMA(Flag)', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-una-015",
+      "reason": "('SCHEMA(Flag)', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-una-017",
+      "reason": "('SCHEMA(Flag)', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-una-018",
+      "reason": "('SCHEMA(ConfirmU)', 'UNCHECKED')"
+    },
+    {
+      "item_id": "test-una-020",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-fct-001",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-prc-001",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-prc-012",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-dgn-005",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-mhp-003",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-mhp-006",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-mhp-008",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-una-001",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-una-005",
+      "reason": "('not_in_t1_raw',)"
+    },
+    {
+      "item_id": "test-una-009",
+      "reason": "('not_in_t1_raw',)"
+    }
+  ]
+}

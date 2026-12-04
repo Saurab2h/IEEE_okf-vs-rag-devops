@@ -1,0 +1,310 @@
+{
+  "metadata": {
+    "version": "1.0-pilot4-clean",
+    "description": "10-item fresh independent human timing pilot for Gate G3 (Pilot 4). Zero chunk overlap with prior pilots or dev set, 100% deterministic verbatim extraction.",
+    "generator": "deterministic_extractive",
+    "generation_date": "2026-11-22",
+    "distribution": {
+      "factual": 4,
+      "procedural": 2,
+      "diagnostic": 2,
+      "multi_hop": 1,
+      "unanswerable": 1
+    },
+    "total_items": 10,
+    "provenance_note": "Unseen development corpus chunks. 0 overlap with Pilot 1, 2, 3 and dev_set. Unanswerable item verified with 0 corpus occurrences across 1,008 chunks."
+  },
+  "items": [
+    {
+      "item_id": "dev4-fct-001",
+      "category": "factual",
+      "target": "docker",
+      "question": "In Docker, what are the use cases for tmpfs mounts versus image mounts, and what are their respective persistence and write characteristics?",
+      "evidence_passage_ids": [
+        "docker-storage-001_c0004"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-fct-001-c1",
+          "claim_text": "tmpfs mounts are suitable for temporary in-memory storage such as caching intermediate data or handling sensitive credentials, and data does not persist beyond the container session.",
+          "supporting_passage_ids": [
+            "docker-storage-001_c0004"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-001-c2",
+          "claim_text": "An image mount makes the contents of another image available inside a container at a chosen path as a read-only mount.",
+          "supporting_passage_ids": [
+            "docker-storage-001_c0004"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-001-c3",
+          "claim_text": "Image mounts require the containerd image store.",
+          "supporting_passage_ids": [
+            "docker-storage-001_c0004"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-fct-002",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "In Kubernetes, how does a Deployment handle a scenario where an update is applied while an existing rollout is still in progress?",
+      "evidence_passage_ids": [
+        "k8s-rollback-001_c0018"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-fct-002-c1",
+          "claim_text": "If a Deployment is updated while an existing rollout is in progress, the Deployment creates a new ReplicaSet and starts scaling it up.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0018"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-002-c2",
+          "claim_text": "The Deployment adds the ReplicaSet that it was previously scaling up to its list of old ReplicaSets and starts scaling it down.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0018"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-002-c3",
+          "claim_text": "The Deployment does not wait for all replicas of the previous rollout to be created before changing course.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0018"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-fct-003",
+      "category": "factual",
+      "target": "kubernetes",
+      "question": "Can a Kubernetes Deployment's label selector be updated after creation, and what procedure is required if changing the selector is necessary?",
+      "evidence_passage_ids": [
+        "k8s-rollback-001_c0019"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-fct-003-c1",
+          "claim_text": "A Deployment's label selector is immutable after creation and cannot be updated via kubectl patch, kubectl edit, kubectl apply, or helm upgrade.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0019"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-003-c2",
+          "claim_text": "To change a Deployment selector, the Deployment must be deleted and recreated.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0019"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-003-c3",
+          "claim_text": "Using --cascade=orphan allows running Pods to keep running while the Deployment is recreated.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0019"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-fct-004",
+      "category": "factual",
+      "target": "docker",
+      "question": "What is the persistence model for Docker volumes, where are they stored, and how must users interact with volume data?",
+      "evidence_passage_ids": [
+        "docker-storage-001_c0002"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-fct-004-c1",
+          "claim_text": "Volumes are persistent storage mechanisms managed by the Docker daemon, and they retain data even after the containers using them are removed.",
+          "supporting_passage_ids": [
+            "docker-storage-001_c0002"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-004-c2",
+          "claim_text": "Volume data is stored on the filesystem on the host, but to interact with the data you must mount the volume to a container.",
+          "supporting_passage_ids": [
+            "docker-storage-001_c0002"
+          ]
+        },
+        {
+          "claim_id": "dev4-fct-004-c3",
+          "claim_text": "Directly accessing or interacting with volume data on the host is unsupported and undefined behavior.",
+          "supporting_passage_ids": [
+            "docker-storage-001_c0002"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-prc-001",
+      "category": "procedural",
+      "target": "kubernetes",
+      "question": "What kubectl commands undo a Deployment rollout back to the immediate previous revision, or rollback to a specific revision number such as revision 2?",
+      "evidence_passage_ids": [
+        "k8s-rollback-001_c0028"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-prc-001-c1",
+          "claim_text": "The command kubectl rollout undo deployment/nginx-deployment rolls back the Deployment to the previous revision.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0028"
+          ]
+        },
+        {
+          "claim_id": "dev4-prc-001-c2",
+          "claim_text": "The command kubectl rollout undo deployment/nginx-deployment --to-revision=2 rolls back the Deployment to revision 2.",
+          "supporting_passage_ids": [
+            "k8s-rollback-001_c0028"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-prc-002",
+      "category": "procedural",
+      "target": "docker",
+      "question": "What Docker CLI command streams real-time server events, how many historical log events are returned, and how does event scope differ between local and Swarm nodes?",
+      "evidence_passage_ids": [
+        "docker-incident-002_c0001"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-prc-002-c1",
+          "claim_text": "Use docker events to get real-time events from the server.",
+          "supporting_passage_ids": [
+            "docker-incident-002_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev4-prc-002-c2",
+          "claim_text": "Only the last 256 log events are returned by default, and filters can be used to limit returned events.",
+          "supporting_passage_ids": [
+            "docker-incident-002_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev4-prc-002-c3",
+          "claim_text": "Local scoped events are only seen on the node they take place on, while Swarm scoped events are seen on all managers.",
+          "supporting_passage_ids": [
+            "docker-incident-002_c0001"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-dgn-001",
+      "category": "diagnostic",
+      "target": "kubernetes",
+      "question": "When diagnosing Pod status via kubectl describe pod, what are the three possible container states, what does the Ready condition signify, and what information do events provide?",
+      "evidence_passage_ids": [
+        "k8s-incident-003_c0004",
+        "k8s-incident-003_c0005"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-dgn-001-c1",
+          "claim_text": "The container state is one of Waiting, Running, or Terminated.",
+          "supporting_passage_ids": [
+            "k8s-incident-003_c0004"
+          ]
+        },
+        {
+          "claim_id": "dev4-dgn-001-c2",
+          "claim_text": "The binary Ready condition indicates that the pod is able to service requests and should be added to the load balancing pools of matching services.",
+          "supporting_passage_ids": [
+            "k8s-incident-003_c0005"
+          ]
+        },
+        {
+          "claim_id": "dev4-dgn-001-c3",
+          "claim_text": "In the event log, From indicates the logging component, while Reason and Message explain what happened.",
+          "supporting_passage_ids": [
+            "k8s-incident-003_c0005"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-dgn-002",
+      "category": "diagnostic",
+      "target": "docker",
+      "question": "When Docker returns 'Cannot connect to the Docker daemon. Is docker daemon running on this host?', what two conditions can cause this error, and what OS-independent command checks whether Docker is running?",
+      "evidence_passage_ids": [
+        "docker-incident-003_c0001"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-dgn-002-c1",
+          "claim_text": "The error may indicate that the Docker daemon is not running on the local system.",
+          "supporting_passage_ids": [
+            "docker-incident-003_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev4-dgn-002-c2",
+          "claim_text": "The error may indicate that the Docker client is attempting to connect to a Docker daemon on an unreachable remote host.",
+          "supporting_passage_ids": [
+            "docker-incident-003_c0001"
+          ]
+        },
+        {
+          "claim_id": "dev4-dgn-002-c3",
+          "claim_text": "The operating-system independent way to check whether Docker is running is to run the docker info command.",
+          "supporting_passage_ids": [
+            "docker-incident-003_c0001"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-mhp-001",
+      "category": "multi-hop",
+      "target": "kubernetes",
+      "question": "In Kubernetes networking, how does a Service map incoming ports to targetPort, and how does the Service controller connect the Service to EndpointSlices that store pod endpoint addresses?",
+      "evidence_passage_ids": [
+        "k8s-svc-001_c0006",
+        "k8s-svc-001_c0010"
+      ],
+      "candidate_claims": [
+        {
+          "claim_id": "dev4-mhp-001-c1",
+          "claim_text": "A Service maps incoming port to targetPort, and by default targetPort is set to the same value as the port field.",
+          "supporting_passage_ids": [
+            "k8s-svc-001_c0006"
+          ]
+        },
+        {
+          "claim_id": "dev4-mhp-001-c2",
+          "claim_text": "The Service controller continuously scans for Pods matching its selector and updates the set of EndpointSlices for the Service.",
+          "supporting_passage_ids": [
+            "k8s-svc-001_c0006"
+          ]
+        },
+        {
+          "claim_id": "dev4-mhp-001-c3",
+          "claim_text": "An EndpointSlice references its parent Service via the kubernetes.io/service-name label and stores lists of endpoint IP addresses and ports.",
+          "supporting_passage_ids": [
+            "k8s-svc-001_c0010"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "dev4-una-001",
+      "category": "unanswerable",
+      "target": "kubernetes",
+      "question": "In a Kubernetes Deployment spec, what is the default percentage value of spec.strategy.rollingUpdate.canaryTrafficPercentage when configuring a RollingUpdate?",
+      "evidence_passage_ids": [],
+      "candidate_claims": []
+    }
+  ]
+}

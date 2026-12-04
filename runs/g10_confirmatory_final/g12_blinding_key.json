@@ -1,0 +1,377 @@
+{
+  "seed": 42,
+  "key": [
+    {
+      "review_id": "REV-FAIL-01",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-010",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "A Role always sets permissions within a specified namespace, and a RoleBinding binds subjects (such as User jane) to that Role."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-02",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-prc-010",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Use 'kubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root'."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-03",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fac-018",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "Environment variables set using the ENV instruction persist when a container is run."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-04",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-004",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-05",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-mhp-008",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "The node transitions to NotReady, events are logged, and after five minutes the controller-manager evicts pods from the down node."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-06",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fct-009",
+      "arm_id": "B",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "tmpfs mounts do not persist data beyond the current container session."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-07",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-dgn-012",
+      "arm_id": "C",
+      "family": "qwen",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Use 'kubectl logs <pod-name> --previous' to retrieve logs from the terminated container instance."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-08",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-dgn-004",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "An unreachable node reports NotReady status, and pods are evicted after five minutes of NotReady status."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-09",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-dgn-010",
+      "arm_id": "C",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl get rs' to verify the new ReplicaSet desired count equals target replicas and the old ReplicaSet shows 0."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-10",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-013",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-11",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-pro-027",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl get nodes' to see node readiness and roles."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-12",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-fac-023",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "By default, the targetPort is set to the same value as the port field."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-13",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-pro-023",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl get rs' to inspect ReplicaSet status and replica counts."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-14",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-dgn-010",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl get rs' to verify the new ReplicaSet desired count equals target replicas and the old ReplicaSet shows 0."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-FAIL-15",
+      "review_type": "failure_taxonomy",
+      "item_id": "test-una-002",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "unanswerable",
+      "is_answerable": false,
+      "required_claims": [],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": null
+    },
+    {
+      "review_id": "REV-JUD-01",
+      "review_type": "judge_disagreement",
+      "item_id": "test-mhp-010",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "A Role always sets permissions within a specified namespace, and a RoleBinding binds subjects (such as User jane) to that Role."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV-JUD-02",
+      "review_type": "judge_disagreement",
+      "item_id": "test-mhp-011",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "The Service controller continuously scans for Pods matching its selector and updates the set of EndpointSlices labeled with kubernetes.io/service-name."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV-JUD-03",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-005",
+      "arm_id": "B",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Use 'kubectl rollout status deployment/<name>' to monitor rollout progress."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV-JUD-04",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-013",
+      "arm_id": "A+",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Define a volume under spec.volumes with secret.secretName, and reference it in container volumeMounts with readOnly: true."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV-JUD-05",
+      "review_type": "judge_disagreement",
+      "item_id": "test-prc-013",
+      "arm_id": "B",
+      "family": "qwen",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Define a volume under spec.volumes with secret.secretName, and reference it in container volumeMounts with readOnly: true."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV-JUD-06",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-018",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl logs <pod-name> -c <container> --previous' to retrieve crash logs from a previous container instance."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV-JUD-07",
+      "review_type": "judge_disagreement",
+      "item_id": "test-mhp-002",
+      "arm_id": "C",
+      "family": "qwen",
+      "category": "multi_hop",
+      "is_answerable": true,
+      "required_claims": [
+        "The Deployment creates a new ReplicaSet, scales it up, adds the active ReplicaSet to old ReplicaSets, and scales it down."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV-JUD-08",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-001",
+      "arm_id": "A",
+      "family": "qwen",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "A ConfigMap is limited to 1 MiB in size."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    },
+    {
+      "review_id": "REV-JUD-09",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-009",
+      "arm_id": "C",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "tmpfs mounts do not persist data beyond the current container session."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV-JUD-10",
+      "review_type": "judge_disagreement",
+      "item_id": "test-fct-010",
+      "arm_id": "A",
+      "family": "llama",
+      "category": "factual",
+      "is_answerable": true,
+      "required_claims": [
+        "Volume data is stored on the filesystem of the host machine."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV-JUD-11",
+      "review_type": "judge_disagreement",
+      "item_id": "test-pro-022",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "category": "procedural",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1' to update the nginx container image."
+      ],
+      "llm_claim_recall": 0.0,
+      "mock_claim_recall": 1.0
+    },
+    {
+      "review_id": "REV-JUD-12",
+      "review_type": "judge_disagreement",
+      "item_id": "test-dia-018",
+      "arm_id": "A+",
+      "family": "llama",
+      "category": "diagnostic",
+      "is_answerable": true,
+      "required_claims": [
+        "Run 'kubectl logs <pod-name> -c <container> --previous' to retrieve crash logs from a previous container instance."
+      ],
+      "llm_claim_recall": 1.0,
+      "mock_claim_recall": 0.0
+    }
+  ]
+}

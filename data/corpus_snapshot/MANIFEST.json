@@ -27,7 +27,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-deploy-001.html",
       "size_bytes": 596947,
@@ -51,7 +56,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-deploy-002.html",
       "size_bytes": 513702,
@@ -75,7 +85,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-deploy-003.html",
       "size_bytes": 543755,
@@ -99,7 +114,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-deploy-004.html",
       "size_bytes": 555251,
@@ -123,7 +143,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-deploy-005.html",
       "size_bytes": 530229,
@@ -147,7 +172,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-rollback-001.html",
       "size_bytes": 596947,
@@ -171,7 +201,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-rollback-002.html",
       "size_bytes": 508445,
@@ -195,7 +230,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-rollback-003.html",
       "size_bytes": 510700,
@@ -219,7 +259,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-rollback-004.html",
       "size_bytes": 510279,
@@ -243,7 +288,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-svc-001.html",
       "size_bytes": 595150,
@@ -267,7 +317,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-svc-002.html",
       "size_bytes": 590181,
@@ -291,7 +346,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-pod-001.html",
       "size_bytes": 549112,
@@ -315,7 +375,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-pod-002.html",
       "size_bytes": 597173,
@@ -339,7 +404,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-pod-003.html",
       "size_bytes": 556722,
@@ -363,7 +433,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-storage-001.html",
       "size_bytes": 608300,
@@ -387,7 +462,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-config-001.html",
       "size_bytes": 540909,
@@ -411,7 +491,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-config-002.html",
       "size_bytes": 574478,
@@ -435,7 +520,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-hpa-001.html",
       "size_bytes": 561406,
@@ -459,7 +549,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-incident-001.html",
       "size_bytes": 530256,
@@ -483,7 +578,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-incident-002.html",
       "size_bytes": 500540,
@@ -507,7 +607,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-incident-003.html",
       "size_bytes": 577966,
@@ -531,7 +636,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-incident-004.html",
       "size_bytes": 514091,
@@ -555,7 +665,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-incident-005.html",
       "size_bytes": 545960,
@@ -579,7 +694,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-kubectl-001.html",
       "size_bytes": 559421,
@@ -603,7 +723,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-kubectl-002.html",
       "size_bytes": 547856,
@@ -915,7 +1040,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-ns-001.html",
       "size_bytes": 513216,
@@ -939,7 +1069,12 @@
         "license_name": "CC-BY-4.0 (Documentation) / Apache-2.0 (Code samples)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "repo_license_url": "https://github.com/kubernetes/website/blob/main/LICENSE",
-        "license_verified": true
+        "license_verified": true,
+        "fetch_date": "2026-11-21",
+        "endpoint_type": "unversioned_live_url",
+        "intended_historical_release_range": "1.26-1.31",
+        "observed_documentation_baseline": "Contemporary live documentation retrieved on 2026-11-21 from unversioned endpoint; content reflects live production docs (e.g. features up to v1.36 observed in k8s-pod-002; individual release versions not universally asserted for all pages)",
+        "release_treatment": "Option A approved (Preserve contemporary 2026-11-21 live snapshot; document release baseline without modifying frozen content)"
       },
       "raw_file": "data/corpus_snapshot/raw/k8s-rbac-001.html",
       "size_bytes": 628921,
@@ -967,6 +1102,11 @@
         "repo_license_url": "https://github.com/docker/docs/blob/main/LICENSE",
         "version_track": "Docker Engine 24.x-27.x / Docker Compose v2.x"
       }
+    },
+    "kubernetes_release_treatment": {
+      "decision": "Option A (Approved by human researcher on 2026-11-22)",
+      "description": "Preserve contemporary 2026-11-21 live documentation snapshot. Distinguish historical planning track (1.26-1.31) from observed live baseline. Raw HTML and chunk files remain frozen.",
+      "affected_documents": 27
     }
   }
 }

@@ -31,6 +31,7 @@ class ArmResult:
     question_id: str
     question: str
     answer: str
+    retrieved_source_ids: List[str]
     cited_source_ids: List[str]
     evidence_text: str
     evidence_tokens: int
@@ -83,13 +84,15 @@ class BaseArm(ABC):
         gen_result: GenerationResult = self.backend.generate(prompt)
 
         # Extract citations or preserve retrieved ones
-        final_cited = list(set(cited_ids))
+        retrieved_ids_clean = list(dict.fromkeys(cited_ids))
+        final_cited = retrieved_ids_clean[:]
 
         return ArmResult(
             arm_id=self.arm_id,
             question_id=question_id,
             question=question,
             answer=gen_result.text,
+            retrieved_source_ids=retrieved_ids_clean,
             cited_source_ids=final_cited,
             evidence_text=evidence_text,
             evidence_tokens=evidence_tokens,

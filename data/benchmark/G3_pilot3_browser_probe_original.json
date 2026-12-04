@@ -1,0 +1,250 @@
+{
+  "status": "COMPLETED",
+  "start_time": "2026-11-22T07:51:25.533965+00:00",
+  "stop_time": "2026-11-22T07:52:33.917554+00:00",
+  "gross_minutes": 1.14,
+  "interruption_minutes": 0.0,
+  "net_minutes": 1.14,
+  "mu_minutes_per_item": 0.114,
+  "n_tier1_adapted": 2551,
+  "n_tier1_within_nominal": false,
+  "verdict_counts": {
+    "accept": 26,
+    "amend": 0,
+    "reject": 0
+  },
+  "decisions": {
+    "dev3-fct-001": {
+      "item_id": "dev3-fct-001",
+      "claims": [
+        {
+          "claim_id": "dev3-fct-001-c1",
+          "claim_text": "Setting the immutable field to true in a ConfigMap protects from accidental updates that could cause applications outages.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-001-c2",
+          "claim_text": "Marking a ConfigMap as immutable improves performance of the cluster by significantly reducing load on kube-apiserver through closing watches.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-001-c3",
+          "claim_text": "Once a ConfigMap is marked as immutable, it is not possible to revert this change nor to mutate the contents of the data or binaryData field.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-fct-002": {
+      "item_id": "dev3-fct-002",
+      "claims": [
+        {
+          "claim_id": "dev3-fct-002-c1",
+          "claim_text": "The control plane skips any scaling action if the ratio is sufficiently close to 1.0 within a configurable tolerance.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-002-c2",
+          "claim_text": "The configurable tolerance for HorizontalPodAutoscaler scaling actions defaults to 0.1.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-002-c3",
+          "claim_text": "When targetAverageValue or targetAverageUtilization is specified, currentMetricValue is computed by taking the average across all Pods in the scale target.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-fct-003": {
+      "item_id": "dev3-fct-003",
+      "claims": [
+        {
+          "claim_id": "dev3-fct-003-c1",
+          "claim_text": "The default ClusterRole cluster-admin allows super-user access to perform any action on any resource across all namespaces or within a namespace.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-003-c2",
+          "claim_text": "When used in a RoleBinding, the admin ClusterRole allows read/write access to most resources in a namespace including creating roles and role bindings.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-003-c3",
+          "claim_text": "The admin ClusterRole does not allow write access to resource quota or to the namespace itself.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-fct-004": {
+      "item_id": "dev3-fct-004",
+      "claims": [
+        {
+          "claim_id": "dev3-fct-004-c1",
+          "claim_text": "The kube-public namespace is readable by all clients including those not authenticated, and is mostly reserved for cluster usage.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-004-c2",
+          "claim_text": "The kube-system namespace is reserved for objects created by the Kubernetes system.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-fct-004-c3",
+          "claim_text": "Users should avoid creating namespaces with the prefix kube- because it is reserved for Kubernetes system namespaces.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-prc-001": {
+      "item_id": "dev3-prc-001",
+      "claims": [
+        {
+          "claim_id": "dev3-prc-001-c1",
+          "claim_text": "The command kubectl create rolebinding bob-admin-binding --clusterrole=admin --user=bob --namespace=acme grants the admin ClusterRole to bob in namespace acme.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-prc-001-c2",
+          "claim_text": "The command kubectl create clusterrolebinding root-cluster-admin-binding --clusterrole=cluster-admin --user=root grants cluster-admin permissions across the entire cluster to root.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-prc-002": {
+      "item_id": "dev3-prc-002",
+      "claims": [
+        {
+          "claim_id": "dev3-prc-002-c1",
+          "claim_text": "The command docker compose up starts application services.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-prc-002-c2",
+          "claim_text": "The command docker compose down stops and removes the running services.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-prc-002-c3",
+          "claim_text": "The command docker compose logs views logs of running containers, and docker compose ps lists services along with their current status.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-dgn-001": {
+      "item_id": "dev3-dgn-001",
+      "claims": [
+        {
+          "claim_id": "dev3-dgn-001-c1",
+          "claim_text": "The command kubectl cluster-info dump dumps current cluster state to stdout.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-dgn-001-c2",
+          "claim_text": "A down or unreachable node displays events that show the node is NotReady.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-dgn-001-c3",
+          "claim_text": "Pods are no longer running on a down node because they are evicted after five minutes of NotReady status.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-dgn-002": {
+      "item_id": "dev3-dgn-002",
+      "claims": [
+        {
+          "claim_id": "dev3-dgn-002-c1",
+          "claim_text": "If a Pod is stuck in Pending it means that it can not be scheduled onto a node.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-dgn-002-c2",
+          "claim_text": "A Pod remains stuck in Pending generally because there are insufficient resources preventing scheduling, such as exhausted supply of CPU or Memory.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-dgn-002-c3",
+          "claim_text": "There should be messages from the scheduler about why it can not schedule your pod.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-mhp-001": {
+      "item_id": "dev3-mhp-001",
+      "claims": [
+        {
+          "claim_id": "dev3-mhp-001-c1",
+          "claim_text": "An RBAC Role contains rules representing a set of permissions that are purely additive with no deny rules, always setting permissions within a particular namespace.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-mhp-001-c2",
+          "claim_text": "A RoleBinding grants permissions to subjects (such as kind: User name: jane) and specifies a roleRef to a Role or ClusterRole.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        },
+        {
+          "claim_id": "dev3-mhp-001-c3",
+          "claim_text": "A RoleBinding can reference a ClusterRole to grant permissions defined in that ClusterRole to resources inside the RoleBinding namespace.",
+          "verdict": "accept",
+          "revision": "",
+          "notes": ""
+        }
+      ]
+    },
+    "dev3-una-001": {
+      "item_id": "dev3-una-001",
+      "unanswerable_verdict": "accept_unanswerable",
+      "notes": ""
+    }
+  }
+}
