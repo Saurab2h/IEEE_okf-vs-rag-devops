@@ -178,7 +178,7 @@ def cochrans_q(matrix: List[List[int]]) -> Dict[str, float]:
     denom = k * sum(row_sums) - sum(r * r for r in row_sums)
     if denom == 0:
         return {"Q": 0.0, "df": k - 1, "n": n, "k": k}
-    num = (k - 1) * sum((c - T_bar) ** 2 for c in col_sums)
+    num = k * (k - 1) * sum((c - T_bar) ** 2 for c in col_sums)
     return {"Q": round(num / denom, 4), "df": k - 1, "n": n, "k": k}
 
 
@@ -244,7 +244,9 @@ def analyze_g10_directory(g10_dir: Path) -> Dict[str, object]:
                 [1 if item_maps[a][iid]["claim_recall"] >= 0.999 else 0 for a in q_arms]
                 for iid in ans_ids
             ]
-            fam_out["rq1"]["cochrans_q"] = cochrans_q(mat)
+            q_res = cochrans_q(mat)
+            q_res["arms"] = q_arms
+            fam_out["rq1"]["cochrans_q"] = q_res
 
         # RQ5a: Unanswerable abstention (descriptive Clopper-Pearson 95% CI)
         for arm, imap in sorted(item_maps.items()):

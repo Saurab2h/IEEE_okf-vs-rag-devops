@@ -1,0 +1,144 @@
+{
+  "verdicts": [
+    {
+      "item_id": "test-una-011",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-014",
+      "verdict": "AMEND"
+    },
+    {
+      "item_id": "test-una-017",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-003",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-006",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-011",
+      "verdict": "AMEND"
+    },
+    {
+      "item_id": "test-pro-018",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-dia-020",
+      "verdict": "REJECT"
+    },
+    {
+      "item_id": "test-prc-001",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-025",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-001",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-020",
+      "verdict": "AMEND"
+    },
+    {
+      "item_id": "test-fct-001",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-dia-022",
+      "verdict": "AMEND"
+    },
+    {
+      "item_id": "test-pro-019",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-005",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-pro-022",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-020",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-015",
+      "verdict": "AMEND"
+    },
+    {
+      "item_id": "test-pro-020",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-dia-018",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-024",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-023",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-013",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-019",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-009",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-una-018",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-dgn-005",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-dia-017",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-prc-012",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-013",
+      "verdict": "AMEND"
+    },
+    {
+      "item_id": "test-fac-026",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-pro-027",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-pro-025",
+      "verdict": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-008",
+      "verdict": "AMEND"
+    }
+  ]
+}

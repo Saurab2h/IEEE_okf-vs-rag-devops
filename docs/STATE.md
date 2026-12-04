@@ -731,3 +731,52 @@ PYTHONPATH=. .venv/bin/python3 src/analysis/g11_stats.py --g10_dir runs/g10_conf
   - `README_REPLICATION.md` added at repository root.
   - **53/53 tests passing** (`make test`), `make lint` clean.
 - **Overall Project Completion: 100% (16/16 gates complete)**.
+
+
+## Session Update (2026-12-04 15:29 IST — Prof. B. Thangaraju Review Fixes)
+
+### Done
+- **Cochran's $Q$ bug fixed** in `src/analysis/g11_stats.py` (`k*(k-1)` numerator + recorded `arms: ["A", "A+", "B", "C"]`); recomputed `runs/g10_confirmatory_final/g11_stats.json`: Llama $Q = 80.8033$, Qwen $Q = 53.8043$ ($\text{df}=3, n=94$).
+- **Double-rounding fixed** in `src/paper/generate_assets.py` (reads exact `predictions_arm_*_family_*.json` recall): Llama `A+` = `69.1%` (`65/94`), Qwen `C` = `57.4%` (`54/94`).
+- **RQ4 break-even added** in `src/analysis/rq4_economics.py` & `runs/g10_confirmatory_final/rq4_economics.json`: at $N=40$, OKF breaks even at `118` queries vs `A+` and `439` queries vs `A`.
+- **RQ2 `A0` closed-book baseline & refresh check added** in `src/eval/rq2_runner.py` (`index_refresh_verified_events = 40/40` in `--dry_run` smoke test).
+- **Manuscript updated** (`paper/main.tex`, `paper/references.bib`): reframed `Arm B` small-model navigation failure honestly; removed `"effort-matched"` and stated budget asymmetry as limitation; defined `OKF v0.1` and clarified `Arm C` (TF-IDF over OKF concept bodies); replaced `"pre-registered"` with `"frozen"`; removed internal gate/`DEV` labels; added `AI-Use Disclosure`; verified all 7 cited papers via web search.
+- Verified `pytest tests/` (53/53 passing) and `make lint` clean.
+
+### Next (Requires Human / Local Ollama Run)
+1. Run `rq2_runner.py` locally with Ollama to populate `A0` closed-book baseline across the 120 change probes:
+   ```bash
+   PYTHONPATH=. .venv/bin/python3 src/eval/rq2_runner.py --family llama
+   PYTHONPATH=. .venv/bin/python3 src/eval/rq2_runner.py --family qwen
+   ```
+2. Complete human scoring of the 40-claim `data/benchmark/RQ3_fidelity_audit_worksheet.md`.
+3. Have a second rater (Abhash or Mannat) independently complete `data/benchmark/G3_volunteer_double_annotation_round2.md` to compute Cohen's $\kappa$.
+4. Fill in full author last names & affiliations in `paper/main.tex`.
+
+
+## Session Update (2026-12-04 21:30 IST — Both Llama & Qwen RQ2+A0 Complete)
+
+### Verified Experimental Status
+- **Llama RQ2 (`runs/rq2_change_probes/rq2_summary_llama.json`):** `mode=confirmatory`, `40/40` events, `40/40` `index_refresh_verified_events`, `15` deletion events, `120/120` probes (`0` missing for `a0`, `a+`, `b`), `cache/llama=360` entries.
+  - `A0` stale rate: `0.825` (`82.5%`); `A+` stale rate: `0.55` (`55.0%`); `B` stale rate: `0.8333` (`83.3%`), $\Delta = -28.33\text{ pp}$ (`p = 0.0002`).
+  - RQ5b deletion zombie rate: `A0 = 0.9333` (`93.3%`), `A+ = 1.0` (`100.0%`), `B = 0.9333` (`93.3%`).
+- **Qwen RQ2 (`runs/rq2_change_probes/rq2_summary_qwen.json`):** `mode=confirmatory`, `40/40` events, `40/40` `index_refresh_verified_events`, `15` deletion events, `120/120` probes (`0` missing for `a0`, `a+`, `b`), `cache/qwen=360` entries.
+  - `A0` stale rate: `0.9333` (`93.3%`); `A+` stale rate: `0.5083` (`50.8%`); `B` stale rate: `0.85` (`85.0%`), $\Delta = -34.17\text{ pp}$ (`p = 0.0006`).
+  - RQ5b deletion zombie rate: `A0 = 1.0` (`100.0%`), `A+ = 1.0` (`100.0%`), `B = 0.9333` (`93.3%`).
+- **Judge Cache (`runs/rq2_change_probes/cache/judge/llm_cache.json`):** `450` entries (`25` non-delete events × `3` probes × `2` families × `3` arms).
+- **Round 2 Worksheet Cleanup:** Removed the 4 stray Antigravity image tags from `data/benchmark/G3_volunteer_double_annotation_round2.md` (lines 10, 13, 22, 27) without altering any annotation content.
+
+### Remaining Tasks
+1. Saurabh completes `data/benchmark/RQ3_fidelity_audit_worksheet.md` (40 claims: `FID-01`..`FID-40`).
+2. Abhash or Mannat independently completes `data/benchmark/G3_volunteer_double_annotation_round2.md` (35 items) -> save as `data/benchmark/G3_volunteer_double_annotation_round2_completed.md`.
+3. Saurabh provides full author names, affiliations, emails, and author order for `paper/main.tex`.
+4. Final metric recomputation, $\kappa$ & RQ3 stats, asset/PDF regeneration, reference & test/lint verification, and user-approved commit/push.
+
+
+## Session Update (2026-12-04 23:42 IST — RQ3 Audit, Round 2 Kappa, & Manuscript Regeneration Complete)
+
+### Verified Results & Updates
+- **RQ3 40-Claim Human Audit (`runs/g10_confirmatory_final/rq3_human_audit.json`):** `40/40` items scored (`Supported (0) = 13/40 = 32.5%`, `Fidelity Error (1) = 27/40 = 67.5%`, Clopper-Pearson 95% CI `[50.9%, 81.4%]`), demonstrating that heuristic lexical screening (`5/1961`) severely underestimates compilation noise.
+- **Round 2 Inter-Rater Reliability (`data/benchmark/kappa_results_round2.json`):** `35/35` items scored (`Accept=27, Amend=7, Reject=1`). On the `n=19` overlapping Tier 1 answerable items with 3-class primary verdicts: $P_o = 57.9\%$, Cohen's $\kappa = 0.2692$, Gwet's $\text{AC}_1 = 0.4286$ (disclosed transparently in Threats to Validity).
+- **Paper Assets & Manuscript (`paper/main.tex`, `paper/generated/`):** Regenerated all 11 assets via `src/paper/generate_assets.py`; updated `paper/main.tex` with full author names (`Saurabh Pandey, Abhash Tiwari, and Mannat Kaur Bagga`), RQ2 `A0` closed-book results, RQ3 human audit results, Round 2 $\kappa$ disclosure, and RQ4 break-even numbers.
+- **Tests & Lint:** `pytest tests/` (`53/53` passing) and `make lint` clean (`pdflatex` not installed locally; compile `paper/main.tex` on Overleaf/TeX Live).

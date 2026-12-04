@@ -1,0 +1,71 @@
+{
+  "n_items_rated": 19,
+  "n_agree": 11,
+  "n_disagree": 8,
+  "p_o": 0.5789,
+  "cohen_kappa": 0.2692,
+  "gwet_ac1": 0.4286,
+  "p_e_cohen": 0.4238,
+  "p_e_gwet": 0.2632,
+  "categories": [
+    "ACCEPT",
+    "AMEND",
+    "REJECT"
+  ],
+  "thresholds": {
+    "cohen_kappa": 0.7,
+    "gwet_ac1": 0.75,
+    "p_o": 0.85
+  },
+  "gate_checks": {
+    "cohen_kappa_pass": false,
+    "gwet_ac1_pass": false,
+    "p_o_pass": false,
+    "all_pass": false
+  },
+  "discordant_items": [
+    {
+      "item_id": "test-dia-018",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-020",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-023",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    },
+    {
+      "item_id": "test-fac-025",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    },
+    {
+      "item_id": "test-mhp-011",
+      "rater1": "ACCEPT",
+      "rater2": "AMEND"
+    },
+    {
+      "item_id": "test-pro-020",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    },
+    {
+      "item_id": "test-pro-022",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    },
+    {
+      "item_id": "test-pro-027",
+      "rater1": "AMEND",
+      "rater2": "ACCEPT"
+    }
+  ],
+  "warnings": [],
+  "gate_G3_pass": false,
+  "note": "Computed on n=19 overlapping Tier 1 answerable items between G3_tier1_validation_worksheet.md and Round 2 (3-class: ACCEPT/AMEND/REJECT)."
+}

@@ -7,10 +7,10 @@
 > **Blindness Rule**: Strictly blind — no access to Round 1 verdicts, no AI assistance permitted.
 > **Independence declaration** (volunteer must sign before annotating):
 >   - I have NOT seen the Round 1 volunteer worksheet or any prior verdicts for these items.
->   - I have NOT used AI assistance ![alt text](https://www.gstatic.com/antigravity/nuxes/gemini-4-hydrogen.jpg)(ChatGPT, Gemini, Copilot, or similar) to help fill in this sheet.
+>   - I have NOT used AI assistance (ChatGPT, Gemini, Copilot, or similar) to help fill in this sheet.
 >   - I have NOT discussed these items with the primary author (Saurabh Pandey) before completing this sheet.
 >   - Signed: __________________________ Date: __________
-> **Target Metric**: Cohen's![alt text](https://www.gstatic.com/antigravity/nuxes/gemini-4-hydrogen.jpg) κ ≥ 0.70, Gwet's AC₁ ≥ 0.75, Percent Agreement Pₒ ≥ 85%![alt text](https://www.gstatic.com/antigravity/nuxes/gemini-4-hydrogen.jpg)
+> **Target Metric**: Cohen's κ ≥ 0.70, Gwet's AC₁ ≥ 0.75, Percent Agreement Pₒ ≥ 85%
 
 ---
 
@@ -19,20 +19,18 @@
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**![alt text](https://www.gstatic.com/antigravity/nuxes/gemini-4-hydrogen.jpg)
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The hypothetical absence of documentation prevents a grounded answer.
 ---
 
-### Blind Item 2 of 35 — `test-mhp-014` | Mu![alt text](https://www.gstatihttps://www.gstatic.com/antigravity/nuxes/gemini-4-hydrogen.jpgc.com/antigravity/nuxes/gemini-4-hydrogen.jpg)lti_hop (Tier 1)
+### Blind Item 2 of 35 — `test-mhp-014` | Multi_hop (Tier 1)
 **Question**: How does Docker Compose coordinate multiple services and volumes defined in a single file when services restart?
 
 **Candidate Proposition**:
 - Compose starts declared services on a shared network and mounts defined volumes that persist across service stop and down cycles.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes: Named volumes normally persist across stop and down operations unless explicitly removed, such as with down -v.
 ---
 
 ### Blind Item 3 of 35 — `test-una-017` | Unanswerable (Tier 1)
@@ -40,9 +38,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: 	The specified Kubernetes version is unsupported by the available question context.
 ---
 
 ### Blind Item 4 of 35 — `test-mhp-003` | Multi_hop (Tier 2)
@@ -51,8 +48,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - A RoleBinding references a ClusterRole in roleRef to grant that ClusterRole's permissions solely within the binding's namespace.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: 	A RoleBinding can reference a ClusterRole and grant applicable permissions within its namespace.
 
 ---
 
@@ -62,9 +59,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Services declared in the same Compose file attach to a shared default network and resolve each other by service name.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: 	By default, Compose services share a network and discover each other using service names.
 ---
 
 ### Blind Item 6 of 35 — `test-mhp-011` | Multi_hop (Tier 1)
@@ -73,9 +69,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - The Service controller continuously scans for Pods matching its selector and updates the set of EndpointSlices labeled with kubernetes.io/service-name.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes:The EndpointSlice controller watches matching Pods and reconciles EndpointSlices associated with the Service.
 ---
 
 ### Blind Item 7 of 35 — `test-pro-018` | Procedural (Tier 1)
@@ -84,8 +79,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Use 'docker compose ps' to list services and their current status.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: docker compose ps displays containers and their current status.
 
 ---
 
@@ -95,8 +90,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Changing the selector value causes the old ReplicaSet to be orphaned and a brand-new ReplicaSet to be created.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [ ] **Accept**  - [ ] **Amend**  - [x] **Reject**
+Volunteer Notes: A Deployment's selector is immutable after creation in apps/v1.
 
 ---
 
@@ -106,9 +101,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Use 'docker compose up -d' to start services in the background.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: docker compose up -d starts services in detached mode.
 ---
 
 ### Blind Item 10 of 35 — `test-fac-025` | Factual (Tier 1)
@@ -117,8 +111,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - RBAC permissions are purely additive with no deny rules.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: Kubernetes RBAC permissions are additive and do not include explicit deny rules.
 
 ---
 
@@ -127,8 +121,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The service mechanism is unspecified, so a port range cannot be determined reliably.
 
 ---
 
@@ -137,8 +131,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes: The question remains technically answerable despite its added wording; verify the intended unanswerable classification.
 
 ---
 
@@ -148,8 +142,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - A ConfigMap is limited to 1 MiB in size.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: ConfigMap data is limited to 1 MiB.
 
 ---
 
@@ -159,8 +153,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Node events show the node has transitioned to NotReady status.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes: NotReady indicates a node health problem but does not uniquely establish kubelet failure or network disconnection.
 
 ---
 
@@ -170,9 +164,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Run 'kubectl rollout undo deployment/<name>' to rollback to the previous revision.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: kubectl rollout undo deployment/<name> rolls back to the previous revision by default.
 ---
 
 ### Blind Item 16 of 35 — `test-una-005` | Unanswerable (Tier 2)
@@ -180,9 +173,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The hypothetical absence of documentation prevents a grounded answer under the stated premise.
 ---
 
 ### Blind Item 17 of 35 — `test-pro-022` | Procedural (Tier 1)
@@ -191,8 +183,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Run 'kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1'.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes:The command correctly updates the image, assuming the container is named nginx.
 
 ---
 
@@ -202,8 +194,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - An image mount makes the contents of another image available inside a container as a read-only mount.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: An image mount exposes another image's contents through a read-only mount.
 
 ---
 
@@ -212,8 +204,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes: Despite the grammatical error, the question remains technically understandable and answerable.
 
 ---
 
@@ -223,8 +215,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Use 'kubectl annotate deployment/<name> kubernetes.io/change-cause="<message>"'.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: 	The command correctly sets the Deployment change-cause annotation.
 
 ---
 
@@ -234,8 +226,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Use 'kubectl logs <pod-name> -c <container> --previous' to retrieve previous instance logs.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The --previous flag retrieves logs from the previous terminated container instance, when available.
 
 ---
 
@@ -245,8 +237,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Once marked immutable, it is not possible to revert the change or mutate data and binaryData fields.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: An immutable ConfigMap cannot have its immutability reverted or its data fields modified.
 
 ---
 
@@ -256,8 +248,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - By default, the targetPort is set to the same value as the port field.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: When omitted, targetPort defaults to the value of port.
 
 ---
 
@@ -266,8 +258,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The specified Kubernetes version is unsupported by the available question context.
 
 ---
 
@@ -277,9 +269,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Labels from intermediate stages are only present in the final image if the final stage is directly or indirectly based on them.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: 	Intermediate-stage labels are inherited when the final stage is directly or indirectly based on that stage.
 ---
 
 ### Blind Item 26 of 35 — `test-una-009` | Unanswerable (Tier 2)
@@ -287,9 +278,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The Kubernetes object type is unspecified, preventing a definite size-limit answer.
 ---
 
 ### Blind Item 27 of 35 — `test-una-018` | Unanswerable (Tier 1)
@@ -297,8 +287,8 @@ Volunteer Notes: __________________________________________________
 
 **Candidate Proposition**:
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: 	The question refers to an undefined Kubernetes resource type.
 
 ---
 
@@ -308,9 +298,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Container state is one of Waiting, Running, or Terminated.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes:The three container states are Waiting, Running and Terminated.
 ---
 
 ### Blind Item 29 of 35 — `test-dia-017` | Diagnostic (Tier 1)
@@ -319,8 +308,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - The scheduler logs explanation messages in the events section of kubectl describe pod output.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: Scheduling failure explanations are available in the Pod's Events section.
 
 ---
 
@@ -330,8 +319,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Run 'docker info' to verify whether the Docker daemon is running.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: docker info checks whether the Docker daemon is accessible.
 
 ---
 
@@ -341,8 +330,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - The Deployment controller stops the rollout automatically based on maxUnavailable (default 25%) and stops scaling the new ReplicaSet.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes: maxUnavailable and maxSurge constrain rollout availability and scaling; they do not guarantee prevention of a cluster-wide outage or automatically abort a failed rollout.
 
 ---
 
@@ -352,8 +341,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - The kube-public namespace is readable by all clients including those not authenticated.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: The kube-public namespace is conventionally intended to be publicly readable, including by unauthenticated clients.
 
 ---
 
@@ -363,9 +352,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Run 'kubectl get nodes' to see node readiness and roles.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: kubectl get nodes displays node readiness and roles.
 ---
 
 ### Blind Item 34 of 35 — `test-pro-025` | Procedural (Tier 1)
@@ -374,9 +362,8 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - Use 'ls -la' to display hidden files beginning with a dot character.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
-
+- [x] **Accept**  - [ ] **Amend**  - [ ] **Reject**
+Volunteer Notes: ls -la displays hidden files, including mounted dotfile secret keys.
 ---
 
 ### Blind Item 35 of 35 — `test-mhp-008` | Multi_hop (Tier 2)
@@ -385,7 +372,7 @@ Volunteer Notes: __________________________________________________
 **Candidate Proposition**:
 - The node transitions to NotReady, events are logged, and after five minutes the controller-manager evicts pods from the down node.
 
-- [ ] **Accept**  - [ ] **Amend**  - [ ] **Reject**
-Volunteer Notes: __________________________________________________
+- [ ] **Accept**  - [x] **Amend**  - [ ] **Reject**
+Volunteer Notes: Node failure detection and Pod eviction depend on node conditions, taints, tolerations and controller configuration. Five minutes is not an unconditional guarantee.
 
 ---

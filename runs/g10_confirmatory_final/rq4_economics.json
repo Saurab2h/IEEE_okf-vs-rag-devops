@@ -22,6 +22,12 @@
     "B_plain": 600.0,
     "C": 1760.25
   },
+  "breakeven_n40_queries": {
+    "B_vs_A_plus": 117.8,
+    "B_vs_A": 438.8,
+    "C_vs_A_plus": 119.5,
+    "C_vs_A": 463.2
+  },
   "breakeven_grid": [
     {
       "N_changes": 0,

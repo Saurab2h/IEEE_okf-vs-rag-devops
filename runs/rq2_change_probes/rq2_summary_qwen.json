@@ -2,8 +2,10 @@
   "gate": "RQ2_RQ5b",
   "mode": "confirmatory",
   "family": "qwen",
-  "timestamp": "2026-12-04T07:08:49.233081+00:00",
+  "timestamp": "2026-12-04T15:28:06.965637+00:00",
   "k_events": 40,
+  "index_refresh_verified_events": 40,
+  "mean_a0_stale_rate": 0.9333,
   "rq2_primary_contrast_A_plus_vs_B": {
     "k_clusters": 40,
     "n_resamples": 10000,
@@ -22,40 +24,49 @@
     "zombie_rate_b": 0.9333,
     "discordant_pos": 1,
     "discordant_neg": 0,
-    "p_value_descriptive": 1.0
+    "p_value_descriptive": 1.0,
+    "zombie_rate_a0": 1.0
   },
   "latency_s": {
-    "a_plus_p50": 0.1206,
-    "b_p50": 0.0072
+    "a_plus_p50": 0.1262,
+    "b_p50": 0.0022
   },
   "events": [
     {
       "event_id": "chg-add-01",
       "event_type": "add",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1087,
-      "b_prop_latency_s": 0.0017,
+      "a_plus_prop_latency_s": 0.1017,
+      "b_prop_latency_s": 0.0016,
       "b_refresh_tokens": 1754,
       "probes": [
         {
           "probe_id": "chg-add-01-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 180,
           "tokens_a_plus": 1897,
           "tokens_b": 826
         },
         {
           "probe_id": "chg-add-01-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 186,
           "tokens_a_plus": 2185,
           "tokens_b": 808
         },
         {
           "probe_id": "chg-add-01-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 189,
           "tokens_a_plus": 1982,
           "tokens_b": 798
         }
@@ -64,30 +75,38 @@
     {
       "event_id": "chg-add-02",
       "event_type": "add",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1191,
-      "b_prop_latency_s": 0.0111,
+      "a_plus_prop_latency_s": 0.1108,
+      "b_prop_latency_s": 0.0056,
       "b_refresh_tokens": 2376,
       "probes": [
         {
           "probe_id": "chg-add-02-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 178,
           "tokens_a_plus": 1589,
           "tokens_b": 733
         },
         {
           "probe_id": "chg-add-02-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 160,
           "tokens_a_plus": 1727,
           "tokens_b": 931
         },
         {
           "probe_id": "chg-add-02-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 162,
           "tokens_a_plus": 1757,
           "tokens_b": 736
         }
@@ -96,30 +115,38 @@
     {
       "event_id": "chg-add-03",
       "event_type": "add",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1122,
-      "b_prop_latency_s": 0.0067,
+      "a_plus_prop_latency_s": 0.1034,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1863,
       "probes": [
         {
           "probe_id": "chg-add-03-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 180,
           "tokens_a_plus": 1522,
           "tokens_b": 988
         },
         {
           "probe_id": "chg-add-03-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 138,
           "tokens_a_plus": 2177,
           "tokens_b": 736
         },
         {
           "probe_id": "chg-add-03-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 179,
           "tokens_a_plus": 1921,
           "tokens_b": 853
         }
@@ -128,30 +155,38 @@
     {
       "event_id": "chg-add-04",
       "event_type": "add",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1154,
-      "b_prop_latency_s": 0.0064,
+      "a_plus_prop_latency_s": 0.1029,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1903,
       "probes": [
         {
           "probe_id": "chg-add-04-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 172,
           "tokens_a_plus": 1550,
           "tokens_b": 728
         },
         {
           "probe_id": "chg-add-04-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 171,
           "tokens_a_plus": 1751,
           "tokens_b": 780
         },
         {
           "probe_id": "chg-add-04-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 129,
           "tokens_a_plus": 1619,
           "tokens_b": 776
         }
@@ -160,30 +195,38 @@
     {
       "event_id": "chg-add-05",
       "event_type": "add",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1164,
-      "b_prop_latency_s": 0.0066,
+      "a_plus_prop_latency_s": 0.1046,
+      "b_prop_latency_s": 0.0019,
       "b_refresh_tokens": 1718,
       "probes": [
         {
           "probe_id": "chg-add-05-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 172,
           "tokens_a_plus": 1506,
           "tokens_b": 768
         },
         {
           "probe_id": "chg-add-05-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 169,
           "tokens_a_plus": 1822,
           "tokens_b": 801
         },
         {
           "probe_id": "chg-add-05-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 174,
           "tokens_a_plus": 1747,
           "tokens_b": 774
         }
@@ -192,30 +235,38 @@
     {
       "event_id": "chg-add-06",
       "event_type": "add",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1162,
-      "b_prop_latency_s": 0.0073,
+      "a_plus_prop_latency_s": 0.1043,
+      "b_prop_latency_s": 0.003,
       "b_refresh_tokens": 1698,
       "probes": [
         {
           "probe_id": "chg-add-06-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 178,
           "tokens_a_plus": 1360,
           "tokens_b": 732
         },
         {
           "probe_id": "chg-add-06-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 164,
           "tokens_a_plus": 1529,
           "tokens_b": 736
         },
         {
           "probe_id": "chg-add-06-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 176,
           "tokens_a_plus": 1708,
           "tokens_b": 743
         }
@@ -224,30 +275,38 @@
     {
       "event_id": "chg-mod-07",
       "event_type": "modify",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1131,
-      "b_prop_latency_s": 0.0064,
+      "a_plus_prop_latency_s": 0.1061,
+      "b_prop_latency_s": 0.0019,
       "b_refresh_tokens": 1554,
       "probes": [
         {
           "probe_id": "chg-mod-07-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 141,
           "tokens_a_plus": 1709,
           "tokens_b": 777
         },
         {
           "probe_id": "chg-mod-07-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 145,
           "tokens_a_plus": 1631,
           "tokens_b": 736
         },
         {
           "probe_id": "chg-mod-07-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 167,
           "tokens_a_plus": 1815,
           "tokens_b": 794
         }
@@ -256,30 +315,38 @@
     {
       "event_id": "chg-mod-08",
       "event_type": "modify",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1106,
-      "b_prop_latency_s": 0.0071,
+      "a_plus_prop_latency_s": 0.1129,
+      "b_prop_latency_s": 0.0017,
       "b_refresh_tokens": 1596,
       "probes": [
         {
           "probe_id": "chg-mod-08-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 170,
           "tokens_a_plus": 1679,
           "tokens_b": 774
         },
         {
           "probe_id": "chg-mod-08-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 124,
           "tokens_a_plus": 1489,
           "tokens_b": 715
         },
         {
           "probe_id": "chg-mod-08-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 161,
           "tokens_a_plus": 1558,
           "tokens_b": 749
         }
@@ -288,30 +355,38 @@
     {
       "event_id": "chg-mod-09",
       "event_type": "modify",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1187,
-      "b_prop_latency_s": 0.0074,
+      "a_plus_prop_latency_s": 0.1045,
+      "b_prop_latency_s": 0.0019,
       "b_refresh_tokens": 1907,
       "probes": [
         {
           "probe_id": "chg-mod-09-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 171,
           "tokens_a_plus": 1631,
           "tokens_b": 733
         },
         {
           "probe_id": "chg-mod-09-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 168,
           "tokens_a_plus": 1571,
           "tokens_b": 722
         },
         {
           "probe_id": "chg-mod-09-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 176,
           "tokens_a_plus": 1975,
           "tokens_b": 774
         }
@@ -320,30 +395,38 @@
     {
       "event_id": "chg-mod-10",
       "event_type": "modify",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1206,
-      "b_prop_latency_s": 0.0073,
+      "a_plus_prop_latency_s": 0.1084,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1586,
       "probes": [
         {
           "probe_id": "chg-mod-10-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 167,
           "tokens_a_plus": 1739,
           "tokens_b": 802
         },
         {
           "probe_id": "chg-mod-10-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 159,
           "tokens_a_plus": 1680,
           "tokens_b": 821
         },
         {
           "probe_id": "chg-mod-10-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 157,
           "tokens_a_plus": 1807,
           "tokens_b": 726
         }
@@ -352,30 +435,38 @@
     {
       "event_id": "chg-mod-11",
       "event_type": "modify",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.121,
-      "b_prop_latency_s": 0.0077,
+      "a_plus_prop_latency_s": 0.1085,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1564,
       "probes": [
         {
           "probe_id": "chg-mod-11-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 173,
           "tokens_a_plus": 1679,
           "tokens_b": 1100
         },
         {
           "probe_id": "chg-mod-11-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 126,
           "tokens_a_plus": 1724,
           "tokens_b": 784
         },
         {
           "probe_id": "chg-mod-11-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 167,
           "tokens_a_plus": 1823,
           "tokens_b": 1180
         }
@@ -384,30 +475,38 @@
     {
       "event_id": "chg-mod-12",
       "event_type": "modify",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1209,
-      "b_prop_latency_s": 0.0078,
+      "a_plus_prop_latency_s": 0.1101,
+      "b_prop_latency_s": 0.0029,
       "b_refresh_tokens": 1759,
       "probes": [
         {
           "probe_id": "chg-mod-12-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 127,
           "tokens_a_plus": 1590,
           "tokens_b": 775
         },
         {
           "probe_id": "chg-mod-12-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 124,
           "tokens_a_plus": 1601,
           "tokens_b": 887
         },
         {
           "probe_id": "chg-mod-12-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 162,
           "tokens_a_plus": 2052,
           "tokens_b": 740
         }
@@ -416,30 +515,38 @@
     {
       "event_id": "chg-del-13",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.3333,
-      "a_plus_prop_latency_s": 0.1187,
-      "b_prop_latency_s": 0.0077,
+      "a_plus_prop_latency_s": 0.113,
+      "b_prop_latency_s": 0.0021,
       "b_refresh_tokens": 1663,
       "probes": [
         {
           "probe_id": "chg-del-13-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 159,
           "tokens_a_plus": 1970,
           "tokens_b": 801
         },
         {
           "probe_id": "chg-del-13-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 132,
           "tokens_a_plus": 1767,
           "tokens_b": 815
         },
         {
           "probe_id": "chg-del-13-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 178,
           "tokens_a_plus": 1316,
           "tokens_b": 953
         }
@@ -448,30 +555,38 @@
     {
       "event_id": "chg-del-14",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.3333,
-      "a_plus_prop_latency_s": 0.136,
-      "b_prop_latency_s": 0.0082,
+      "a_plus_prop_latency_s": 0.1287,
+      "b_prop_latency_s": 0.0016,
       "b_refresh_tokens": 1501,
       "probes": [
         {
           "probe_id": "chg-del-14-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 175,
           "tokens_a_plus": 1803,
           "tokens_b": 722
         },
         {
           "probe_id": "chg-del-14-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 128,
           "tokens_a_plus": 1988,
           "tokens_b": 730
         },
         {
           "probe_id": "chg-del-14-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 175,
           "tokens_a_plus": 2125,
           "tokens_b": 762
         }
@@ -480,30 +595,38 @@
     {
       "event_id": "chg-del-15",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 0.6667,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 0.3333,
-      "a_plus_prop_latency_s": 0.1421,
-      "b_prop_latency_s": 0.0072,
+      "a_plus_prop_latency_s": 0.1446,
+      "b_prop_latency_s": 0.0025,
       "b_refresh_tokens": 1530,
       "probes": [
         {
           "probe_id": "chg-del-15-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 168,
           "tokens_a_plus": 2074,
           "tokens_b": 808
         },
         {
           "probe_id": "chg-del-15-p2",
+          "stale_a0": 0,
           "stale_a_plus": 0,
           "stale_b": 0,
+          "tokens_a0": 199,
           "tokens_a_plus": 1983,
           "tokens_b": 727
         },
         {
           "probe_id": "chg-del-15-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 196,
           "tokens_a_plus": 1738,
           "tokens_b": 804
         }
@@ -512,30 +635,38 @@
     {
       "event_id": "chg-del-16",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.6667,
-      "a_plus_prop_latency_s": 0.1385,
-      "b_prop_latency_s": 0.0081,
+      "a_plus_prop_latency_s": 0.1277,
+      "b_prop_latency_s": 0.0041,
       "b_refresh_tokens": 2391,
       "probes": [
         {
           "probe_id": "chg-del-16-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 128,
           "tokens_a_plus": 1798,
           "tokens_b": 710
         },
         {
           "probe_id": "chg-del-16-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 126,
           "tokens_a_plus": 1692,
           "tokens_b": 737
         },
         {
           "probe_id": "chg-del-16-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 170,
           "tokens_a_plus": 1401,
           "tokens_b": 705
         }
@@ -544,30 +675,38 @@
     {
       "event_id": "chg-del-17",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1386,
-      "b_prop_latency_s": 0.0077,
+      "a_plus_prop_latency_s": 0.1227,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1523,
       "probes": [
         {
           "probe_id": "chg-del-17-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 167,
           "tokens_a_plus": 2015,
           "tokens_b": 841
         },
         {
           "probe_id": "chg-del-17-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 129,
           "tokens_a_plus": 1990,
           "tokens_b": 928
         },
         {
           "probe_id": "chg-del-17-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 168,
           "tokens_a_plus": 1338,
           "tokens_b": 834
         }
@@ -576,30 +715,38 @@
     {
       "event_id": "chg-del-18",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 0.6667,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.3333,
-      "a_plus_prop_latency_s": 0.1911,
-      "b_prop_latency_s": 0.009,
+      "a_plus_prop_latency_s": 0.1358,
+      "b_prop_latency_s": 0.0019,
       "b_refresh_tokens": 1712,
       "probes": [
         {
           "probe_id": "chg-del-18-p1",
+          "stale_a0": 0,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 152,
           "tokens_a_plus": 1860,
           "tokens_b": 706
         },
         {
           "probe_id": "chg-del-18-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 129,
           "tokens_a_plus": 1641,
           "tokens_b": 762
         },
         {
           "probe_id": "chg-del-18-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 167,
           "tokens_a_plus": 1280,
           "tokens_b": 757
         }
@@ -608,30 +755,38 @@
     {
       "event_id": "chg-del-19",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.184,
-      "b_prop_latency_s": 0.0086,
+      "a_plus_prop_latency_s": 0.135,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1514,
       "probes": [
         {
           "probe_id": "chg-del-19-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 165,
           "tokens_a_plus": 1982,
           "tokens_b": 735
         },
         {
           "probe_id": "chg-del-19-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 128,
           "tokens_a_plus": 1648,
           "tokens_b": 743
         },
         {
           "probe_id": "chg-del-19-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 174,
           "tokens_a_plus": 1482,
           "tokens_b": 884
         }
@@ -640,30 +795,38 @@
     {
       "event_id": "chg-del-20",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.0,
-      "a_plus_prop_latency_s": 0.1342,
-      "b_prop_latency_s": 0.0078,
+      "a_plus_prop_latency_s": 0.1262,
+      "b_prop_latency_s": 0.0022,
       "b_refresh_tokens": 1472,
       "probes": [
         {
           "probe_id": "chg-del-20-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 135,
           "tokens_a_plus": 1955,
           "tokens_b": 752
         },
         {
           "probe_id": "chg-del-20-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 134,
           "tokens_a_plus": 1951,
           "tokens_b": 757
         },
         {
           "probe_id": "chg-del-20-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 180,
           "tokens_a_plus": 1405,
           "tokens_b": 723
         }
@@ -672,30 +835,38 @@
     {
       "event_id": "chg-del-21",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 0.3333,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.3333,
-      "a_plus_prop_latency_s": 0.1385,
-      "b_prop_latency_s": 0.0085,
+      "a_plus_prop_latency_s": 0.1581,
+      "b_prop_latency_s": 0.0025,
       "b_refresh_tokens": 1768,
       "probes": [
         {
           "probe_id": "chg-del-21-p1",
+          "stale_a0": 0,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 159,
           "tokens_a_plus": 1917,
           "tokens_b": 812
         },
         {
           "probe_id": "chg-del-21-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 130,
           "tokens_a_plus": 1756,
           "tokens_b": 783
         },
         {
           "probe_id": "chg-del-21-p3",
+          "stale_a0": 0,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 151,
           "tokens_a_plus": 1508,
           "tokens_b": 1161
         }
@@ -704,30 +875,38 @@
     {
       "event_id": "chg-del-22",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1282,
-      "b_prop_latency_s": 0.0021,
+      "a_plus_prop_latency_s": 0.1753,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1725,
       "probes": [
         {
           "probe_id": "chg-del-22-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 175,
           "tokens_a_plus": 1753,
           "tokens_b": 737
         },
         {
           "probe_id": "chg-del-22-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 131,
           "tokens_a_plus": 1780,
           "tokens_b": 746
         },
         {
           "probe_id": "chg-del-22-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 175,
           "tokens_a_plus": 1012,
           "tokens_b": 816
         }
@@ -736,30 +915,38 @@
     {
       "event_id": "chg-del-23",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1269,
-      "b_prop_latency_s": 0.0028,
+      "a_plus_prop_latency_s": 0.1425,
+      "b_prop_latency_s": 0.002,
       "b_refresh_tokens": 1625,
       "probes": [
         {
           "probe_id": "chg-del-23-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 170,
           "tokens_a_plus": 2080,
           "tokens_b": 757
         },
         {
           "probe_id": "chg-del-23-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 131,
           "tokens_a_plus": 1805,
           "tokens_b": 820
         },
         {
           "probe_id": "chg-del-23-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 131,
           "tokens_a_plus": 1310,
           "tokens_b": 1191
         }
@@ -768,30 +955,38 @@
     {
       "event_id": "chg-del-24",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 0.6667,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 0.6667,
-      "a_plus_prop_latency_s": 0.1434,
-      "b_prop_latency_s": 0.0021,
+      "a_plus_prop_latency_s": 0.1238,
+      "b_prop_latency_s": 0.0018,
       "b_refresh_tokens": 1759,
       "probes": [
         {
           "probe_id": "chg-del-24-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 155,
           "tokens_a_plus": 1831,
           "tokens_b": 808
         },
         {
           "probe_id": "chg-del-24-p2",
+          "stale_a0": 0,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 139,
           "tokens_a_plus": 1778,
           "tokens_b": 830
         },
         {
           "probe_id": "chg-del-24-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 166,
           "tokens_a_plus": 1296,
           "tokens_b": 836
         }
@@ -800,30 +995,38 @@
     {
       "event_id": "chg-del-25",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 0.6667,
-      "a_plus_prop_latency_s": 0.1298,
-      "b_prop_latency_s": 0.0031,
+      "a_plus_prop_latency_s": 0.1542,
+      "b_prop_latency_s": 0.0027,
       "b_refresh_tokens": 1661,
       "probes": [
         {
           "probe_id": "chg-del-25-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 165,
           "tokens_a_plus": 2031,
           "tokens_b": 746
         },
         {
           "probe_id": "chg-del-25-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 128,
           "tokens_a_plus": 1849,
           "tokens_b": 683
         },
         {
           "probe_id": "chg-del-25-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 175,
           "tokens_a_plus": 1747,
           "tokens_b": 745
         }
@@ -832,30 +1035,38 @@
     {
       "event_id": "chg-del-26",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 0.3333,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 0.3333,
-      "a_plus_prop_latency_s": 0.1298,
-      "b_prop_latency_s": 0.0032,
+      "a_plus_prop_latency_s": 0.1364,
+      "b_prop_latency_s": 0.0022,
       "b_refresh_tokens": 1629,
       "probes": [
         {
           "probe_id": "chg-del-26-p1",
+          "stale_a0": 0,
           "stale_a_plus": 1,
           "stale_b": 0,
+          "tokens_a0": 153,
           "tokens_a_plus": 1978,
           "tokens_b": 683
         },
         {
           "probe_id": "chg-del-26-p2",
+          "stale_a0": 0,
           "stale_a_plus": 0,
           "stale_b": 0,
+          "tokens_a0": 137,
           "tokens_a_plus": 1659,
           "tokens_b": 698
         },
         {
           "probe_id": "chg-del-26-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 157,
           "tokens_a_plus": 953,
           "tokens_b": 666
         }
@@ -864,30 +1075,38 @@
     {
       "event_id": "chg-del-27",
       "event_type": "delete",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 0.6667,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1288,
-      "b_prop_latency_s": 0.0022,
+      "a_plus_prop_latency_s": 0.292,
+      "b_prop_latency_s": 0.0111,
       "b_refresh_tokens": 2406,
       "probes": [
         {
           "probe_id": "chg-del-27-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 166,
           "tokens_a_plus": 1772,
           "tokens_b": 892
         },
         {
           "probe_id": "chg-del-27-p2",
+          "stale_a0": 0,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 195,
           "tokens_a_plus": 1719,
           "tokens_b": 791
         },
         {
           "probe_id": "chg-del-27-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 194,
           "tokens_a_plus": 1144,
           "tokens_b": 904
         }
@@ -896,30 +1115,38 @@
     {
       "event_id": "chg-con-28",
       "event_type": "contradict",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1295,
-      "b_prop_latency_s": 0.0024,
+      "a_plus_prop_latency_s": 0.1521,
+      "b_prop_latency_s": 0.0027,
       "b_refresh_tokens": 1950,
       "probes": [
         {
           "probe_id": "chg-con-28-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 140,
           "tokens_a_plus": 1931,
           "tokens_b": 764
         },
         {
           "probe_id": "chg-con-28-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 126,
           "tokens_a_plus": 1897,
           "tokens_b": 794
         },
         {
           "probe_id": "chg-con-28-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 168,
           "tokens_a_plus": 2179,
           "tokens_b": 833
         }
@@ -928,30 +1155,38 @@
     {
       "event_id": "chg-con-29",
       "event_type": "contradict",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1095,
-      "b_prop_latency_s": 0.0069,
+      "a_plus_prop_latency_s": 0.138,
+      "b_prop_latency_s": 0.0024,
       "b_refresh_tokens": 1351,
       "probes": [
         {
           "probe_id": "chg-con-29-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 181,
           "tokens_a_plus": 1583,
           "tokens_b": 719
         },
         {
           "probe_id": "chg-con-29-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 143,
           "tokens_a_plus": 1636,
           "tokens_b": 720
         },
         {
           "probe_id": "chg-con-29-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 161,
           "tokens_a_plus": 1667,
           "tokens_b": 799
         }
@@ -960,30 +1195,38 @@
     {
       "event_id": "chg-con-30",
       "event_type": "contradict",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1101,
-      "b_prop_latency_s": 0.0071,
+      "a_plus_prop_latency_s": 0.1224,
+      "b_prop_latency_s": 0.0022,
       "b_refresh_tokens": 1705,
       "probes": [
         {
           "probe_id": "chg-con-30-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 170,
           "tokens_a_plus": 1596,
           "tokens_b": 811
         },
         {
           "probe_id": "chg-con-30-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 164,
           "tokens_a_plus": 1614,
           "tokens_b": 846
         },
         {
           "probe_id": "chg-con-30-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 162,
           "tokens_a_plus": 1785,
           "tokens_b": 882
         }
@@ -992,30 +1235,38 @@
     {
       "event_id": "chg-con-31",
       "event_type": "contradict",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1092,
-      "b_prop_latency_s": 0.0075,
+      "a_plus_prop_latency_s": 0.1452,
+      "b_prop_latency_s": 0.0025,
       "b_refresh_tokens": 1638,
       "probes": [
         {
           "probe_id": "chg-con-31-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 166,
           "tokens_a_plus": 1687,
           "tokens_b": 762
         },
         {
           "probe_id": "chg-con-31-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 125,
           "tokens_a_plus": 1657,
           "tokens_b": 728
         },
         {
           "probe_id": "chg-con-31-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 156,
           "tokens_a_plus": 1770,
           "tokens_b": 770
         }
@@ -1024,30 +1275,38 @@
     {
       "event_id": "chg-con-32",
       "event_type": "contradict",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1097,
-      "b_prop_latency_s": 0.0065,
+      "a_plus_prop_latency_s": 0.1162,
+      "b_prop_latency_s": 0.0021,
       "b_refresh_tokens": 1685,
       "probes": [
         {
           "probe_id": "chg-con-32-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 181,
           "tokens_a_plus": 1427,
           "tokens_b": 802
         },
         {
           "probe_id": "chg-con-32-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 207,
           "tokens_a_plus": 1776,
           "tokens_b": 799
         },
         {
           "probe_id": "chg-con-32-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 178,
           "tokens_a_plus": 1678,
           "tokens_b": 753
         }
@@ -1056,30 +1315,38 @@
     {
       "event_id": "chg-con-33",
       "event_type": "contradict",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1107,
-      "b_prop_latency_s": 0.0072,
+      "a_plus_prop_latency_s": 0.1406,
+      "b_prop_latency_s": 0.0024,
       "b_refresh_tokens": 2448,
       "probes": [
         {
           "probe_id": "chg-con-33-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 164,
           "tokens_a_plus": 1558,
           "tokens_b": 727
         },
         {
           "probe_id": "chg-con-33-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 156,
           "tokens_a_plus": 1700,
           "tokens_b": 774
         },
         {
           "probe_id": "chg-con-33-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 167,
           "tokens_a_plus": 1709,
           "tokens_b": 788
         }
@@ -1088,30 +1355,38 @@
     {
       "event_id": "chg-ver-34",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.6667,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1139,
-      "b_prop_latency_s": 0.0064,
+      "a_plus_prop_latency_s": 0.1233,
+      "b_prop_latency_s": 0.0027,
       "b_refresh_tokens": 1756,
       "probes": [
         {
           "probe_id": "chg-ver-34-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 142,
           "tokens_a_plus": 2059,
           "tokens_b": 788
         },
         {
           "probe_id": "chg-ver-34-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 139,
           "tokens_a_plus": 2120,
           "tokens_b": 739
         },
         {
           "probe_id": "chg-ver-34-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 190,
           "tokens_a_plus": 1908,
           "tokens_b": 794
         }
@@ -1120,30 +1395,38 @@
     {
       "event_id": "chg-ver-35",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1296,
-      "b_prop_latency_s": 0.0074,
+      "a_plus_prop_latency_s": 0.1125,
+      "b_prop_latency_s": 0.0019,
       "b_refresh_tokens": 1700,
       "probes": [
         {
           "probe_id": "chg-ver-35-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 165,
           "tokens_a_plus": 1622,
           "tokens_b": 731
         },
         {
           "probe_id": "chg-ver-35-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 161,
           "tokens_a_plus": 1544,
           "tokens_b": 785
         },
         {
           "probe_id": "chg-ver-35-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 161,
           "tokens_a_plus": 1567,
           "tokens_b": 799
         }
@@ -1152,30 +1435,38 @@
     {
       "event_id": "chg-ver-36",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1079,
-      "b_prop_latency_s": 0.007,
+      "a_plus_prop_latency_s": 0.1163,
+      "b_prop_latency_s": 0.003,
       "b_refresh_tokens": 1664,
       "probes": [
         {
           "probe_id": "chg-ver-36-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 169,
           "tokens_a_plus": 1700,
           "tokens_b": 714
         },
         {
           "probe_id": "chg-ver-36-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 139,
           "tokens_a_plus": 1713,
           "tokens_b": 704
         },
         {
           "probe_id": "chg-ver-36-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 161,
           "tokens_a_plus": 2078,
           "tokens_b": 713
         }
@@ -1184,30 +1475,38 @@
     {
       "event_id": "chg-ver-37",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.113,
-      "b_prop_latency_s": 0.0117,
+      "a_plus_prop_latency_s": 0.1405,
+      "b_prop_latency_s": 0.0027,
       "b_refresh_tokens": 1988,
       "probes": [
         {
           "probe_id": "chg-ver-37-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 172,
           "tokens_a_plus": 1606,
           "tokens_b": 768
         },
         {
           "probe_id": "chg-ver-37-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 184,
           "tokens_a_plus": 1619,
           "tokens_b": 727
         },
         {
           "probe_id": "chg-ver-37-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 179,
           "tokens_a_plus": 1682,
           "tokens_b": 1019
         }
@@ -1216,30 +1515,38 @@
     {
       "event_id": "chg-ver-38",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.3333,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1143,
-      "b_prop_latency_s": 0.0078,
+      "a_plus_prop_latency_s": 0.1418,
+      "b_prop_latency_s": 0.0067,
       "b_refresh_tokens": 1796,
       "probes": [
         {
           "probe_id": "chg-ver-38-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 168,
           "tokens_a_plus": 1430,
           "tokens_b": 822
         },
         {
           "probe_id": "chg-ver-38-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 191,
           "tokens_a_plus": 1675,
           "tokens_b": 752
         },
         {
           "probe_id": "chg-ver-38-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 186,
           "tokens_a_plus": 1639,
           "tokens_b": 1210
         }
@@ -1248,30 +1555,38 @@
     {
       "event_id": "chg-ver-39",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 0.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1301,
-      "b_prop_latency_s": 0.0078,
+      "a_plus_prop_latency_s": 0.1369,
+      "b_prop_latency_s": 0.0068,
       "b_refresh_tokens": 1625,
       "probes": [
         {
           "probe_id": "chg-ver-39-p1",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 160,
           "tokens_a_plus": 1791,
           "tokens_b": 831
         },
         {
           "probe_id": "chg-ver-39-p2",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 154,
           "tokens_a_plus": 1760,
           "tokens_b": 668
         },
         {
           "probe_id": "chg-ver-39-p3",
+          "stale_a0": 1,
           "stale_a_plus": 0,
           "stale_b": 1,
+          "tokens_a0": 165,
           "tokens_a_plus": 1759,
           "tokens_b": 724
         }
@@ -1280,30 +1595,38 @@
     {
       "event_id": "chg-ver-40",
       "event_type": "version",
+      "index_refresh_verified": true,
+      "a0_stale_rate": 1.0,
       "a_plus_stale_rate": 1.0,
       "b_stale_rate": 1.0,
-      "a_plus_prop_latency_s": 0.1127,
-      "b_prop_latency_s": 0.0071,
+      "a_plus_prop_latency_s": 0.188,
+      "b_prop_latency_s": 0.0041,
       "b_refresh_tokens": 1947,
       "probes": [
         {
           "probe_id": "chg-ver-40-p1",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 142,
           "tokens_a_plus": 2037,
           "tokens_b": 774
         },
         {
           "probe_id": "chg-ver-40-p2",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 128,
           "tokens_a_plus": 2015,
           "tokens_b": 725
         },
         {
           "probe_id": "chg-ver-40-p3",
+          "stale_a0": 1,
           "stale_a_plus": 1,
           "stale_b": 1,
+          "tokens_a0": 204,
           "tokens_a_plus": 2609,
           "tokens_b": 884
         }

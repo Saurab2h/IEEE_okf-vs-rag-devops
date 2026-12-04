@@ -1,0 +1,297 @@
+{
+  "n_sampled": 40,
+  "n_supported": 13,
+  "n_fidelity_error": 27,
+  "supported_rate": 0.325,
+  "fidelity_error_rate": 0.675,
+  "supported_ci95": [
+    0.1857,
+    0.4913
+  ],
+  "fidelity_error_ci95": [
+    0.5087,
+    0.8143
+  ],
+  "items": [
+    {
+      "fid": "FID-01",
+      "doc_id": "k8s-storage-001",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Consistent with the source description of PersistentVolume characteristics.`"
+    },
+    {
+      "fid": "FID-02",
+      "doc_id": "k8s-rollback-004",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Source chunk c0002 explicitly confirms the managedFields behavior in JSON and YAML output.`"
+    },
+    {
+      "fid": "FID-03",
+      "doc_id": "k8s-rollback-003",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Matches the kubeconfig cluster selection flag description.`"
+    },
+    {
+      "fid": "FID-04",
+      "doc_id": "k8s-kubectl-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Document-description boilerplate rather than a substantive technical claim.`"
+    },
+    {
+      "fid": "FID-05",
+      "doc_id": "k8s-hpa-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Mermaid diagram styling syntax rather than factual technical knowledge.`"
+    },
+    {
+      "fid": "FID-06",
+      "doc_id": "docker-incident-002",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete statement about local and Swarm-scoped events.`"
+    },
+    {
+      "fid": "FID-07",
+      "doc_id": "k8s-ns-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Truncated namespace example with an unfinished conditional statement.`"
+    },
+    {
+      "fid": "FID-08",
+      "doc_id": "docker-incident-002",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete timestamp explanation that omits the reference point.`"
+    },
+    {
+      "fid": "FID-09",
+      "doc_id": "docker-deploy-003",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Describes forcing a service update without configuration changes. Verify the complete option description.`"
+    },
+    {
+      "fid": "FID-10",
+      "doc_id": "docker-storage-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete image-mount statement that omits essential requirements.`"
+    },
+    {
+      "fid": "FID-11",
+      "doc_id": "k8s-svc-001",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Sentence fragment lacks the subject and mechanism being described.`"
+    },
+    {
+      "fid": "FID-12",
+      "doc_id": "k8s-rollback-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Command-output column headers rather than a standalone factual claim.`"
+    },
+    {
+      "fid": "FID-13",
+      "doc_id": "docker-incident-003",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Generic document metadata rather than a specific technical fact.`"
+    },
+    {
+      "fid": "FID-14",
+      "doc_id": "docker-deploy-003",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Describes adding or updating an environment variable, with a formatting artifact. Verify the option.`"
+    },
+    {
+      "fid": "FID-15",
+      "doc_id": "docker-storage-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete warning that omits the action responsible for volume damage.`"
+    },
+    {
+      "fid": "FID-16",
+      "doc_id": "docker-deploy-004",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Consistent with the documented service rollback operation.`"
+    },
+    {
+      "fid": "FID-17",
+      "doc_id": "docker-compose-002",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Describes the Compose Specification implementation and repository. Verify the full source passage.`"
+    },
+    {
+      "fid": "FID-18",
+      "doc_id": "k8s-deploy-005",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Generic DaemonSet document metadata rather than a substantive technical claim.`"
+    },
+    {
+      "fid": "FID-19",
+      "doc_id": "docker-deploy-002",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Omits the essential requirement to execute the command on a Swarm manager node.`"
+    },
+    {
+      "fid": "FID-20",
+      "doc_id": "k8s-storage-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete storage description lacking its subject and complete context.`"
+    },
+    {
+      "fid": "FID-21",
+      "doc_id": "k8s-rbac-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Truncated RBAC explanation that fails to preserve the complete meaning.`"
+    },
+    {
+      "fid": "FID-22",
+      "doc_id": "k8s-deploy-003",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete ReplicaSet recommendation without its subject and context.`"
+    },
+    {
+      "fid": "FID-23",
+      "doc_id": "k8s-deploy-002",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Generic rolling-update document metadata rather than a specific technical claim.`"
+    },
+    {
+      "fid": "FID-24",
+      "doc_id": "docker-health-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Website chatbot interface text rather than Docker technical knowledge.`"
+    },
+    {
+      "fid": "FID-25",
+      "doc_id": "k8s-deploy-003",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete procedural instruction without the corresponding command.`"
+    },
+    {
+      "fid": "FID-26",
+      "doc_id": "docker-incident-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Truncated explanation of supported date and timestamp formats.`"
+    },
+    {
+      "fid": "FID-27",
+      "doc_id": "docker-incident-003",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete troubleshooting instruction that omits the configuration conflict.`"
+    },
+    {
+      "fid": "FID-28",
+      "doc_id": "k8s-rollback-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`solated example command output without explanatory context.`"
+    },
+    {
+      "fid": "FID-29",
+      "doc_id": "k8s-ns-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Contains a Service DNS naming format but ends with an incomplete explanation.`"
+    },
+    {
+      "fid": "FID-30",
+      "doc_id": "docker-storage-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Generic Docker storage document metadata rather than a substantive technical claim.`"
+    },
+    {
+      "fid": "FID-31",
+      "doc_id": "k8s-incident-004",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`\tGeneric debugging document metadata rather than a specific technical fact.`"
+    },
+    {
+      "fid": "FID-32",
+      "doc_id": "docker-network-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete network-routing statement with missing conditions and destination.`"
+    },
+    {
+      "fid": "FID-33",
+      "doc_id": "docker-incident-002",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Describes Docker event label-filter syntax. Verify against the complete source options.`"
+    },
+    {
+      "fid": "FID-34",
+      "doc_id": "k8s-rollback-002",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Describes resuming a paused resource rollout. Verify the subcommand description.`"
+    },
+    {
+      "fid": "FID-35",
+      "doc_id": "k8s-storage-001",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Consistent with the PersistentVolume and PersistentVolumeClaim resources described in the source.`"
+    },
+    {
+      "fid": "FID-36",
+      "doc_id": "k8s-ns-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete security recommendation missing its conditions and examples.`"
+    },
+    {
+      "fid": "FID-37",
+      "doc_id": "k8s-config-002",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Source chunk c0001 explicitly confirms that Kubernetes Secrets are stored unencrypted by default`"
+    },
+    {
+      "fid": "FID-38",
+      "doc_id": "k8s-deploy-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`\tIncomplete Deployment creation instruction without the referenced command.`"
+    },
+    {
+      "fid": "FID-39",
+      "doc_id": "docker-deploy-002",
+      "verdict": "Supported (0)",
+      "is_error": 0,
+      "note": "`Contains Docker stack deployment command syntax with a formatting artifact. Verify the complete usage text.`"
+    },
+    {
+      "fid": "FID-40",
+      "doc_id": "docker-storage-001",
+      "verdict": "Fidelity Error (1)",
+      "is_error": 1,
+      "note": "`Incomplete tmpfs mount recommendation that omits the essential data-persistence condition.`"
+    }
+  ]
+}

@@ -73,11 +73,27 @@ def compute_2d_breakeven(
                 "lowest_token_arm": winner,
             })
 
+    # Exact break-even query counts at N=40 changes (B vs A+ and B vs A)
+    def _breakeven_q(okf_arm: str, rag_arm: str, n_chg: int = 40) -> float:
+        fixed_diff = (t_setup[okf_arm] + n_chg * t_change[okf_arm]) - (t_setup[rag_arm] + n_chg * t_change[rag_arm])
+        per_q_save = mean_t_query.get(rag_arm, 0.0) - mean_t_query.get(okf_arm, 0.0)
+        if per_q_save <= 0:
+            return float("inf")
+        return round(fixed_diff / per_q_save, 1)
+
+    breakeven_n40 = {
+        "B_vs_A_plus": _breakeven_q("B", "A+", 40),
+        "B_vs_A": _breakeven_q("B", "A", 40),
+        "C_vs_A_plus": _breakeven_q("C", "A+", 40),
+        "C_vs_A": _breakeven_q("C", "A", 40),
+    }
+
     return {
         "gate": "RQ4",
         "mean_t_query": mean_t_query,
         "t_setup": t_setup,
         "t_change": t_change,
+        "breakeven_n40_queries": breakeven_n40,
         "breakeven_grid": grid,
     }
 

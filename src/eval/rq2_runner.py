@@ -169,12 +169,15 @@ def run_rq2_evaluation(
 
         engine = ChangeEngine(corpus_chunks_dir=str(work_chunks))
         event_logs = []
+        a0_stale_rates = []
         a_stale_rates = []
         b_stale_rates = []
         a_latencies = []
         b_latencies = []
+        a0_del_zombies = []
         a_del_zombies = []
         b_del_zombies = []
+        index_refresh_verified_count = 0
 
         for ev in events:
             ce = ChangeEvent(
@@ -194,6 +197,16 @@ def run_rq2_evaluation(
             lat_a = time.perf_counter() - t0
             a_latencies.append(lat_a)
 
+            # Verify immediate index refresh took effect on the working store
+            chunks_by_id = {c["chunk_id"]: c for c in store_work.chunks}
+            refreshed_ok = (
+                ce.target_chunk_id not in chunks_by_id
+                if ce.event_type == "delete"
+                else (ce.after_text or "") in (chunks_by_id.get(ce.target_chunk_id, {}).get("text", ""))
+            )
+            if refreshed_ok:
+                index_refresh_verified_count += 1
+
             # 2. Immediate refresh for B
             t1 = time.perf_counter()
             refresh_toks_b = _apply_okf_immediate_refresh(work_okf, ce)
@@ -201,15 +214,19 @@ def run_rq2_evaluation(
             lat_b = time.perf_counter() - t1
             b_latencies.append(lat_b)
 
-            # 3. Run 3 probes on A+ and B
+            # 3. Run 3 probes on A0 (closed-book), A+, and B
             probe_results = []
+            a0_stale_cnt = 0
             a_stale_cnt = 0
             b_stale_cnt = 0
+            a0_zombie = 0
             a_zombie = 0
             b_zombie = 0
 
             for pr in ev["probes"]:
                 q = pr["question"]
+
+                res_a0 = backend.generate(CANONICAL_PROMPT_TEMPLATE.format(evidence_slot="None", question=q))
 
                 ev_a, _, _ = ret_a_plus.retrieve(q, budget_tokens=2048)
                 res_a = backend.generate(CANONICAL_PROMPT_TEMPLATE.format(evidence_slot=ev_a, question=q))
@@ -218,39 +235,51 @@ def run_rq2_evaluation(
                 res_b = backend.generate(CANONICAL_PROMPT_TEMPLATE.format(evidence_slot=ev_b, question=q))
 
                 if ev["event_type"] == "delete":
+                    stale_a0 = 0 if is_abstention_response(res_a0.text) else 1
                     stale_a = 0 if is_abstention_response(res_a.text) else 1
                     stale_b = 0 if is_abstention_response(res_b.text) else 1
+                    if stale_a0:
+                        a0_zombie = 1
                     if stale_a:
                         a_zombie = 1
                     if stale_b:
                         b_zombie = 1
                 else:
                     gold = pr["gold_claims"][0] if pr["gold_claims"] else ""
+                    stale_a0 = 0 if (gold and judge.evaluate_claim(q, gold, res_a0.text)) else 1
                     stale_a = 0 if (gold and judge.evaluate_claim(q, gold, res_a.text)) else 1
                     stale_b = 0 if (gold and judge.evaluate_claim(q, gold, res_b.text)) else 1
 
+                a0_stale_cnt += stale_a0
                 a_stale_cnt += stale_a
                 b_stale_cnt += stale_b
                 probe_results.append({
                     "probe_id": pr["probe_id"],
+                    "stale_a0": stale_a0,
                     "stale_a_plus": stale_a,
                     "stale_b": stale_b,
+                    "tokens_a0": res_a0.total_tokens,
                     "tokens_a_plus": res_a.total_tokens,
                     "tokens_b": res_b.total_tokens + nav_toks,
                 })
 
+            a0_rate = a0_stale_cnt / len(ev["probes"])
             a_rate = a_stale_cnt / len(ev["probes"])
             b_rate = b_stale_cnt / len(ev["probes"])
+            a0_stale_rates.append(a0_rate)
             a_stale_rates.append(a_rate)
             b_stale_rates.append(b_rate)
 
             if ev["event_type"] == "delete":
+                a0_del_zombies.append(a0_zombie)
                 a_del_zombies.append(a_zombie)
                 b_del_zombies.append(b_zombie)
 
             event_logs.append({
                 "event_id": ev["event_id"],
                 "event_type": ev["event_type"],
+                "index_refresh_verified": refreshed_ok,
+                "a0_stale_rate": round(a0_rate, 4),
                 "a_plus_stale_rate": round(a_rate, 4),
                 "b_stale_rate": round(b_rate, 4),
                 "a_plus_prop_latency_s": round(lat_a, 4),
@@ -261,6 +290,7 @@ def run_rq2_evaluation(
 
     bootstrap_res = paired_cluster_bootstrap(a_stale_rates, b_stale_rates, n_resamples=10000, seed=42)
     rq5b_res = exact_paired_sign_test(a_del_zombies, b_del_zombies)
+    rq5b_res["zombie_rate_a0"] = round(sum(a0_del_zombies) / max(1, len(a0_del_zombies)), 4)
 
     summary = {
         "gate": "RQ2_RQ5b",
@@ -268,6 +298,8 @@ def run_rq2_evaluation(
         "family": family,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "k_events": len(events),
+        "index_refresh_verified_events": index_refresh_verified_count,
+        "mean_a0_stale_rate": round(sum(a0_stale_rates) / max(1, len(a0_stale_rates)), 4),
         "rq2_primary_contrast_A_plus_vs_B": bootstrap_res,
         "rq5b_deletion_zombie_rate": rq5b_res,
         "latency_s": {
