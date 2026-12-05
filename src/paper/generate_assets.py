@@ -49,6 +49,10 @@ def generate_all_assets(
     rq2_qwen = json.loads((rq2_dir / "rq2_summary_qwen.json").read_text())
     rq3 = json.loads((ROOT / "data/benchmark/RQ3_fidelity_audit_export.json").read_text())
     rq3_human = json.loads((g10_dir / "rq3_human_audit.json").read_text()) if (g10_dir / "rq3_human_audit.json").exists() else {}
+    phase2_h = json.loads((g10_dir / "phase2_human_metrics.json").read_text()) if (g10_dir / "phase2_human_metrics.json").exists() else {}
+    g10_b512 = json.loads((ROOT / "runs/g10_budget512/summary.json").read_text()) if (ROOT / "runs/g10_budget512/summary.json").exists() else {}
+    g10_m7b = json.loads((ROOT / "runs/g10_mistral7b/summary.json").read_text()) if (ROOT / "runs/g10_mistral7b/summary.json").exists() else {}
+    g11_m7b = json.loads((ROOT / "runs/g10_mistral7b/g11_stats.json").read_text()) if (ROOT / "runs/g10_mistral7b/g11_stats.json").exists() else {}
     kappa_r2 = json.loads((ROOT / "data/benchmark/kappa_results_round2.json").read_text()) if (ROOT / "data/benchmark/kappa_results_round2.json").exists() else {}
     test_set = json.loads((ROOT / "data/benchmark/test_set.json").read_text())
 
@@ -136,6 +140,37 @@ def generate_all_assets(
         f"\\newcommand{{\\RQFourBreakEvenAPlus}}{{{be_n40.get('B_vs_A_plus', 0.0):.0f}}}",
         f"\\newcommand{{\\RQFourBreakEvenA}}{{{be_n40.get('B_vs_A', 0.0):.0f}}}",
     ]
+    def _exact_dir_rec_pct(run_dir: Path, arm_id: str, fam: str) -> float:
+        pf = run_dir / f"predictions_arm_{arm_id}_family_{fam}.json"
+        if pf.exists():
+            pdata = json.loads(pf.read_text())
+            ans = [e["claim_recall"] for e in pdata.get("item_evaluations", []) if e.get("is_answerable")]
+            if ans:
+                return (sum(ans) / len(ans)) * 100.0
+        return 0.0
+
+    t1_uk = phase2_h.get("tier1_untruncated_kappa", {})
+    j50_r12 = phase2_h.get("judge50_rater1_vs_rater2", {})
+    j50_llm = phase2_h.get("judge50_rater1_vs_llm", {})
+    m7b_q = g11_m7b.get("families", {}).get("mistral7b", {}).get("rq1", {}).get("cochrans_q", {})
+
+    macros.extend([
+        f"\\newcommand{{\\BudgetFiveOneTwoLlamaRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_budget512', 'A+', 'llama'):.1f}}}",
+        f"\\newcommand{{\\BudgetFiveOneTwoQwenRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_budget512', 'A+', 'qwen'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBAZeroRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_mistral7b', 'A0', 'mistral7b'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBARec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_mistral7b', 'A', 'mistral7b'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBAPlusRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_mistral7b', 'A+', 'mistral7b'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBBRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_mistral7b', 'B', 'mistral7b'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBBPlainRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_mistral7b', 'B_plain', 'mistral7b'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBCRec}}{{{_exact_dir_rec_pct(ROOT / 'runs/g10_mistral7b', 'C', 'mistral7b'):.1f}}}",
+        f"\\newcommand{{\\MistralSevenBCochranQ}}{{{m7b_q.get('Q', 0.0):.2f}}}",
+        f"\\newcommand{{\\UntruncKappaPO}}{{{t1_uk.get('p_o', 0.0)*100:.1f}}}",
+        f"\\newcommand{{\\UntruncKappaVal}}{{{t1_uk.get('cohen_kappa', 0.0):.4f}}}",
+        f"\\newcommand{{\\UntruncKappaACOne}}{{{t1_uk.get('gwet_ac1', 0.0):.4f}}}",
+        f"\\newcommand{{\\JudgeFiftyRaterAgreePct}}{{{j50_r12.get('p_o', 0.0)*100:.1f}}}",
+        f"\\newcommand{{\\JudgeFiftyLLMAgreePct}}{{{j50_llm.get('p_o', 0.0)*100:.1f}}}",
+        f"\\newcommand{{\\JudgeFiftyLLMCohenKappa}}{{{j50_llm.get('cohen_kappa', 0.0):.4f}}}",
+    ])
     (out_dir / "macros.tex").write_text("\n".join(macros) + "\n")
 
     # ── 2. table_rq1_static.tex ───────────────────────────────────────────────
@@ -145,7 +180,7 @@ def generate_all_assets(
         ("A+", "A+ (Enriched RAG)"),
         ("B", "B (OKF Nav)"),
         ("B_plain", "B-plain (Plain MD)"),
-        ("C", "C (Hybrid OKF)"),
+        ("C", "C (OKF TF-IDF)"),
     ]
     t1 = [
         "\\begin{table*}[t]",

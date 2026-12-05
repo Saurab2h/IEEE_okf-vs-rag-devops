@@ -63,7 +63,13 @@ GENERATOR_FAMILIES = {
         "model_name":   "qwen2.5:3b",
         "model_digest": "sha256:357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
     },
+    "mistral7b": {
+        "model_name":   "mistral:7b",
+        "model_digest": "sha256:6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    },
 }
+
+DEFAULT_FAMILIES = ["llama", "qwen"]
 
 JUDGE_CONFIG = {
     "model_name":   "mistral:7b",
@@ -281,8 +287,12 @@ def main():
     parser = argparse.ArgumentParser(description="Gate G10: Full Confirmatory Evaluation")
     parser.add_argument("--arm",        default=None, choices=ARM_IDS + [None],
                         help="Run a single arm only")
-    parser.add_argument("--family",     default=None, choices=["llama", "qwen", None],
-                        help="Generator family")
+    parser.add_argument("--family",     default=None, choices=list(GENERATOR_FAMILIES.keys()) + [None],
+                        help="Generator family (default: llama + qwen)")
+    parser.add_argument("--budget",     type=int, default=None,
+                        help="Optional override for evidence_token_budget (e.g., 512 for budget-matched RAG)")
+    parser.add_argument("--top_k",      type=int, default=None,
+                        help="Optional override for retrieval top_k")
     parser.add_argument("--resume",     action="store_true",
                         help="Resume from checkpoints")
     parser.add_argument("--dry_run",    action="store_true",
@@ -325,7 +335,16 @@ def main():
 
     # Determine arms and families to run
     arms_to_run = [args.arm] if args.arm else ARM_IDS
-    families_to_run = [args.family] if args.family else list(GENERATOR_FAMILIES.keys())
+    families_to_run = [args.family] if args.family else DEFAULT_FAMILIES
+
+    if args.budget is not None or args.top_k is not None:
+        for aid in arms_to_run:
+            cfg = dict(ARM_CONFIGS.get(aid, {}))
+            if args.budget is not None and "evidence_token_budget" in cfg:
+                cfg["evidence_token_budget"] = args.budget
+            if args.top_k is not None and "top_k" in cfg:
+                cfg["top_k"] = args.top_k
+            ARM_CONFIGS[aid] = cfg
 
     if not args.dry_run:
         print("\n[Ollama availability]")

@@ -1,0 +1,172 @@
+{
+  "tier1_untruncated_kappa": {
+    "n_items_rated": 19,
+    "n_agree": 18,
+    "n_disagree": 1,
+    "p_o": 0.9474,
+    "cohen_kappa": 0.7711,
+    "gwet_ac1": 0.9318,
+    "p_e_cohen": 0.7701,
+    "p_e_gwet": 0.2285,
+    "categories": [
+      "ACCEPT",
+      "AMEND"
+    ],
+    "thresholds": {
+      "cohen_kappa": 0.7,
+      "gwet_ac1": 0.75,
+      "p_o": 0.85
+    },
+    "gate_checks": {
+      "cohen_kappa_pass": true,
+      "gwet_ac1_pass": true,
+      "p_o_pass": true,
+      "all_pass": true
+    },
+    "discordant_items": [
+      {
+        "item_id": "test-pro-027",
+        "rater1": "ACCEPT",
+        "rater2": "AMEND"
+      }
+    ],
+    "warnings": [],
+    "gate_G3_pass": true
+  },
+  "judge50_rater1_vs_rater2": {
+    "n_items_rated": 50,
+    "n_agree": 50,
+    "n_disagree": 0,
+    "p_o": 1.0,
+    "cohen_kappa": 1.0,
+    "gwet_ac1": 1.0,
+    "p_e_cohen": 0.5072,
+    "p_e_gwet": 0.4928,
+    "categories": [
+      "0",
+      "1"
+    ],
+    "thresholds": {
+      "cohen_kappa": 0.7,
+      "gwet_ac1": 0.75,
+      "p_o": 0.85
+    },
+    "gate_checks": {
+      "cohen_kappa_pass": true,
+      "gwet_ac1_pass": true,
+      "p_o_pass": true,
+      "all_pass": true
+    },
+    "discordant_items": [],
+    "warnings": [],
+    "gate_G3_pass": true
+  },
+  "judge50_rater1_vs_llm": {
+    "n_items_rated": 50,
+    "n_agree": 45,
+    "n_disagree": 5,
+    "p_o": 0.9,
+    "cohen_kappa": 0.8,
+    "gwet_ac1": 0.8007,
+    "p_e_cohen": 0.5,
+    "p_e_gwet": 0.4982,
+    "categories": [
+      "0",
+      "1"
+    ],
+    "thresholds": {
+      "cohen_kappa": 0.7,
+      "gwet_ac1": 0.75,
+      "p_o": 0.85
+    },
+    "gate_checks": {
+      "cohen_kappa_pass": true,
+      "gwet_ac1_pass": true,
+      "p_o_pass": true,
+      "all_pass": true
+    },
+    "discordant_items": [
+      {
+        "item_id": "JV-02",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-06",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-16",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-43",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-48",
+        "rater1": "1",
+        "rater2": "0"
+      }
+    ],
+    "warnings": [],
+    "gate_G3_pass": true
+  },
+  "judge50_rater2_vs_llm": {
+    "n_items_rated": 50,
+    "n_agree": 45,
+    "n_disagree": 5,
+    "p_o": 0.9,
+    "cohen_kappa": 0.8,
+    "gwet_ac1": 0.8007,
+    "p_e_cohen": 0.5,
+    "p_e_gwet": 0.4982,
+    "categories": [
+      "0",
+      "1"
+    ],
+    "thresholds": {
+      "cohen_kappa": 0.7,
+      "gwet_ac1": 0.75,
+      "p_o": 0.85
+    },
+    "gate_checks": {
+      "cohen_kappa_pass": true,
+      "gwet_ac1_pass": true,
+      "p_o_pass": true,
+      "all_pass": true
+    },
+    "discordant_items": [
+      {
+        "item_id": "JV-02",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-06",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-16",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-43",
+        "rater1": "0",
+        "rater2": "1"
+      },
+      {
+        "item_id": "JV-48",
+        "rater1": "1",
+        "rater2": "0"
+      }
+    ],
+    "warnings": [],
+    "gate_G3_pass": true
+  }
+}

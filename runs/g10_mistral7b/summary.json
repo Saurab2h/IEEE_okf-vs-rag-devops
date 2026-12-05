@@ -1,0 +1,147 @@
+{
+  "gate": "G10",
+  "mode": "confirmatory",
+  "started_at": "2026-12-05T05:22:02.434253+00:00",
+  "finished_at": "2026-12-05T09:50:32.478698+00:00",
+  "test_set_sha256": "b7df376b6d6956b132d4c5b1958da3458bd1dcccf61066956bac13e0bf4854ab",
+  "n_items": 114,
+  "arms_run": [
+    "A0",
+    "A",
+    "A+",
+    "B",
+    "B_plain",
+    "C"
+  ],
+  "families_run": [
+    "mistral7b"
+  ],
+  "results": {
+    "A0__mistral7b": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.3191,
+        "mean_claim_precision": 0.3191,
+        "mean_claim_f1": 0.3191,
+        "mean_citation_f1": 0.1754,
+        "abstention_accuracy_unanswerable": 0.6,
+        "over_refusal_rate_answerable": 0.2872,
+        "mean_latency_ms": 12807.39,
+        "mean_total_tokens": 318.5
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall": 0.2128
+      },
+      "n_items": 114,
+      "elapsed_s": 1636.13
+    },
+    "A__mistral7b": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.8298,
+        "mean_claim_precision": 0.8298,
+        "mean_claim_f1": 0.8298,
+        "mean_citation_f1": 0.3743,
+        "abstention_accuracy_unanswerable": 0.1,
+        "over_refusal_rate_answerable": 0.0106,
+        "mean_latency_ms": 21361.21,
+        "mean_total_tokens": 1268.3
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.3085,
+        "mean_hit_at_4": 0.6064,
+        "mean_mrr": 0.4433,
+        "mean_recall": 0.5745
+      },
+      "n_items": 114,
+      "elapsed_s": 3044.75
+    },
+    "A+__mistral7b": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.8191,
+        "mean_claim_precision": 0.8191,
+        "mean_claim_f1": 0.8191,
+        "mean_citation_f1": 0.3402,
+        "abstention_accuracy_unanswerable": 0.1,
+        "over_refusal_rate_answerable": 0.0106,
+        "mean_latency_ms": 44729.86,
+        "mean_total_tokens": 2233.6
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.383,
+        "mean_hit_at_4": 0.6277,
+        "mean_mrr": 0.4796,
+        "mean_recall": 0.6011
+      },
+      "n_items": 114,
+      "elapsed_s": 5335.77
+    },
+    "B__mistral7b": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.4787,
+        "mean_claim_precision": 0.4787,
+        "mean_claim_f1": 0.4787,
+        "mean_citation_f1": 0.207,
+        "abstention_accuracy_unanswerable": 0.25,
+        "over_refusal_rate_answerable": 0.0319,
+        "mean_latency_ms": 20897.37,
+        "mean_total_tokens": 905.0
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0957,
+        "mean_mrr": 0.0372,
+        "mean_recall": 0.0957
+      },
+      "n_items": 114,
+      "elapsed_s": 2650.53
+    },
+    "B_plain__mistral7b": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.3936,
+        "mean_claim_precision": 0.3936,
+        "mean_claim_f1": 0.3936,
+        "mean_citation_f1": 0.1754,
+        "abstention_accuracy_unanswerable": 0.45,
+        "over_refusal_rate_answerable": 0.1596,
+        "mean_latency_ms": 7611.66,
+        "mean_total_tokens": 659.1
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall": 0.1596
+      },
+      "n_items": 114,
+      "elapsed_s": 982.19
+    },
+    "C__mistral7b": {
+      "generation_metrics": {
+        "total_items": 114,
+        "mean_claim_recall": 0.5745,
+        "mean_claim_precision": 0.5745,
+        "mean_claim_f1": 0.5745,
+        "mean_citation_f1": 0.2515,
+        "abstention_accuracy_unanswerable": 0.35,
+        "over_refusal_rate_answerable": 0.0426,
+        "mean_latency_ms": 18779.91,
+        "mean_total_tokens": 911.9
+      },
+      "retrieval_metrics": {
+        "mean_hit_at_1": 0.0,
+        "mean_hit_at_4": 0.1489,
+        "mean_mrr": 0.0745,
+        "mean_recall": 0.1277
+      },
+      "n_items": 114,
+      "elapsed_s": 2460.52
+    }
+  }
+}

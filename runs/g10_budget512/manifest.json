@@ -1,0 +1,45 @@
+{
+  "gate": "G10",
+  "mode": "confirmatory",
+  "started_at": "2026-12-05T04:45:10.253335+00:00",
+  "test_set_sha256": "b7df376b6d6956b132d4c5b1958da3458bd1dcccf61066956bac13e0bf4854ab",
+  "prereg_sha256": "0d6314fd29dc3b78355e109458c4a6ffd041c2d3ee099dbd2abf84cf9d4e63ef",
+  "n_items": 114,
+  "arms": [
+    "A+"
+  ],
+  "families": [
+    "llama",
+    "qwen"
+  ],
+  "arm_configs": {
+    "A": {
+      "top_k": 4,
+      "evidence_token_budget": 1024,
+      "relevance_threshold": 0.0
+    },
+    "A+": {
+      "top_k": 2,
+      "evidence_token_budget": 512,
+      "relevance_threshold": 0.0
+    },
+    "B": {
+      "evidence_token_budget": 512
+    },
+    "B_plain": {
+      "evidence_token_budget": 512
+    },
+    "C": {
+      "top_k": 2,
+      "evidence_token_budget": 512,
+      "relevance_threshold": 0.0
+    },
+    "A0": {}
+  },
+  "gen_params": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 512
+  },
+  "output_dir": "runs/g10_budget512"
+}

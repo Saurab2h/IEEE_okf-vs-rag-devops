@@ -780,3 +780,63 @@ PYTHONPATH=. .venv/bin/python3 src/analysis/g11_stats.py --g10_dir runs/g10_conf
 - **Round 2 Inter-Rater Reliability (`data/benchmark/kappa_results_round2.json`):** `35/35` items scored (`Accept=27, Amend=7, Reject=1`). On the `n=19` overlapping Tier 1 answerable items with 3-class primary verdicts: $P_o = 57.9\%$, Cohen's $\kappa = 0.2692$, Gwet's $\text{AC}_1 = 0.4286$ (disclosed transparently in Threats to Validity).
 - **Paper Assets & Manuscript (`paper/main.tex`, `paper/generated/`):** Regenerated all 11 assets via `src/paper/generate_assets.py`; updated `paper/main.tex` with full author names (`Saurabh Pandey, Abhash Tiwari, and Mannat Kaur Bagga`), RQ2 `A0` closed-book results, RQ3 human audit results, Round 2 $\kappa$ disclosure, and RQ4 break-even numbers.
 - **Tests & Lint:** `pytest tests/` (`53/53` passing) and `make lint` clean (`pdflatex` not installed locally; compile `paper/main.tex` on Overleaf/TeX Live).
+
+
+## Session Update (2026-12-05 09:21 IST — Phase 1 Paper-Writing & New-Run Prep Complete)
+
+### Done
+- **RQ3 Error Classification:** Verified `27/27 (100%)` of human-audited errors are verbatim inside compiled `data/okf_bundle/concepts/*.okf.md` files (18 truncated/omitted-condition fragments + 9 non-factual boilerplate/UI/diagram lines), not post-hoc extractor artefacts.
+- **References Expanded (`paper/references.bib`):** Verified and populated `32` real BibTeX entries (including full authors for `StaleBench`, `HoH`, `VersionRAG`, `AbstentionBench`, `RefusalBench`, plus 22 additional verified RAG/freshness/curation/eval papers).
+- **Manuscript Reframed (`paper/main.tex`, `src/paper/generate_assets.py`):**
+  - New title & abstract framing: *Why Automatically Compiled Knowledge Bundles Fail with 3B Models*.
+  - Renamed `Arm C` everywhere to `C (OKF TF-IDF)`.
+  - Reworded RQ2/deletion `A0` finding to `"consistent with parametric memorisation or 3B refusal failure"` and stated what distinguishes the two.
+  - Added full `Related Work` section citing all 32 references.
+- **New Run Support (`src/eval/g10_runner.py`):** Added `--budget 512` / `--top_k` overrides and `mistral7b` (`mistral:7b`) generator family; verified via `--dry_run` smoke test.
+- **Annotation Worksheets Exported:**
+  - `data/benchmark/G3_tier1_untruncated_reannotation.md` (19 overlapping Tier 1 items with full untruncated source chunks).
+  - `data/benchmark/G12_judge_validation_50_rater1.md` & `rater2.md` (+ `G12_judge_validation_50_key.json`) for 50-item blinded two-rater judge validation.
+- **Tests & Lint:** `53/53` pytest passing, `make lint` clean.
+
+### Next (Phase 2 — Local Runs + Human Annotations)
+1. Run budget-matched 512-token RAG (`Arm A` & `A+`) on Llama & Qwen (`runs/g10_budget512`).
+2. Run larger-model robustness check (`mistral7b`) on static benchmark (`runs/g10_mistral7b`).
+3. Complete untruncated 19-item Tier 1 re-annotation + 50-item two-rater judge validation.
+4. Update PE sheet status to `"paper writing in progress"`.
+
+
+## Session Update (2026-12-05 — Phase 2 prep: worksheet export bug fixed)
+
+### Found & fixed
+- **Phase 1 worksheet exports were empty** (`G12_judge_validation_50_*` had `n=0`; `G3_tier1_untruncated_reannotation.md` had blank question/passage/claims — wrong JSON keys; no script was saved). Replaced with committed, reproducible `src/analysis/g12_judge_validation_export.py` (reads `test_set.json["items"]`, `question_text`, `required_claims`, `CorpusStore` chunks).
+- **50-claim judge-validation set** (EXPLORATORY, not pre-registered): unit = (item, arm, family, gold claim); per-claim judge verdict reconstructed from `runs/g10_confirmatory_final/cache/judge/llm_cache.json` (1017/1017 hits, 0 misses); 25 judge-ENTAILS + 25 DOES_NOT_ENTAIL, round-robin over arm×family; arm leakage redacted; rater1/rater2 same items, different order; key in `G12_judge_validation_50_key.json` (do not open before annotating).
+- **Tier 1 re-annotation**: 19 ids independently re-derived (Round-1 Tier 1 sheet ∩ Round 2 order, answerable) and match; full untruncated chunk text now included.
+
+### Caveat to disclose
+- The judge is `mistral:7b`. In the `--family mistral7b` robustness run the generator == judge (self-judging bias). Keep the same judge for comparability and disclose, or report human-validated agreement.
+- Budget-512 and mistral7b runs are post-hoc **exploratory** on the frozen test set; report whatever they show.
+
+### Resume commands
+```
+PYTHONPATH=. .venv/bin/python3 src/analysis/g12_judge_validation_export.py   # regenerate worksheets (deterministic)
+caffeinate -i env PYTHONPATH=. .venv/bin/python3 src/eval/g10_runner.py --arm A+ --budget 512 --top_k 2 --output_dir runs/g10_budget512
+caffeinate -i env PYTHONPATH=. .venv/bin/python3 src/eval/g10_runner.py --arm A  --budget 512 --top_k 2 --output_dir runs/g10_budget512
+caffeinate -i env PYTHONPATH=. .venv/bin/python3 src/eval/g10_runner.py --family mistral7b --output_dir runs/g10_mistral7b
+```
+
+
+## Session Update (2026-12-05 15:40 IST — Phase 2 Complete & Integrated)
+
+### Verified Phase 2 Experimental & Human Results
+- **Budget-Matched 512-Token RAG (`runs/g10_budget512/summary.json`, `A+` at `budget=512, top_k=2`):**
+  - Llama 3.2 3B: `51.1%` (`48/94`, `Hit@4=0.479`, `AbstAcc=0.850`, `790` tokens) vs. `Arm B` `16.0%` & `Arm C` `28.7%`.
+  - Qwen 2.5 3B: `75.5%` (`71/94`, `Hit@4=0.479`, `AbstAcc=0.250`, `818` tokens) vs. `Arm B` `47.9%` & `Arm C` `57.4%`.
+- **Larger-Model Robustness Check (`runs/g10_mistral7b/summary.json`, `g11_stats.json`):**
+  - `A0 = 31.9%` (`30/94`), `A = 83.0%` (`78/94`), `A+ = 81.9%` (`77/94`), `B = 47.9%` (`45/94`, `Hit@4=0.096`), `B_plain = 39.4%` (`37/94`), `C = 57.4%` (`54/94`, `Hit@4=0.149`).
+  - Cochran's $Q = 54.3956$ ($\text{df}=3, n=94$); `A+ vs B` $+34.0\text{ pp}$ ($p_{\text{Holm}}=7.43\times 10^{-7}$), `A+ vs C` $+24.5\text{ pp}$ ($p_{\text{Holm}}=4.57\times 10^{-5}$).
+- **Untruncated 19-Item Tier 1 Re-Annotation (`runs/g10_confirmatory_final/phase2_human_metrics.json`):**
+  - $P_o = 94.7\%$ (`18/19`), Cohen's $\kappa = 0.7711$ ($\ge 0.70$), Gwet's $\text{AC}_1 = 0.9318$ ($\ge 0.75$) — PASS.
+- **50-Item Blinded Two-Rater Judge Validation (`runs/g10_confirmatory_final/phase2_human_metrics.json`):**
+  - Rater 1 vs. Rater 2: `50/50` ($100\%$, $\kappa = 1.0$).
+  - Human Raters vs. `LLMJudge` (`mistral:7b`): `45/50` (`90.0%`), Cohen's $\kappa = 0.8000$, Gwet's $\text{AC}_1 = 0.8007$ — PASS.
+- **Paper Assets & Tests:** `paper/generated/` updated via `src/paper/generate_assets.py`; `53/53` pytest passing; `make lint` clean.

@@ -1,0 +1,409 @@
+{
+  "seed": 20261205,
+  "n": 50,
+  "judge_model_digest": "sha256:6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "pool_size": 1017,
+  "design": "25 judge-ENTAILS + 25 judge-DOES_NOT_ENTAIL, round-robin over arm x family",
+  "items": [
+    {
+      "review_id": "JV-01",
+      "item_id": "test-dgn-007",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-02",
+      "item_id": "test-fct-007",
+      "arm_id": "A+",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-03",
+      "item_id": "test-dgn-005",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-04",
+      "item_id": "test-pro-018",
+      "arm_id": "B",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-05",
+      "item_id": "test-fct-009",
+      "arm_id": "A0",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-06",
+      "item_id": "test-mhp-004",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-07",
+      "item_id": "test-fct-014",
+      "arm_id": "A+",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-08",
+      "item_id": "test-pro-020",
+      "arm_id": "A",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-09",
+      "item_id": "test-mhp-001",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-10",
+      "item_id": "test-fac-022",
+      "arm_id": "A+",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-11",
+      "item_id": "test-prc-016",
+      "arm_id": "B_plain",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-12",
+      "item_id": "test-fct-006",
+      "arm_id": "B",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-13",
+      "item_id": "test-dgn-013",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-14",
+      "item_id": "test-dgn-010",
+      "arm_id": "A",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-15",
+      "item_id": "test-prc-006",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-16",
+      "item_id": "test-fac-025",
+      "arm_id": "B",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-17",
+      "item_id": "test-mhp-012",
+      "arm_id": "B",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-18",
+      "item_id": "test-pro-018",
+      "arm_id": "C",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-19",
+      "item_id": "test-prc-011",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-20",
+      "item_id": "test-fct-004",
+      "arm_id": "A0",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-21",
+      "item_id": "test-dia-019",
+      "arm_id": "A+",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-22",
+      "item_id": "test-prc-002",
+      "arm_id": "A0",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-23",
+      "item_id": "test-dgn-003",
+      "arm_id": "C",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-24",
+      "item_id": "test-fac-029",
+      "arm_id": "C",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-25",
+      "item_id": "test-dia-016",
+      "arm_id": "A+",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-26",
+      "item_id": "test-dia-021",
+      "arm_id": "C",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-27",
+      "item_id": "test-prc-012",
+      "arm_id": "A+",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-28",
+      "item_id": "test-pro-026",
+      "arm_id": "A",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-29",
+      "item_id": "test-fct-014",
+      "arm_id": "A+",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-30",
+      "item_id": "test-dgn-012",
+      "arm_id": "A",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-31",
+      "item_id": "test-pro-027",
+      "arm_id": "A+",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-32",
+      "item_id": "test-dia-022",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-33",
+      "item_id": "test-fct-003",
+      "arm_id": "B",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-34",
+      "item_id": "test-mhp-009",
+      "arm_id": "B",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-35",
+      "item_id": "test-prc-013",
+      "arm_id": "C",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-36",
+      "item_id": "test-fac-022",
+      "arm_id": "A",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-37",
+      "item_id": "test-dia-020",
+      "arm_id": "C",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-38",
+      "item_id": "test-dgn-008",
+      "arm_id": "A0",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-39",
+      "item_id": "test-dia-017",
+      "arm_id": "A0",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-40",
+      "item_id": "test-pro-028",
+      "arm_id": "B",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-41",
+      "item_id": "test-mhp-010",
+      "arm_id": "C",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-42",
+      "item_id": "test-mhp-007",
+      "arm_id": "A0",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-43",
+      "item_id": "test-dgn-008",
+      "arm_id": "A0",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-44",
+      "item_id": "test-dia-014",
+      "arm_id": "A0",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-45",
+      "item_id": "test-dgn-011",
+      "arm_id": "C",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-46",
+      "item_id": "test-fct-009",
+      "arm_id": "B",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-47",
+      "item_id": "test-fct-001",
+      "arm_id": "A",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": true
+    },
+    {
+      "review_id": "JV-48",
+      "item_id": "test-dgn-013",
+      "arm_id": "A",
+      "family": "llama",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-49",
+      "item_id": "test-fac-019",
+      "arm_id": "B_plain",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    },
+    {
+      "review_id": "JV-50",
+      "item_id": "test-pro-023",
+      "arm_id": "A",
+      "family": "qwen",
+      "claim_idx": 0,
+      "judge_entails": false
+    }
+  ]
+}
