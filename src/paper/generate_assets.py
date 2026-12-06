@@ -49,7 +49,10 @@ def generate_all_assets(
     rq2_qwen = json.loads((rq2_dir / "rq2_summary_qwen.json").read_text())
     rq3 = json.loads((ROOT / "data/benchmark/RQ3_fidelity_audit_export.json").read_text())
     rq3_human = json.loads((g10_dir / "rq3_human_audit.json").read_text()) if (g10_dir / "rq3_human_audit.json").exists() else {}
+    rq3_raw = json.loads((g10_dir / "rq3_raw_chunk_audit.json").read_text()) if (g10_dir / "rq3_raw_chunk_audit.json").exists() else {}
     phase2_h = json.loads((g10_dir / "phase2_human_metrics.json").read_text()) if (g10_dir / "phase2_human_metrics.json").exists() else {}
+    phase3 = json.loads((ROOT / "runs/phase3_okf_controls/summary.json").read_text()).get("results", {}) if (ROOT / "runs/phase3_okf_controls/summary.json").exists() else {}
+    m7b_qj = json.loads((ROOT / "runs/g10_mistral7b/summary_qwen_judge.json").read_text()) if (ROOT / "runs/g10_mistral7b/summary_qwen_judge.json").exists() else {}
     g10_b512 = json.loads((ROOT / "runs/g10_budget512/summary.json").read_text()) if (ROOT / "runs/g10_budget512/summary.json").exists() else {}
     g10_m7b = json.loads((ROOT / "runs/g10_mistral7b/summary.json").read_text()) if (ROOT / "runs/g10_mistral7b/summary.json").exists() else {}
     g11_m7b = json.loads((ROOT / "runs/g10_mistral7b/g11_stats.json").read_text()) if (ROOT / "runs/g10_mistral7b/g11_stats.json").exists() else {}
@@ -170,6 +173,18 @@ def generate_all_assets(
         f"\\newcommand{{\\JudgeFiftyRaterAgreePct}}{{{j50_r12.get('p_o', 0.0)*100:.1f}}}",
         f"\\newcommand{{\\JudgeFiftyLLMAgreePct}}{{{j50_llm.get('p_o', 0.0)*100:.1f}}}",
         f"\\newcommand{{\\JudgeFiftyLLMCohenKappa}}{{{j50_llm.get('cohen_kappa', 0.0):.4f}}}",
+        f"\\newcommand{{\\BFullLlamaRec}}{{{phase3.get('B_full__llama', {}).get('mean_claim_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\CFullLlamaRec}}{{{phase3.get('C_full__llama', {}).get('mean_claim_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\BOracleLlamaRec}}{{{phase3.get('B_oracle__llama', {}).get('mean_claim_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\BFullQwenRec}}{{{phase3.get('B_full__qwen', {}).get('mean_claim_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\CFullQwenRec}}{{{phase3.get('C_full__qwen', {}).get('mean_claim_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\BOracleQwenRec}}{{{phase3.get('B_oracle__qwen', {}).get('mean_claim_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\RQThreeRawClean}}{{{rq3_raw.get('n_clean', 0)}}}",
+        f"\\newcommand{{\\RQThreeRawErrors}}{{{rq3_raw.get('n_trunc_or_boilerplate', 0)}}}",
+        f"\\newcommand{{\\RQThreeRawErrPct}}{{{rq3_raw.get('error_rate', 0.0)*100:.1f}}}",
+        f"\\newcommand{{\\MistralQJAPlusRec}}{{{m7b_qj.get('arms', {}).get('A+', {}).get('exact_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\MistralQJBRec}}{{{m7b_qj.get('arms', {}).get('B', {}).get('exact_recall_pct', 0.0):.1f}}}",
+        f"\\newcommand{{\\MistralQJCRec}}{{{m7b_qj.get('arms', {}).get('C', {}).get('exact_recall_pct', 0.0):.1f}}}",
     ])
     (out_dir / "macros.tex").write_text("\n".join(macros) + "\n")
 
@@ -479,6 +494,41 @@ def generate_all_assets(
     fig.savefig(out_dir / "fig_rq5_abstention_overrefusal.png", dpi=200)
     fig.savefig(out_dir / "fig_rq5_abstention_overrefusal.pdf")
     plt.close(fig)
+
+    # Fig 8: Phase 3 Full-Content OKF & Oracle Routing Ablations
+    if phase3:
+        p3_labels = ["B (trunc)", "B_full", "B_oracle", "C (trunc)", "C_full", "A+ (512)"]
+        p3_ll = [
+            _exact_rec_pct("B", "llama"),
+            phase3.get("B_full__llama", {}).get("mean_claim_recall_pct", 0.0),
+            phase3.get("B_oracle__llama", {}).get("mean_claim_recall_pct", 0.0),
+            _exact_rec_pct("C", "llama"),
+            phase3.get("C_full__llama", {}).get("mean_claim_recall_pct", 0.0),
+            _exact_dir_rec_pct(ROOT / "runs/g10_budget512", "A+", "llama"),
+        ]
+        p3_qw = [
+            _exact_rec_pct("B", "qwen"),
+            phase3.get("B_full__qwen", {}).get("mean_claim_recall_pct", 0.0),
+            phase3.get("B_oracle__qwen", {}).get("mean_claim_recall_pct", 0.0),
+            _exact_rec_pct("C", "qwen"),
+            phase3.get("C_full__qwen", {}).get("mean_claim_recall_pct", 0.0),
+            _exact_dir_rec_pct(ROOT / "runs/g10_budget512", "A+", "qwen"),
+        ]
+        xp3 = range(len(p3_labels))
+        fig, ax = plt.subplots(figsize=(7.6, 3.5))
+        ax.bar([i - 0.18 for i in xp3], p3_ll, width=0.34, label="Llama 3.2 3B", color="#2b5c8f")
+        ax.bar([i + 0.18 for i in xp3], p3_qw, width=0.34, label="Qwen 2.5 3B", color="#e07b39")
+        ax.set_xticks(list(xp3))
+        ax.set_xticklabels(p3_labels, fontsize=8.5)
+        ax.set_ylabel("Claim Recall (%)")
+        ax.set_ylim(0, 90)
+        ax.set_title("Full-Content OKF, Oracle Routing, and 512-Token Chunk RAG Ablations")
+        ax.legend(frameon=False)
+        ax.grid(axis="y", alpha=0.25)
+        fig.tight_layout()
+        fig.savefig(out_dir / "fig_phase3_controls.png", dpi=200)
+        fig.savefig(out_dir / "fig_phase3_controls.pdf")
+        plt.close(fig)
 
     return {"generated_files": sorted(p.name for p in out_dir.iterdir())}
 

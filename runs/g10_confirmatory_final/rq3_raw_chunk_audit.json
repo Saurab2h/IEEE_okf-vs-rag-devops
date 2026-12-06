@@ -1,0 +1,213 @@
+{
+  "n_sampled": 40,
+  "n_clean": 25,
+  "n_trunc_or_boilerplate": 15,
+  "clean_rate": 0.625,
+  "error_rate": 0.375,
+  "error_ci95": [
+    0.2273,
+    0.542
+  ],
+  "items": [
+    {
+      "raw_id": "RAW-01",
+      "chunk_id": "k8s-pod-002_c0006",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-02",
+      "chunk_id": "docker-health-001_c0069",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-03",
+      "chunk_id": "docker-deploy-003_c0001",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-04",
+      "chunk_id": "k8s-rbac-001_c0035",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-05",
+      "chunk_id": "k8s-config-002_c0026",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-06",
+      "chunk_id": "k8s-config-001_c0012",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-07",
+      "chunk_id": "docker-network-001_c0012",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-08",
+      "chunk_id": "docker-health-001_c0097",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-09",
+      "chunk_id": "k8s-rbac-001_c0030",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-10",
+      "chunk_id": "docker-health-001_c0059",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-11",
+      "chunk_id": "k8s-pod-002_c0044",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-12",
+      "chunk_id": "k8s-rbac-001_c0034",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-13",
+      "chunk_id": "k8s-storage-001_c0044",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-14",
+      "chunk_id": "k8s-incident-005_c0024",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-15",
+      "chunk_id": "docker-health-001_c0044",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-16",
+      "chunk_id": "k8s-kubectl-002_c0021",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-17",
+      "chunk_id": "k8s-deploy-005_c0010",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-18",
+      "chunk_id": "docker-deploy-003_c0008",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-19",
+      "chunk_id": "docker-deploy-003_c0006",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-20",
+      "chunk_id": "docker-health-001_c0050",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-21",
+      "chunk_id": "docker-network-001_c0007",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-22",
+      "chunk_id": "k8s-config-001_c0000",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-23",
+      "chunk_id": "k8s-incident-003_c0026",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-24",
+      "chunk_id": "k8s-ns-001_c0002",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-25",
+      "chunk_id": "docker-deploy-003_c0003",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-26",
+      "chunk_id": "k8s-kubectl-001_c0011",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-27",
+      "chunk_id": "docker-incident-003_c0007",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-28",
+      "chunk_id": "k8s-rbac-001_c0009",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-29",
+      "chunk_id": "k8s-pod-002_c0017",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-30",
+      "chunk_id": "k8s-pod-003_c0017",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-31",
+      "chunk_id": "k8s-deploy-005_c0007",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-32",
+      "chunk_id": "docker-network-001_c0009",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-33",
+      "chunk_id": "k8s-hpa-001_c0021",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-34",
+      "chunk_id": "k8s-kubectl-002_c0020",
+      "is_trunc_or_boilerplate": 1
+    },
+    {
+      "raw_id": "RAW-35",
+      "chunk_id": "k8s-config-002_c0029",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-36",
+      "chunk_id": "k8s-rollback-001_c0047",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-37",
+      "chunk_id": "k8s-storage-001_c0021",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-38",
+      "chunk_id": "docker-compose-001_c0006",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-39",
+      "chunk_id": "k8s-rbac-001_c0053",
+      "is_trunc_or_boilerplate": 0
+    },
+    {
+      "raw_id": "RAW-40",
+      "chunk_id": "k8s-rollback-001_c0044",
+      "is_trunc_or_boilerplate": 0
+    }
+  ]
+}

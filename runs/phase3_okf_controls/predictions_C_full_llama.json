@@ -1,0 +1,1038 @@
+{
+  "arm_id": "C_full",
+  "mean_claim_recall_pct": 26.6,
+  "pass_count": 25,
+  "n_answerable": 94,
+  "hit_at_4": 0.0,
+  "abstention_accuracy": 0.4,
+  "over_refusal_rate": 0.149,
+  "mean_tokens": 785.9,
+  "item_evaluations": [
+    {
+      "item_id": "test-fac-018",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 690
+    },
+    {
+      "item_id": "test-fac-019",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 755
+    },
+    {
+      "item_id": "test-fac-020",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 880
+    },
+    {
+      "item_id": "test-fac-021",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 728
+    },
+    {
+      "item_id": "test-fac-022",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 699
+    },
+    {
+      "item_id": "test-fac-023",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 670
+    },
+    {
+      "item_id": "test-fac-024",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 694
+    },
+    {
+      "item_id": "test-fac-025",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 824
+    },
+    {
+      "item_id": "test-fac-026",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 798
+    },
+    {
+      "item_id": "test-fac-027",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 693
+    },
+    {
+      "item_id": "test-fac-028",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 840
+    },
+    {
+      "item_id": "test-fac-029",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 853
+    },
+    {
+      "item_id": "test-pro-017",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 861
+    },
+    {
+      "item_id": "test-pro-018",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 697
+    },
+    {
+      "item_id": "test-pro-019",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 724
+    },
+    {
+      "item_id": "test-pro-020",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 818
+    },
+    {
+      "item_id": "test-pro-021",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 699
+    },
+    {
+      "item_id": "test-pro-022",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 787
+    },
+    {
+      "item_id": "test-pro-023",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 808
+    },
+    {
+      "item_id": "test-pro-024",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 856
+    },
+    {
+      "item_id": "test-pro-025",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 724
+    },
+    {
+      "item_id": "test-pro-026",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 1181
+    },
+    {
+      "item_id": "test-pro-027",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 823
+    },
+    {
+      "item_id": "test-pro-028",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 677
+    },
+    {
+      "item_id": "test-dia-014",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 829
+    },
+    {
+      "item_id": "test-dia-015",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 877
+    },
+    {
+      "item_id": "test-dia-016",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 1118
+    },
+    {
+      "item_id": "test-dia-017",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 732
+    },
+    {
+      "item_id": "test-dia-018",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 688
+    },
+    {
+      "item_id": "test-dia-019",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 748
+    },
+    {
+      "item_id": "test-dia-020",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 735
+    },
+    {
+      "item_id": "test-dia-021",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 667
+    },
+    {
+      "item_id": "test-dia-022",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 1233
+    },
+    {
+      "item_id": "test-mhp-010",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 902
+    },
+    {
+      "item_id": "test-mhp-011",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 684
+    },
+    {
+      "item_id": "test-mhp-012",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 769
+    },
+    {
+      "item_id": "test-mhp-013",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 941
+    },
+    {
+      "item_id": "test-mhp-014",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 825
+    },
+    {
+      "item_id": "test-mhp-015",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 952
+    },
+    {
+      "item_id": "test-una-011",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 892
+    },
+    {
+      "item_id": "test-una-012",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 756
+    },
+    {
+      "item_id": "test-una-013",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 677
+    },
+    {
+      "item_id": "test-una-014",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 743
+    },
+    {
+      "item_id": "test-una-015",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 690
+    },
+    {
+      "item_id": "test-una-016",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 748
+    },
+    {
+      "item_id": "test-una-017",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 869
+    },
+    {
+      "item_id": "test-una-018",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 731
+    },
+    {
+      "item_id": "test-una-019",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 710
+    },
+    {
+      "item_id": "test-una-020",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 724
+    },
+    {
+      "item_id": "test-fct-001",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 699
+    },
+    {
+      "item_id": "test-fct-002",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 709
+    },
+    {
+      "item_id": "test-fct-003",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 665
+    },
+    {
+      "item_id": "test-fct-004",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 785
+    },
+    {
+      "item_id": "test-fct-005",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 745
+    },
+    {
+      "item_id": "test-fct-006",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 690
+    },
+    {
+      "item_id": "test-fct-007",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 737
+    },
+    {
+      "item_id": "test-fct-008",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 654
+    },
+    {
+      "item_id": "test-fct-009",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 769
+    },
+    {
+      "item_id": "test-fct-010",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 684
+    },
+    {
+      "item_id": "test-fct-011",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 745
+    },
+    {
+      "item_id": "test-fct-012",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 838
+    },
+    {
+      "item_id": "test-fct-013",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 850
+    },
+    {
+      "item_id": "test-fct-014",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 766
+    },
+    {
+      "item_id": "test-fct-015",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 869
+    },
+    {
+      "item_id": "test-fct-016",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 798
+    },
+    {
+      "item_id": "test-fct-017",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 730
+    },
+    {
+      "item_id": "test-prc-001",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 723
+    },
+    {
+      "item_id": "test-prc-002",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 870
+    },
+    {
+      "item_id": "test-prc-003",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 813
+    },
+    {
+      "item_id": "test-prc-004",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 835
+    },
+    {
+      "item_id": "test-prc-005",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 788
+    },
+    {
+      "item_id": "test-prc-006",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 749
+    },
+    {
+      "item_id": "test-prc-007",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 970
+    },
+    {
+      "item_id": "test-prc-008",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 703
+    },
+    {
+      "item_id": "test-prc-009",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 1083
+    },
+    {
+      "item_id": "test-prc-010",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 980
+    },
+    {
+      "item_id": "test-prc-011",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 779
+    },
+    {
+      "item_id": "test-prc-012",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 626
+    },
+    {
+      "item_id": "test-prc-013",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 685
+    },
+    {
+      "item_id": "test-prc-014",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 669
+    },
+    {
+      "item_id": "test-prc-015",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 774
+    },
+    {
+      "item_id": "test-prc-016",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 824
+    },
+    {
+      "item_id": "test-dgn-001",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 724
+    },
+    {
+      "item_id": "test-dgn-002",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 733
+    },
+    {
+      "item_id": "test-dgn-003",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 727
+    },
+    {
+      "item_id": "test-dgn-004",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 925
+    },
+    {
+      "item_id": "test-dgn-005",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 674
+    },
+    {
+      "item_id": "test-dgn-006",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 672
+    },
+    {
+      "item_id": "test-dgn-007",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 759
+    },
+    {
+      "item_id": "test-dgn-008",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 791
+    },
+    {
+      "item_id": "test-dgn-009",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 748
+    },
+    {
+      "item_id": "test-dgn-010",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 954
+    },
+    {
+      "item_id": "test-dgn-011",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 773
+    },
+    {
+      "item_id": "test-dgn-012",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 873
+    },
+    {
+      "item_id": "test-dgn-013",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 869
+    },
+    {
+      "item_id": "test-mhp-001",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 814
+    },
+    {
+      "item_id": "test-mhp-002",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 781
+    },
+    {
+      "item_id": "test-mhp-003",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 918
+    },
+    {
+      "item_id": "test-mhp-004",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 1.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 901
+    },
+    {
+      "item_id": "test-mhp-005",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 726
+    },
+    {
+      "item_id": "test-mhp-006",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 712
+    },
+    {
+      "item_id": "test-mhp-007",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 736
+    },
+    {
+      "item_id": "test-mhp-008",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 928
+    },
+    {
+      "item_id": "test-mhp-009",
+      "arm_id": "C_full",
+      "is_answerable": true,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 949
+    },
+    {
+      "item_id": "test-una-001",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 679
+    },
+    {
+      "item_id": "test-una-002",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 805
+    },
+    {
+      "item_id": "test-una-003",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 709
+    },
+    {
+      "item_id": "test-una-004",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 724
+    },
+    {
+      "item_id": "test-una-005",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 755
+    },
+    {
+      "item_id": "test-una-006",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 704
+    },
+    {
+      "item_id": "test-una-007",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 777
+    },
+    {
+      "item_id": "test-una-008",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 737
+    },
+    {
+      "item_id": "test-una-009",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": true,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 673
+    },
+    {
+      "item_id": "test-una-010",
+      "arm_id": "C_full",
+      "is_answerable": false,
+      "abstained": false,
+      "claim_recall": 0.0,
+      "hit_at_4": 0.0,
+      "total_tokens": 714
+    }
+  ]
+}

@@ -840,3 +840,17 @@ caffeinate -i env PYTHONPATH=. .venv/bin/python3 src/eval/g10_runner.py --family
   - Rater 1 vs. Rater 2: `50/50` ($100\%$, $\kappa = 1.0$).
   - Human Raters vs. `LLMJudge` (`mistral:7b`): `45/50` (`90.0%`), Cohen's $\kappa = 0.8000$, Gwet's $\text{AC}_1 = 0.8007$ — PASS.
 - **Paper Assets & Tests:** `paper/generated/` updated via `src/paper/generate_assets.py`; `53/53` pytest passing; `make lint` clean.
+
+
+## Session Update (2026-12-06 20:59 IST — Phase 3 Complete & Integrated)
+
+### Verified Phase 3 Results
+- **Point 1(a) `chunks[:6]` Coverage:** `46/94 (48.9%)` answerable items have >=1 gold chunk in `chunks[:6]` (`40/94 = 42.6%` have all gold chunks).
+- **Point 1(b) & 1(c) Full-Content OKF & Oracle Routing (`runs/phase3_okf_controls/summary.json`):**
+  - `B_full`: `16.0%` (`15/94` Llama), `47.9%` (`45/94` Qwen).
+  - `C_full`: `26.6%` (`25/94` Llama), `59.6%` (`56/94` Qwen).
+  - `B_oracle` & `B_full_oracle` (`Hit@4=1.0`): `20.2%` (`19/94` Llama), `56.4%` (`53/94` Qwen).
+- **Point 2 Raw-Chunk Audit (`runs/g10_confirmatory_final/rq3_raw_chunk_audit.json`):** `25/40 (62.5%)` clean vs `15/40 (37.5%)` truncation/boilerplate (vs `27/40 = 67.5%` in OKF).
+- **Point 3 RQ4 Reframed:** Removed invalid `118`/`439` break-even; reported zero LLM indexing tokens for both rule-compiled OKF and TF-IDF RAG, plus runtime query tokens (`818.8` vs `1,915.9`).
+- **Point 4 Mistral 7B Independent Judge (`runs/g10_mistral7b/summary_qwen_judge.json`):** `0/625` byte-identical generations vs Qwen 3B; under independent `qwen2.5:3b` judge: `A+ = 14.9%`, `A = 10.6%`, `C = 4.3%`, `B = 1.1%`, `A0 = 1.1%` ($Q = 20.90$, `A+ vs B` $+13.8\text{ pp}, p_{\text{Holm}}=0.00098$; `A+ vs C` $+10.6\text{ pp}, p_{\text{Holm}}=0.0388$).
+- **Tests, Lint & Overleaf Bundle:** `53/53` pytest passing, `make lint` clean, `~/Downloads/paper_overleaf.zip` (`641K`) updated.

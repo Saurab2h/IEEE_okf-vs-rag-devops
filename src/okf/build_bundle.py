@@ -13,6 +13,7 @@ from src.okf.validator import OKFValidator
 def build_okf_bundle(
     chunks_dir: str = "data/corpus_snapshot/chunks",
     output_dir: str = "data/okf_bundle",
+    max_chunks: int = 6,
 ) -> Dict[str, Any]:
     chunks_path = Path(chunks_dir)
     compiler = OKFCompiler(output_dir=output_dir)
@@ -38,8 +39,9 @@ def build_okf_bundle(
             f"## Overview\n{title} operational reference and configuration parameters.\n",
             "## Invariants & Rules\n",
         ]
-        # Collect non-empty paragraphs
-        for ch in chunks[:6]:  # Keep concept body token-budget compliant (~1000 tokens)
+        # Collect non-empty paragraphs (all chunks if max_chunks is None/0, else first max_chunks)
+        selected_chunks = chunks[:max_chunks] if max_chunks and max_chunks > 0 else chunks
+        for ch in selected_chunks:
             txt = ch.get("text", "").strip()
             if txt:
                 body_parts.append(f"{txt}\n")

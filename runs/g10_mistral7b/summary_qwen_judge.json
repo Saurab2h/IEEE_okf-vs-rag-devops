@@ -1,0 +1,123 @@
+{
+  "mode": "confirmatory",
+  "generator": "mistral:7b",
+  "independent_judge": "qwen2.5:3b",
+  "arms": {
+    "A0": {
+      "exact_recall_pct": 1.1,
+      "pass_count": 1,
+      "n_answerable": 94
+    },
+    "A": {
+      "exact_recall_pct": 10.6,
+      "pass_count": 10,
+      "n_answerable": 94
+    },
+    "A+": {
+      "exact_recall_pct": 14.9,
+      "pass_count": 14,
+      "n_answerable": 94
+    },
+    "B": {
+      "exact_recall_pct": 1.1,
+      "pass_count": 1,
+      "n_answerable": 94
+    },
+    "B_plain": {
+      "exact_recall_pct": 0.0,
+      "pass_count": 0,
+      "n_answerable": 94
+    },
+    "C": {
+      "exact_recall_pct": 4.3,
+      "pass_count": 4,
+      "n_answerable": 94
+    }
+  },
+  "cochrans_q": {
+    "Q": 20.8983,
+    "df": 3,
+    "n": 94,
+    "k": 4,
+    "arms": [
+      "A",
+      "A+",
+      "B",
+      "C"
+    ]
+  },
+  "contrasts": [
+    {
+      "n": 94,
+      "b": 13,
+      "c": 0,
+      "p1": 0.1489,
+      "p2": 0.0106,
+      "delta": 0.1383,
+      "p_value": 0.000244140625,
+      "contrast": "A+ vs B",
+      "ci90": [
+        0.0797,
+        0.1969
+      ],
+      "raw_p": 0.000244140625,
+      "holm_adj_p": 0.0009765625,
+      "holm_threshold": 0.0125,
+      "reject_null": true
+    },
+    {
+      "n": 94,
+      "b": 12,
+      "c": 2,
+      "p1": 0.1489,
+      "p2": 0.0426,
+      "delta": 0.1064,
+      "p_value": 0.012939453125,
+      "contrast": "A+ vs C",
+      "ci90": [
+        0.0434,
+        0.1693
+      ],
+      "raw_p": 0.012939453125,
+      "holm_adj_p": 0.038818359375,
+      "holm_threshold": 0.016666666666666666,
+      "reject_null": true
+    },
+    {
+      "n": 94,
+      "b": 0,
+      "c": 3,
+      "p1": 0.0106,
+      "p2": 0.0426,
+      "delta": -0.0319,
+      "p_value": 0.25,
+      "contrast": "B vs C",
+      "ci90": [
+        -0.0617,
+        -0.0021
+      ],
+      "raw_p": 0.25,
+      "holm_adj_p": 0.5,
+      "holm_threshold": 0.025,
+      "reject_null": false
+    },
+    {
+      "n": 94,
+      "b": 3,
+      "c": 7,
+      "p1": 0.1064,
+      "p2": 0.1489,
+      "delta": -0.0426,
+      "p_value": 0.34375,
+      "contrast": "A vs A+",
+      "ci90": [
+        -0.0974,
+        0.0123
+      ],
+      "raw_p": 0.34375,
+      "holm_adj_p": 0.5,
+      "holm_threshold": 0.05,
+      "reject_null": false
+    }
+  ]
+}
