@@ -198,10 +198,12 @@ def generate_all_assets(
         gl = res[f"{aid}__llama"]["generation_metrics"]
         gq = res[f"{aid}__qwen"]["generation_metrics"]
         hit4 = res[f"{aid}__llama"]["retrieval_metrics"]["mean_hit_at_4"]
+        ll_rec = _exact_rec_pct(aid, "llama") / 100.0
+        qw_rec = _exact_rec_pct(aid, "qwen") / 100.0
         t1.append(
             f"{label} & {hit4:.3f} & "
-            f"{gl['mean_claim_recall']:.3f} & {gl['abstention_accuracy_unanswerable']:.3f} & {gl['mean_total_tokens']:.0f} & "
-            f"{gq['mean_claim_recall']:.3f} & {gq['abstention_accuracy_unanswerable']:.3f} & {gq['mean_total_tokens']:.0f} \\\\"
+            f"{ll_rec:.3f} & {gl['abstention_accuracy_unanswerable']:.3f} & {gl['mean_total_tokens']:.0f} & "
+            f"{qw_rec:.3f} & {gq['abstention_accuracy_unanswerable']:.3f} & {gq['mean_total_tokens']:.0f} \\\\"
         )
     t1.extend(["\\bottomrule", "\\end{tabular}", "\\end{table*}"])
     (out_dir / "table_rq1_static.tex").write_text("\n".join(t1) + "\n")
@@ -264,15 +266,15 @@ def generate_all_assets(
         "\\toprule",
         "Category / Comparison & Count (Rate) \\\\",
         "\\midrule",
-        "\\multicolumn{2}{l}{\\textit{Failure Taxonomy (REV2-FAIL-01..15)}} \\\\",
+        "\\multicolumn{2}{l}{\\textit{Failure Taxonomy ($n=15$ Sampled Failures)}} \\\\",
     ]
     for k, v in sorted(ft.items(), key=lambda x: -x[1]):
         t4.append(f"\\quad {k} & {v} \\\\")
     t4.extend([
         "\\midrule",
-        "\\multicolumn{2}{l}{\\textit{Judge Disagreement Check (REV2-JUD-01..12)}} \\\\",
-        f"\\quad Human vs.\\ LLMJudge (Mistral 7B) & {jud_l['agree']}/12 ({jud_l['agree']/12*100:.1f}\\%) \\\\",
-        f"\\quad Human vs.\\ MockJudge (Lexical) & {jud_m['agree']}/12 ({jud_m['agree']/12*100:.1f}\\%) \\\\",
+        "\\multicolumn{2}{l}{\\textit{Judge Disagreement Check ($n=12$ Divergent Items)}} \\\\",
+        f"\\quad Human vs.\\ Secondary LLM Judge (Mistral 7B) & {jud_l['agree']}/12 ({jud_l['agree']/12*100:.1f}\\%) \\\\",
+        f"\\quad Human vs.\\ Lexical-Overlap Baseline & {jud_m['agree']}/12 ({jud_m['agree']/12*100:.1f}\\%) \\\\",
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{table}",
@@ -301,20 +303,23 @@ def generate_all_assets(
     fig.savefig(out_dir / "fig_rq1_claim_recall.pdf")
     plt.close(fig)
 
-    # Fig 2: RQ2 Stale-Answer Rate
-    fig, ax = plt.subplots(figsize=(5.8, 3.4))
+    # Fig 2: RQ2 Stale-Answer Rate (with A0 Closed-Book Baseline)
+    fig, ax = plt.subplots(figsize=(6.4, 3.5))
     fams = ["Llama 3.2 3B", "Qwen 2.5 3B"]
+    a0_stale = [rq2_llama.get("mean_a0_stale_rate", 0.0) * 100, rq2_qwen.get("mean_a0_stale_rate", 0.0) * 100]
     ap_stale = [rq2_l["mean_a_plus"] * 100, rq2_q["mean_a_plus"] * 100]
     b_stale = [rq2_l["mean_b"] * 100, rq2_q["mean_b"] * 100]
     x2 = [0, 1]
-    ax.bar([i - 0.18 for i in x2], ap_stale, width=0.34, label="Arm A+ (Enriched RAG)", color="#2b5c8f")
-    ax.bar([i + 0.18 for i in x2], b_stale, width=0.34, label="Arm B (OKF Nav)", color="#c0392b")
+    w2 = 0.25
+    ax.bar([i - w2 for i in x2], a0_stale, width=w2, label="Arm A0 (Closed-Book)", color="#7f8c8d")
+    ax.bar(x2, ap_stale, width=w2, label="Arm A+ (Enriched RAG)", color="#2b5c8f")
+    ax.bar([i + w2 for i in x2], b_stale, width=w2, label="Arm B (OKF Nav)", color="#c0392b")
     ax.set_xticks(x2)
     ax.set_xticklabels(fams)
     ax.set_ylabel("Stale-Answer Rate (%)")
-    ax.set_ylim(0, 100)
+    ax.set_ylim(0, 108)
     ax.set_title("RQ2: Post-Change Stale-Answer Rate (K = 40 Events)")
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, loc="upper left")
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(out_dir / "fig_rq2_staleness.png", dpi=200)
@@ -343,6 +348,136 @@ def generate_all_assets(
     fig.tight_layout()
     fig.savefig(out_dir / "fig_rq4_breakeven.png", dpi=200)
     fig.savefig(out_dir / "fig_rq4_breakeven.pdf")
+    plt.close(fig)
+
+    # Fig 4: System Architecture Diagram
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(8.6, 3.4))
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 4.2)
+    ax.axis("off")
+
+    def _box(x0, y0, w0, h0, text, fc="#eef5ff", ec="#2b5c8f"):
+        p = FancyBboxPatch((x0, y0), w0, h0, boxstyle="round,pad=0.08,rounding_size=0.12", fc=fc, ec=ec, lw=1.3)
+        ax.add_patch(p)
+        ax.text(x0 + w0 / 2, y0 + h0 / 2, text, ha="center", va="center", fontsize=7.5, color="#0b2545", fontweight="bold")
+
+    def _arr(x1, y1, x2, y2):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="->", lw=1.2, color="#334e68"))
+
+    _box(0.2, 1.6, 1.7, 1.0, "Frozen Corpus\n39 K8s/Docker Docs\n(1,008 Chunks)", fc="#f0f4f8", ec="#334e68")
+    _box(2.4, 3.05, 2.0, 0.85, "Arm A / A+\nTF-IDF Chunk RAG\n(k=4,6 | 512 control)")
+    _box(2.4, 1.65, 2.0, 0.95, "OKF v0.1 Compiler\n39 .okf.md + index.md\n(58,809 setup tok)", fc="#fff4e6", ec="#c0392b")
+    _box(2.4, 0.25, 2.0, 0.85, "Arm A0\nClosed-Book\n(No Retrieval)", fc="#f3f4f6", ec="#7f8c8d")
+    _box(4.9, 2.1, 1.9, 0.85, "Arm B / B-plain\nSymbolic Index Nav\n(512-tok budget)", fc="#fdecea", ec="#c0392b")
+    _box(4.9, 0.9, 1.9, 0.85, "Arm C (OKF TF-IDF)\nTF-IDF on OKF Text\n(k=2, 512 tok)", fc="#f5eef8", ec="#8e44ad")
+    _box(7.3, 1.6, 2.4, 1.0, "Generators & Judge\nLlama 3.2 3B, Qwen 2.5 3B,\nMistral 7B | Judge: Mistral 7B\n+ 50-Item Human Audit", fc="#eafaf1", ec="#27ae60")
+
+    _arr(1.9, 2.3, 2.4, 3.45)
+    _arr(1.9, 2.1, 2.4, 2.1)
+    _arr(1.9, 1.9, 2.4, 0.7)
+    _arr(4.4, 2.25, 4.9, 2.5)
+    _arr(4.4, 1.95, 4.9, 1.35)
+    _arr(4.4, 3.45, 7.3, 2.3)
+    _arr(6.8, 2.5, 7.3, 2.15)
+    _arr(6.8, 1.35, 7.3, 1.95)
+    _arr(4.4, 0.7, 7.3, 1.8)
+    ax.set_title("Experimental Architecture: Frozen Corpus, OKF v0.1 Compilation, Six Arms, and Evaluation", fontsize=9.5, pad=4)
+    fig.tight_layout()
+    fig.savefig(out_dir / "fig_architecture.png", dpi=200)
+    fig.savefig(out_dir / "fig_architecture.pdf")
+    plt.close(fig)
+
+    # Fig 5: Budget-Matched 512-Token Control + Mistral 7B Robustness Check
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    b_arms = ["A+ (512 tok)", "B (512 tok)", "C (512 tok)"]
+    b_ll = [
+        _exact_dir_rec_pct(ROOT / "runs/g10_budget512", "A+", "llama"),
+        _exact_rec_pct("B", "llama"),
+        _exact_rec_pct("C", "llama"),
+    ]
+    b_qw = [
+        _exact_dir_rec_pct(ROOT / "runs/g10_budget512", "A+", "qwen"),
+        _exact_rec_pct("B", "qwen"),
+        _exact_rec_pct("C", "qwen"),
+    ]
+    xb = range(3)
+    ax1.bar([i - 0.18 for i in xb], b_ll, width=0.34, label="Llama 3.2 3B", color="#2b5c8f")
+    ax1.bar([i + 0.18 for i in xb], b_qw, width=0.34, label="Qwen 2.5 3B", color="#e07b39")
+    ax1.set_xticks(list(xb))
+    ax1.set_xticklabels(b_arms, fontsize=8.5)
+    ax1.set_ylabel("Claim Recall (%)")
+    ax1.set_ylim(0, 100)
+    ax1.set_title("(a) Budget-Matched 512-Token Comparison", fontsize=9.5)
+    ax1.legend(frameon=False, fontsize=8)
+    ax1.grid(axis="y", alpha=0.25)
+
+    m_arms = ["A0", "A", "A+", "B", "B_plain", "C"]
+    m_vals = [_exact_dir_rec_pct(ROOT / "runs/g10_mistral7b", a, "mistral7b") for a in m_arms]
+    colors_m = ["#7f8c8d", "#27ae60", "#2b5c8f", "#c0392b", "#e67e22", "#8e44ad"]
+    ax2.bar(range(len(m_arms)), m_vals, color=colors_m, width=0.55)
+    ax2.set_xticks(range(len(m_arms)))
+    ax2.set_xticklabels(m_arms, fontsize=8.5)
+    ax2.set_ylabel("Claim Recall (%)")
+    ax2.set_ylim(0, 100)
+    ax2.set_title("(b) Larger-Model Robustness (Mistral 7B)", fontsize=9.5)
+    ax2.grid(axis="y", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(out_dir / "fig_rq1_budget_and_7b.png", dpi=200)
+    fig.savefig(out_dir / "fig_rq1_budget_and_7b.pdf")
+    plt.close(fig)
+
+    # Fig 6: RQ3 Compilation Fidelity (Heuristic vs Human Audit Breakdown)
+    fig, ax = plt.subplots(figsize=(6.2, 3.3))
+    cats = ["Heuristic Screen\n(n=1,961 claims)", "Human Audit\n(n=40 sampled)"]
+    flagged_pct = (rq3["total_flagged"] / rq3["total_claims"]) * 100.0
+    trunc_pct = (18 / 40) * 100.0
+    boil_pct = (9 / 40) * 100.0
+    ax.bar([0], [flagged_pct], width=0.42, color="#7f8c8d", label="Heuristic Flagged (0.25%)")
+    ax.bar([1], [trunc_pct], width=0.42, color="#c0392b", label="OKF Truncated / Omitted Condition (45.0%)")
+    ax.bar([1], [boil_pct], bottom=[trunc_pct], width=0.42, color="#e67e22", label="OKF Boilerplate / UI / Diagram (22.5%)")
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(cats)
+    ax.set_ylabel("Error / Flagged Rate (%)")
+    ax.set_ylim(0, 85)
+    ax.set_title("RQ3: Heuristic Screening vs. Human Audit of Compiled OKF Files")
+    ax.legend(frameon=False, loc="upper left", fontsize=8)
+    ax.grid(axis="y", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(out_dir / "fig_rq3_fidelity.png", dpi=200)
+    fig.savefig(out_dir / "fig_rq3_fidelity.pdf")
+    plt.close(fig)
+
+    # Fig 7: RQ5a Abstention & RQ5c Over-Refusal
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 3.3))
+    x5 = range(len(arms))
+    ll_ab = [res[f"{a}__llama"]["generation_metrics"]["abstention_accuracy_unanswerable"] * 100 for a in arms]
+    qw_ab = [res[f"{a}__qwen"]["generation_metrics"]["abstention_accuracy_unanswerable"] * 100 for a in arms]
+    ax1.bar([i - 0.18 for i in x5], ll_ab, width=0.34, label="Llama 3.2 3B", color="#2b5c8f")
+    ax1.bar([i + 0.18 for i in x5], qw_ab, width=0.34, label="Qwen 2.5 3B", color="#e07b39")
+    ax1.set_xticks(list(x5))
+    ax1.set_xticklabels(arms, fontsize=8)
+    ax1.set_ylabel("Abstention Accuracy (%)")
+    ax1.set_ylim(0, 85)
+    ax1.set_title("(a) RQ5a: Unanswerable Abstention (n=20)", fontsize=9.5)
+    ax1.legend(frameon=False, fontsize=8)
+    ax1.grid(axis="y", alpha=0.25)
+
+    or_fams = ["Llama 3.2 3B", "Qwen 2.5 3B"]
+    or_ap = [ll_5c["p1"] * 100, qw_5c["p1"] * 100]
+    or_b = [ll_5c["p2"] * 100, qw_5c["p2"] * 100]
+    ax2.bar([-0.18, 0.82], or_ap, width=0.34, label="Arm A+ (Enriched RAG)", color="#2b5c8f")
+    ax2.bar([0.18, 1.18], or_b, width=0.34, label="Arm B (OKF Nav)", color="#c0392b")
+    ax2.set_xticks([0, 1])
+    ax2.set_xticklabels(or_fams, fontsize=8.5)
+    ax2.set_ylabel("Over-Refusal Rate (%)")
+    ax2.set_ylim(0, 32)
+    ax2.set_title("(b) RQ5c: Answerable Over-Refusal (n=94)", fontsize=9.5)
+    ax2.legend(frameon=False, fontsize=8)
+    ax2.grid(axis="y", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(out_dir / "fig_rq5_abstention_overrefusal.png", dpi=200)
+    fig.savefig(out_dir / "fig_rq5_abstention_overrefusal.pdf")
     plt.close(fig)
 
     return {"generated_files": sorted(p.name for p in out_dir.iterdir())}
