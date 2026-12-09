@@ -1,0 +1,145 @@
+{
+  "seed": 20261209,
+  "items": [
+    {
+      "blind_id": "BLIND-01",
+      "orig_id": "RAW-37",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-storage-001_c0021",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-02",
+      "orig_id": "FID-36",
+      "source_type": "okf",
+      "doc_id": "k8s-ns-001",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-03",
+      "orig_id": "RAW-30",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-pod-003_c0017",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-04",
+      "orig_id": "RAW-15",
+      "source_type": "raw_chunk",
+      "doc_id": "docker-health-001_c0044",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-05",
+      "orig_id": "FID-31",
+      "source_type": "okf",
+      "doc_id": "k8s-incident-004",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-06",
+      "orig_id": "FID-38",
+      "source_type": "okf",
+      "doc_id": "k8s-deploy-001",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-07",
+      "orig_id": "RAW-38",
+      "source_type": "raw_chunk",
+      "doc_id": "docker-compose-001_c0006",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-08",
+      "orig_id": "RAW-13",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-storage-001_c0044",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-09",
+      "orig_id": "FID-26",
+      "source_type": "okf",
+      "doc_id": "docker-incident-001",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-10",
+      "orig_id": "FID-35",
+      "source_type": "okf",
+      "doc_id": "k8s-storage-001",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-11",
+      "orig_id": "RAW-01",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-pod-002_c0006",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-12",
+      "orig_id": "FID-20",
+      "source_type": "okf",
+      "doc_id": "k8s-storage-001",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-13",
+      "orig_id": "FID-18",
+      "source_type": "okf",
+      "doc_id": "k8s-deploy-005",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-14",
+      "orig_id": "RAW-28",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-rbac-001_c0009",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-15",
+      "orig_id": "RAW-24",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-ns-001_c0002",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-16",
+      "orig_id": "RAW-12",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-rbac-001_c0034",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-17",
+      "orig_id": "RAW-40",
+      "source_type": "raw_chunk",
+      "doc_id": "k8s-rollback-001_c0044",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-18",
+      "orig_id": "FID-11",
+      "source_type": "okf",
+      "doc_id": "k8s-svc-001",
+      "rater1_verdict": 0
+    },
+    {
+      "blind_id": "BLIND-19",
+      "orig_id": "FID-22",
+      "source_type": "okf",
+      "doc_id": "k8s-deploy-003",
+      "rater1_verdict": 1
+    },
+    {
+      "blind_id": "BLIND-20",
+      "orig_id": "FID-37",
+      "source_type": "okf",
+      "doc_id": "k8s-config-002",
+      "rater1_verdict": 0
+    }
+  ]
+}

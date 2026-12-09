@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Static Benchmark Performance Across All Six Arms ($n=114$: $94$ Answerable, $20$ Unanswerable).}
+\caption{Static Benchmark Performance Across All Six Baseline Arms and Four Controls ($n=114$: $94$ Answerable, $20$ Unanswerable).}
 \label{tab:rq1_static}
 \begin{tabular}{lccccccc}
 \toprule
@@ -14,6 +14,11 @@ A+ (Enriched RAG) & 0.628 & 0.691 & 0.400 & 1888 & 0.819 & 0.300 & 1943 \\
 B (OKF Nav) & 0.096 & 0.160 & 0.300 & 810 & 0.479 & 0.500 & 828 \\
 B-plain (Plain MD) & 0.000 & 0.160 & 0.150 & 640 & 0.330 & 0.200 & 575 \\
 C (OKF TF-IDF) & 0.149 & 0.287 & 0.300 & 820 & 0.574 & 0.500 & 848 \\
+\midrule
+A+ (512 tok) & 0.479 & 0.511 & 0.850 & 790 & 0.755 & 0.250 & 818 \\
+B\_full (All Chunks) & 0.096 & 0.160 & 0.300 & 810 & 0.479 & 0.500 & 828 \\
+C\_full (All Chunks) & 0.149 & 0.266 & 0.400 & 786 & 0.596 & 0.400 & 814 \\
+B\_oracle (Oracle Doc) & 1.000 & 0.202 & 0.100 & 849 & 0.564 & 0.150 & 1023 \\
 \bottomrule
 \end{tabular}
 \end{table*}

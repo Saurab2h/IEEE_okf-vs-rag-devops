@@ -84,6 +84,8 @@ def _eval_arm_on_items(
         tot_tokens.append(toks)
 
         hit4 = 1.0 if (gold_docs and (ret_docs & gold_docs)) else 0.0
+        if not oracle:
+            hit4 = 1.0 if (gold_cids and (ret_docs & set(gold_cids))) else 0.0
         if is_ans:
             hits_at_4.append(hit4)
             req = it.get("required_claims", [])

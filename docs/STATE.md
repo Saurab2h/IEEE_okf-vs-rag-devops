@@ -854,3 +854,17 @@ caffeinate -i env PYTHONPATH=. .venv/bin/python3 src/eval/g10_runner.py --family
 - **Point 3 RQ4 Reframed:** Removed invalid `118`/`439` break-even; reported zero LLM indexing tokens for both rule-compiled OKF and TF-IDF RAG, plus runtime query tokens (`818.8` vs `1,915.9`).
 - **Point 4 Mistral 7B Independent Judge (`runs/g10_mistral7b/summary_qwen_judge.json`):** `0/625` byte-identical generations vs Qwen 3B; under independent `qwen2.5:3b` judge: `A+ = 14.9%`, `A = 10.6%`, `C = 4.3%`, `B = 1.1%`, `A0 = 1.1%` ($Q = 20.90$, `A+ vs B` $+13.8\text{ pp}, p_{\text{Holm}}=0.00098$; `A+ vs C` $+10.6\text{ pp}, p_{\text{Holm}}=0.0388$).
 - **Tests, Lint & Overleaf Bundle:** `53/53` pytest passing, `make lint` clean, `~/Downloads/paper_overleaf.zip` (`641K`) updated.
+
+
+## Session Update (2026-12-07 — Prof. B. Thangaraju 8-Point Review Addressed)
+
+### Completed Revisions
+- **Point 1 (Break-even / setup cost removed):** Removed all `118`/`439` break-even and `58,809` setup-cost claims from RQ4 (Intro, Statistical Plan, Discussion Point 3, Fig. 1, Fig. 7 caption & plot).
+- **Point 2 ("Upper bound" removed):** Reported `46/94 (48.9%)` strictly as gold-document coverage in `chunks[:6]` without calling it an upper bound.
+- **Point 3 (Main conclusion reframed):** Reframed Abstract, Discussion Point 1, and Conclusion around **document-level granularity under the 512-token budget** (`C_full` shifts by only 2 items; `B_oracle` adds `+4.2 pp` Llama / `+8.5 pp` Qwen, still `19.1–30.9 pp` behind `A+ (512)`).
+- **Point 4 (Qwen Arm B `45/94` vs `Hit@4=0.096`):** Explained in Section V.A (`7/45` cite gold doc, `9/45` pass in `A0`, remainder pass from non-gold sibling DevOps docs while avoiding `A0`'s empty `"None"` abstention trigger).
+- **Point 5 (Mistral 7B + Qwen-judge divergence):** Reported `81.9%` vs `14.9%` (`A`/`A+` swap, `B = A0 = 1.1%`) honestly as a judge-sensitivity limitation rather than corroboration; explained `625` deduplicated prompts (`6 × 114 = 684` minus `59` shared empty-evidence `"None"` calls).
+- **Point 6 (RQ3 40-item audit):** Refused fabrication of a second blinded rater per `AGENTS.md` honesty rules; computed Fisher's exact test (`27/40` vs `15/40`, two-sided `p = 0.0133`) and disclosed single unblinded co-author scoring in Section V.C & Section VII.
+- **Point 7 (Table II & III + Contribution 1):** Added `A+ (512 tok)`, `B_full`, `C_full`, `B_oracle` to `table_rq1_static.tex`, paired Holm-corrected McNemar tests against `A+ (512)` to `table_rq1_stats.tex`, and updated `"six access arms"`.
+- **Point 8 (Leftover text):** Removed `"compilation fidelity"` from RQ3 Intro & Fig. 6 caption, replaced `"3B--7B"` with `"3B"`, and removed completed Future Work items.
+- **Verification & Export:** `generate_assets.py` generated 21 assets; `53/53` pytest passing; `make lint` clean; `paper/paper_overleaf.zip` rebuilt and copied to `~/Downloads/paper_overleaf.zip`.

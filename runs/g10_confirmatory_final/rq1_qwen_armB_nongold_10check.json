@@ -1,0 +1,57 @@
+{
+  "n_items": 10,
+  "supported_by_loaded_doc": 1,
+  "parametric_or_not_in_doc": 9,
+  "items": [
+    {
+      "sib_id": "SIB-01",
+      "item_id": "test-dia-020",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-02",
+      "item_id": "test-mhp-011",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-03",
+      "item_id": "test-mhp-014",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-04",
+      "item_id": "test-prc-003",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-05",
+      "item_id": "test-dia-019",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-06",
+      "item_id": "test-mhp-010",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-07",
+      "item_id": "test-fac-029",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-08",
+      "item_id": "test-dia-015",
+      "supported_by_loaded_doc": 1
+    },
+    {
+      "sib_id": "SIB-09",
+      "item_id": "test-dgn-011",
+      "supported_by_loaded_doc": 0
+    },
+    {
+      "sib_id": "SIB-10",
+      "item_id": "test-mhp-002",
+      "supported_by_loaded_doc": 0
+    }
+  ]
+}

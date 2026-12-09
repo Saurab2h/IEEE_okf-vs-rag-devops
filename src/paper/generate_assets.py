@@ -200,7 +200,7 @@ def generate_all_assets(
     t1 = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Static Benchmark Performance Across All Six Arms ($n=114$: $94$ Answerable, $20$ Unanswerable).}",
+        "\\caption{Static Benchmark Performance Across All Six Baseline Arms and Four Controls ($n=114$: $94$ Answerable, $20$ Unanswerable).}",
         "\\label{tab:rq1_static}",
         "\\begin{tabular}{lccccccc}",
         "\\toprule",
@@ -220,15 +220,40 @@ def generate_all_assets(
             f"{ll_rec:.3f} & {gl['abstention_accuracy_unanswerable']:.3f} & {gl['mean_total_tokens']:.0f} & "
             f"{qw_rec:.3f} & {gq['abstention_accuracy_unanswerable']:.3f} & {gq['mean_total_tokens']:.0f} \\\\"
         )
+    # Add budget-matched A+ (512), B_full, C_full, B_oracle rows
+    if g10_b512:
+        b_res = g10_b512.get("results", {})
+        bl = b_res["A+__llama"]["generation_metrics"]
+        bq = b_res["A+__qwen"]["generation_metrics"]
+        bhit = b_res["A+__llama"]["retrieval_metrics"]["mean_hit_at_4"]
+        t1.append("\\midrule")
+        t1.append(
+            f"A+ (512 tok) & {bhit:.3f} & "
+            f"{_exact_dir_rec_pct(ROOT / 'runs/g10_budget512', 'A+', 'llama')/100:.3f} & {bl['abstention_accuracy_unanswerable']:.3f} & {bl['mean_total_tokens']:.0f} & "
+            f"{_exact_dir_rec_pct(ROOT / 'runs/g10_budget512', 'A+', 'qwen')/100:.3f} & {bq['abstention_accuracy_unanswerable']:.3f} & {bq['mean_total_tokens']:.0f} \\\\"
+        )
+    if phase3:
+        for p3_id, p3_label in [("B_full", "B\\_full (All Chunks)"), ("C_full", "C\\_full (All Chunks)"), ("B_oracle", "B\\_oracle (Oracle Doc)")]:
+            pl = phase3[f"{p3_id}__llama"]
+            pq = phase3[f"{p3_id}__qwen"]
+            t1.append(
+                f"{p3_label} & {pl['hit_at_4']:.3f} & "
+                f"{pl['mean_claim_recall_pct']/100:.3f} & {pl['abstention_accuracy']:.3f} & {pl['mean_tokens']:.0f} & "
+                f"{pq['mean_claim_recall_pct']/100:.3f} & {pq['abstention_accuracy']:.3f} & {pq['mean_tokens']:.0f} \\\\"
+            )
     t1.extend(["\\bottomrule", "\\end{tabular}", "\\end{table*}"])
     (out_dir / "table_rq1_static.tex").write_text("\n".join(t1) + "\n")
 
     # ── 3. table_rq1_stats.tex ────────────────────────────────────────────────
+    b512_stats_path = ROOT / "runs/g10_budget512/budget512_stats.json"
+    b512_stats = json.loads(b512_stats_path.read_text()) if b512_stats_path.exists() else {}
     t2 = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Frozen-Protocol RQ1 Planned Contrasts ($n=94$, Exact McNemar, Holm $\\alpha_{\\text{family}}=0.05$).}",
+        "\\caption{RQ1 Planned Contrasts and 512-Token Control Contrasts ($n=94$, Exact McNemar, Holm $\\alpha_{\\text{family}}=0.05$).}",
         "\\label{tab:rq1_stats}",
+        "\\setlength{\\tabcolsep}{4pt}",
+        "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{llcccc}",
         "\\toprule",
         "Family & Contrast & $\\Delta$ (pp) & $p_{\\text{Holm}}$ & 90\\% CI (pp) & Equiv? \\\\",
@@ -242,7 +267,24 @@ def generate_all_assets(
                 f"{fam_label} & {c['contrast']} & {c['delta']*100:+.1f} & "
                 f"{_fmt_p(c['holm_adj_p'])} & {ci} & {eq} \\\\"
             )
-    t2.extend(["\\bottomrule", "\\end{tabular}", "\\end{table}"])
+    if b512_stats:
+        t2.append("\\midrule")
+        for fam_label, fam_key in [("Llama", "llama"), ("Qwen", "qwen")]:
+            for cname, clabel in [
+                ("A+_512_vs_B", "A+(512) vs B"),
+                ("A+_512_vs_C", "A+(512) vs C"),
+                ("A+_512_vs_B_full", "A+(512) vs B\\_full"),
+                ("A+_512_vs_C_full", "A+(512) vs C\\_full"),
+                ("A+_512_vs_B_oracle", "A+(512) vs B\\_oracle"),
+            ]:
+                if cname in b512_stats.get(fam_key, {}):
+                    c = b512_stats[fam_key][cname]
+                    ci = f"[{c['ci90'][0]*100:+.1f}, {c['ci90'][1]*100:+.1f}]"
+                    t2.append(
+                        f"{fam_label} & {clabel} & {c['delta']*100:+.1f} & "
+                        f"{_fmt_p(c['holm_adj_p'])} & {ci} & No \\\\"
+                    )
+    t2.extend(["\\bottomrule", "\\end{tabular}", "}", "\\end{table}"])
     (out_dir / "table_rq1_stats.tex").write_text("\n".join(t2) + "\n")
 
     # ── 4. table_rq2_freshness.tex ────────────────────────────────────────────
@@ -341,25 +383,24 @@ def generate_all_assets(
     fig.savefig(out_dir / "fig_rq2_staleness.pdf")
     plt.close(fig)
 
-    # Fig 3: RQ4 Economics at N=40
-    qs = [50, 100, 250, 500, 1000, 5000]
-    fig, ax = plt.subplots(figsize=(6.4, 3.5))
-    for arm, color in [("A", "#27ae60"), ("A+", "#2b5c8f"), ("B", "#c0392b"), ("C", "#8e44ad")]:
-        ys = [
-            next(
-                g["total_tokens"][arm] / 1000.0
-                for g in rq4["breakeven_grid"]
-                if g["N_changes"] == 40 and g["Q_queries"] == q
-            )
-            for q in qs
-        ]
-        ax.plot(qs, ys, marker="o", label=f"Arm {arm}", color=color)
-    ax.set_xscale("log")
-    ax.set_xlabel("Runtime Queries Q (log scale, at N = 40 change events)")
-    ax.set_ylabel("Total Generative + Maintenance Tokens (K)")
-    ax.set_title("RQ4: Total Token Cost Across Query Volume (N = 40 Changes)")
+    # Fig 3: RQ4 Per-Query Runtime Token Usage (Zero-LLM Rule Compilation)
+    rt_arms = ["A0", "A", "A+", "B", "B_plain", "C"]
+    rt_ll = [res[f"{a}__llama"]["generation_metrics"]["mean_total_tokens"] for a in rt_arms]
+    rt_qw = [res[f"{a}__qwen"]["generation_metrics"]["mean_total_tokens"] for a in rt_arms]
+    if g10_b512:
+        rt_arms.append("A+(512)")
+        rt_ll.append(g10_b512["results"]["A+__llama"]["generation_metrics"]["mean_total_tokens"])
+        rt_qw.append(g10_b512["results"]["A+__qwen"]["generation_metrics"]["mean_total_tokens"])
+    x_rt = range(len(rt_arms))
+    fig, ax = plt.subplots(figsize=(6.8, 3.4))
+    ax.bar([i - 0.18 for i in x_rt], rt_ll, width=0.34, label="Llama 3.2 3B", color="#2b5c8f")
+    ax.bar([i + 0.18 for i in x_rt], rt_qw, width=0.34, label="Qwen 2.5 3B", color="#e07b39")
+    ax.set_xticks(list(x_rt))
+    ax.set_xticklabels(rt_arms, fontsize=8.5)
+    ax.set_ylabel("Mean Tokens / Query")
+    ax.set_title("RQ4: Mean Per-Query Runtime Tokens (Zero LLM Indexing Cost)")
     ax.legend(frameon=False)
-    ax.grid(True, alpha=0.25)
+    ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(out_dir / "fig_rq4_breakeven.png", dpi=200)
     fig.savefig(out_dir / "fig_rq4_breakeven.pdf")
@@ -382,11 +423,11 @@ def generate_all_assets(
 
     _box(0.2, 1.6, 1.7, 1.0, "Frozen Corpus\n39 K8s/Docker Docs\n(1,008 Chunks)", fc="#f0f4f8", ec="#334e68")
     _box(2.4, 3.05, 2.0, 0.85, "Arm A / A+\nTF-IDF Chunk RAG\n(k=4,6 | 512 control)")
-    _box(2.4, 1.65, 2.0, 0.95, "OKF v0.1 Compiler\n39 .okf.md + index.md\n(58,809 setup tok)", fc="#fff4e6", ec="#c0392b")
+    _box(2.4, 1.65, 2.0, 0.95, "OKF v0.1 Compiler\n39 .okf.md + index.md\n(Rule-based, Zero-LLM)", fc="#fff4e6", ec="#c0392b")
     _box(2.4, 0.25, 2.0, 0.85, "Arm A0\nClosed-Book\n(No Retrieval)", fc="#f3f4f6", ec="#7f8c8d")
     _box(4.9, 2.1, 1.9, 0.85, "Arm B / B-plain\nSymbolic Index Nav\n(512-tok budget)", fc="#fdecea", ec="#c0392b")
     _box(4.9, 0.9, 1.9, 0.85, "Arm C (OKF TF-IDF)\nTF-IDF on OKF Text\n(k=2, 512 tok)", fc="#f5eef8", ec="#8e44ad")
-    _box(7.3, 1.6, 2.4, 1.0, "Generators & Judge\nLlama 3.2 3B, Qwen 2.5 3B,\nMistral 7B | Judge: Mistral 7B\n+ 50-Item Human Audit", fc="#eafaf1", ec="#27ae60")
+    _box(7.3, 1.6, 2.4, 1.0, "Generators & Judge\nLlama 3.2 3B, Qwen 2.5 3B\nJudge: Mistral 7B (+ Qwen\nJudge-Sensitivity Check)", fc="#eafaf1", ec="#27ae60")
 
     _arr(1.9, 2.3, 2.4, 3.45)
     _arr(1.9, 2.1, 2.4, 2.1)
@@ -435,28 +476,30 @@ def generate_all_assets(
     ax2.set_xticklabels(m_arms, fontsize=8.5)
     ax2.set_ylabel("Claim Recall (%)")
     ax2.set_ylim(0, 100)
-    ax2.set_title("(b) Larger-Model Robustness (Mistral 7B)", fontsize=9.5)
+    ax2.set_title("(b) 7B Judge-Sensitivity Check (Mistral 7B)", fontsize=9.5)
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(out_dir / "fig_rq1_budget_and_7b.png", dpi=200)
     fig.savefig(out_dir / "fig_rq1_budget_and_7b.pdf")
     plt.close(fig)
 
-    # Fig 6: RQ3 Compilation Fidelity (Heuristic vs Human Audit Breakdown)
-    fig, ax = plt.subplots(figsize=(6.2, 3.3))
-    cats = ["Heuristic Screen\n(n=1,961 claims)", "Human Audit\n(n=40 sampled)"]
+    # Fig 6: RQ3 Unfiltered Copying & Boilerplate Audit (Heuristic vs OKF vs Raw Chunks)
+    fig, ax = plt.subplots(figsize=(6.8, 3.4))
+    cats = ["Heuristic Screen\n(n=1,961 claims)", "Raw Chunks Audit\n(n=40 sampled)", "OKF Audit\n(n=40 sampled)"]
     flagged_pct = (rq3["total_flagged"] / rq3["total_claims"]) * 100.0
+    raw_err_pct = rq3_raw.get("error_rate", 0.375) * 100.0
     trunc_pct = (18 / 40) * 100.0
     boil_pct = (9 / 40) * 100.0
     ax.bar([0], [flagged_pct], width=0.42, color="#7f8c8d", label="Heuristic Flagged (0.25%)")
-    ax.bar([1], [trunc_pct], width=0.42, color="#c0392b", label="OKF Truncated / Omitted Condition (45.0%)")
-    ax.bar([1], [boil_pct], bottom=[trunc_pct], width=0.42, color="#e67e22", label="OKF Boilerplate / UI / Diagram (22.5%)")
-    ax.set_xticks([0, 1])
+    ax.bar([1], [raw_err_pct], width=0.42, color="#2b5c8f", label=f"Raw Chunks Trunc./Boilerplate ({raw_err_pct:.1f}%)")
+    ax.bar([2], [trunc_pct], width=0.42, color="#c0392b", label="OKF Truncated / Omitted Condition (45.0%)")
+    ax.bar([2], [boil_pct], bottom=[trunc_pct], width=0.42, color="#e67e22", label="OKF Boilerplate / UI / Diagram (22.5%)")
+    ax.set_xticks([0, 1, 2])
     ax.set_xticklabels(cats)
-    ax.set_ylabel("Error / Flagged Rate (%)")
-    ax.set_ylim(0, 85)
-    ax.set_title("RQ3: Heuristic Screening vs. Human Audit of Compiled OKF Files")
-    ax.legend(frameon=False, loc="upper left", fontsize=8)
+    ax.set_ylabel("Flagged / Issue Rate (%)")
+    ax.set_ylim(0, 88)
+    ax.set_title("RQ3: Heuristic Screening vs. Human Audit (Raw Chunks vs. OKF)")
+    ax.legend(frameon=False, loc="upper left", fontsize=7.8)
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(out_dir / "fig_rq3_fidelity.png", dpi=200)

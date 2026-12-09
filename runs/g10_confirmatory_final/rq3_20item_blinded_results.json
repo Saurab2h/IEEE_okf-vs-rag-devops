@@ -1,0 +1,15 @@
+{
+  "rater1": "Saurabh Pandey",
+  "rater2": "Abhash Tiwari",
+  "n_items": 20,
+  "n_okf": 10,
+  "n_raw": 10,
+  "agree_count": 12,
+  "po_pct": 60.0,
+  "cohens_kappa": 0.1753,
+  "gwets_ac1": 0.2308,
+  "okf_r1_issues": 7,
+  "okf_r2_issues": 9,
+  "raw_r1_issues": 4,
+  "raw_r2_issues": 4
+}
