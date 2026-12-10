@@ -53,3 +53,6 @@ data/corpus_snapshot/raw/
 data/corpus_snapshot/*.tar.gz
 
 data/corpus_snapshot/chunks/
+
+# Keep manuscript private during double-blind review
+paper/
