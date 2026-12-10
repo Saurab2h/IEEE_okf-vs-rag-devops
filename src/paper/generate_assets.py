@@ -444,8 +444,8 @@ def generate_all_assets(
     fig.savefig(out_dir / "fig_architecture.pdf")
     plt.close(fig)
 
-    # Fig 5: Budget-Matched 512-Token Control + Mistral 7B Robustness Check
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    # Fig 5: Budget-Matched 512-Token Control (Fig 4b removed per review)
+    fig, ax1 = plt.subplots(figsize=(5.2, 3.0))
     b_arms = ["A+ (512 tok)", "B (512 tok)", "C (512 tok)"]
     b_ll = [
         _exact_dir_rec_pct(ROOT / "runs/g10_budget512", "A+", "llama"),
@@ -464,20 +464,9 @@ def generate_all_assets(
     ax1.set_xticklabels(b_arms, fontsize=8.5)
     ax1.set_ylabel("Claim Recall (%)")
     ax1.set_ylim(0, 100)
-    ax1.set_title("(a) Budget-Matched 512-Token Comparison", fontsize=9.5)
+    ax1.set_title("Budget-Matched 512-Token Comparison", fontsize=9.5)
     ax1.legend(frameon=False, fontsize=8)
     ax1.grid(axis="y", alpha=0.25)
-
-    m_arms = ["A0", "A", "A+", "B", "B_plain", "C"]
-    m_vals = [_exact_dir_rec_pct(ROOT / "runs/g10_mistral7b", a, "mistral7b") for a in m_arms]
-    colors_m = ["#7f8c8d", "#27ae60", "#2b5c8f", "#c0392b", "#e67e22", "#8e44ad"]
-    ax2.bar(range(len(m_arms)), m_vals, color=colors_m, width=0.55)
-    ax2.set_xticks(range(len(m_arms)))
-    ax2.set_xticklabels(m_arms, fontsize=8.5)
-    ax2.set_ylabel("Claim Recall (%)")
-    ax2.set_ylim(0, 100)
-    ax2.set_title("(b) 7B Judge-Sensitivity Check (Mistral 7B)", fontsize=9.5)
-    ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(out_dir / "fig_rq1_budget_and_7b.png", dpi=200)
     fig.savefig(out_dir / "fig_rq1_budget_and_7b.pdf")
