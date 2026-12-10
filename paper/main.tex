@@ -47,7 +47,7 @@ DevOps assistants rely on external documentation to answer fast-evolving Kuberne
 \section{System Architecture \& Methodology}
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.72\textwidth]{generated/fig_architecture.pdf}
+    \includegraphics[width=0.68\textwidth]{generated/fig_architecture.pdf}
     \caption{System architecture: frozen corpus, chunk-level TF-IDF RAG (A, A+, 512-tok), OKF v0.1 compilation (B, B-plain, C), closed-book A0, and multi-model evaluation.}
     \label{fig:arch}
 \end{figure*}
@@ -94,7 +94,21 @@ Table~\ref{tab:rq1_static} reports static performance across all \NTestItems{} i
 
 Under a \textbf{matched 512-token budget} (Table~\ref{tab:rq1_static}, $k=2$, $790$--$818$ total tokens), \textbf{A+ (512-tok)} achieves \BudgetFiveOneTwoLlamaRec{}\% (Llama) and \BudgetFiveOneTwoQwenRec{}\% (Qwen), significantly outperforming all truncated and full-content OKF controls under unified 5-contrast Holm adjustment (Table~\ref{tab:rq1_stats}): on Llama, $+35.1\text{ pp}$ vs.\ \textbf{B} and \textbf{B\_full} ($p_{\text{Holm}}=5.35\times 10^{-6}$), $+30.9\text{ pp}$ vs.\ \textbf{B\_oracle} ($p_{\text{Holm}}=7.47\times 10^{-5}$), $+24.5\text{ pp}$ vs.\ \textbf{C\_full} ($p_{\text{Holm}}=0.00165$), and $+22.3\text{ pp}$ vs.\ \textbf{C} ($p_{\text{Holm}}=0.00165$); on Qwen, $+27.7\text{ pp}$ vs.\ \textbf{B} and \textbf{B\_full} ($p_{\text{Holm}}=7.82\times 10^{-4}$), $+19.1\text{ pp}$ vs.\ \textbf{B\_oracle} ($p_{\text{Holm}}=0.0118$), $+18.1\text{ pp}$ vs.\ \textbf{C} ($p_{\text{Holm}}=0.0190$), and $+16.0\text{ pp}$ vs.\ \textbf{C\_full} ($p_{\text{Holm}}=0.0201$). As a limitation-scoped judge-sensitivity check on \texttt{mistral:7b} (where 684 item evaluations deduplicated to 625 unique cached prompts after 59 fallback calls with empty ``None'' evidence matched \textbf{A0}), Mistral-as-judge yielded \MistralSevenBAPlusRec{}\% (\textbf{A+}) vs.\ \MistralSevenBBRec{}\% (\textbf{B}) with 0/625 byte-identical generations against Qwen~3B; on \textbf{A}, \textbf{A+}, \textbf{B}, and \textbf{C}, Mistral~7B's pass counts equal Qwen's in all four arms (78, 77, 45, and 54), although their item-by-item verdicts differ on 10, 16, 24, and 26 items respectively. However, re-judging those same outputs with \texttt{qwen2.5:3b} dropped absolute pass rates sharply (\textbf{A+}: \MistralQJAPlusRec{}\%, \textbf{A}: 10.6\%, \textbf{C}: \MistralQJCRec{}\%, \textbf{B}: \MistralQJBRec{}\%, \textbf{A0}: 1.1\%, swapping \textbf{A}/\textbf{A+} and equating \textbf{B} with \textbf{A0}), demonstrating heavy inter-judge sensitivity. Crucially, the 50-item blinded two-rater human audit ($90.0\%$ agreement, $\kappa=0.8000$) provides empirical evidence for trusting the primary LLM judge over the uncalibrated \texttt{qwen2.5:3b} judge; we report Mistral~7B strictly as a judge-sensitivity limitation rather than confirmatory evidence.
 
-\textbf{Full-Content OKF and Oracle Routing Controls.} To separate \texttt{chunks[:6]} truncation from OKF format and routing (Table~\ref{tab:rq1_static}), we compiled all 1,008 chunks into a full-content bundle and evaluated \textbf{B\_full}, \textbf{C\_full}, and oracle document routing (\textbf{B\_oracle}, \textbf{B\_full\_oracle}, $\text{Hit@4}=1.0$). Note that \textbf{B\_full} produces identical results to \textbf{Arm B} in every column because \textbf{Arm B}'s navigator reads only the first 512 tokens of a matched file; it is therefore not an independent control. Removing truncation shifts \textbf{C\_full} to \CFullLlamaRec{}\% (Llama) and \CFullQwenRec{}\% (Qwen)—(chunk-level $\text{Hit@4}=0.149$, $14/94$, computed directly on the full-content bundle, matching \textbf{Arm C} because added chunks did not alter top-2 chunk hits), still well below 512-token chunk RAG (\BudgetFiveOneTwoLlamaRec{}\% / \BudgetFiveOneTwoQwenRec{}\%). Even with oracle document routing ($\text{Hit@4}=1.0$), \textbf{B\_oracle} reaches only \BOracleLlamaRec{}\% (Llama, $+4.3\text{ pp}$ or $4/94$) and \BOracleQwenRec{}\% (Qwen, $+8.5\text{ pp}$) on both truncated and full bundles, because loading the start of a whole-document \texttt{.okf.md} file within 512 tokens misses sub-document passages that chunk-level retrieval pinpoints.
+\textbf{Full-Content OKF and Oracle Routing Controls.} To separate \texttt{chunks[:6]} truncation from OKF format and routing (Fig.~\ref{fig:p3}), we compiled all 1,008 chunks into a full-content bundle and evaluated \textbf{B\_full}, \textbf{C\_full}, and oracle document routing (\textbf{B\_oracle}, \textbf{B\_full\_oracle}, $\text{Hit@4}=1.0$). Note that \textbf{B\_full} produces identical results to \textbf{Arm B} in every column because \textbf{Arm B}'s navigator reads only the first 512 tokens of a matched file; it is therefore not an independent control. Removing truncation shifts \textbf{C\_full} to \CFullLlamaRec{}\% (Llama) and \CFullQwenRec{}\% (Qwen)—(chunk-level $\text{Hit@4}=0.149$, $14/94$, computed directly on the full-content bundle, matching \textbf{Arm C} because added chunks did not alter top-2 chunk hits), still well below 512-token chunk RAG (\BudgetFiveOneTwoLlamaRec{}\% / \BudgetFiveOneTwoQwenRec{}\%). Even with oracle document routing ($\text{Hit@4}=1.0$), \textbf{B\_oracle} reaches only \BOracleLlamaRec{}\% (Llama, $+4.3\text{ pp}$ or $4/94$) and \BOracleQwenRec{}\% (Qwen, $+8.5\text{ pp}$) on both truncated and full bundles, because loading the start of a whole-document \texttt{.okf.md} file within 512 tokens misses sub-document passages that chunk-level retrieval pinpoints.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.76\linewidth]{generated/fig_phase3_controls.pdf}
+    \caption{Ablation separating \texttt{chunks[:6]} truncation (\textbf{B\_full}, \textbf{C\_full}) and routing misses (\textbf{B\_oracle}, $\text{Hit@4}=1.0$) from 512-token chunk retrieval (\textbf{A+ 512}).}
+    \label{fig:p3}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.76\linewidth]{generated/fig_rq1_budget_and_7b.pdf}
+    \caption{Budget-matched 512-token comparison on 3B models.}
+    \label{fig:rq1_b512}
+\end{figure}
 
 \subsection{RQ2 \& RQ5b: Update Propagation and Deletion Behavior}
 Table~\ref{tab:rq2_freshness} summarizes the $K=40$ change-event evaluation (40/40 index refreshes verified). \textbf{Arm A+} yields significantly lower post-change staleness than \textbf{Arm B} on both Llama (\RQTwoLlamaDelta{}~pp, $p=\RQTwoLlamaP{}$) and Qwen (\RQTwoQwenDelta{}~pp, $p=\RQTwoQwenP{}$). Closed-book \textbf{A0} on the same 120 probes produces \RQTwoLlamaAZeroStale{}\% (Llama) and \RQTwoQwenAZeroStale{}\% (Qwen) stale answers, and \RQFiveBZombieAZeroLlama{}\% / \RQFiveBZombieAZeroQwen{}\% zombie rates on the $n=15$ deletion events (RQ5b), matching or nearly matching \textbf{A+} (\RQFiveBZombieAPlus{}\%) and \textbf{B} (\RQFiveBZombieB{}\%). Because \textbf{A+} also answers on all 15 deletions and abstention is poor across all arms, this result is \emph{consistent with} parametric memorization or a general 3B refusal failure; distinguishing the two requires probing synthetic or post-cutoff facts absent from pretraining, or testing abstention-tuned/larger models.
@@ -106,7 +120,7 @@ Because our rule-based compiler copies raw source text verbatim without LLM rewr
 
 \begin{figure}[t]
     \centering
-    \includegraphics[width=0.78\linewidth]{generated/fig_rq3_fidelity.pdf}
+    \includegraphics[width=0.74\linewidth]{generated/fig_rq3_fidelity.pdf}
     \caption{RQ3 unfiltered copying audit: heuristic screening ($0.25\%$) vs.\ single-rater audit of raw chunks (\RQThreeRawErrPct{}\%) and compiled OKF files (\RQThreeHumanErrorPct{}\%, Fisher's $p=0.0133$).}
     \label{fig:rq3}
 \end{figure}
